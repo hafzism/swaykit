@@ -11,7 +11,6 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import LittleWorld from "./LittleWorld";
 import OrbitalObservatory from "./OrbitalObservatory";
 import FormInstrument from "./FormInstrument";
 import KineticType from "@/registry/kinetic-type";
@@ -55,7 +54,6 @@ export default function Home() {
     <div ref={root}>
       <Header />
       <main id="main">
-        <LittleWorld />
         <OrbitalObservatory />
         <FormInstrument />
         <section className="collection section-pad" id="collection">
