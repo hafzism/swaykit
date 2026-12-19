@@ -1477,6 +1477,9 @@ p {
 .live-stage.rail-slider {
   background: linear-gradient(140deg, #e0e1dc, #efefeb);
 }
+.live-stage.foil-card {
+  background: linear-gradient(135deg, #e1e1de, #d2d3cf);
+}
 a.specimen-info {
   min-height: 48px;
 }

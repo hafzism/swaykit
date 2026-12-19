@@ -5,6 +5,7 @@ import type { InstrumentProps } from "@/lib/instrument-frame";
 import KineticType from "@/registry/kinetic-type";
 import PressButton from "@/registry/press-button";
 import SlideSwitch from "@/registry/slide-switch";
+import FoilCard from "@/registry/foil-card";
 import HoldButton from "@/registry/hold-button";
 
 const loading = () => (
@@ -74,6 +75,17 @@ export default function Renderer({
           checked={Boolean(config.defaultChecked)}
           onCheckedChange={(defaultChecked) =>
             events.onChange?.({ ...config, defaultChecked })
+          }
+        />
+      );
+    case "foil-card":
+      return (
+        <FoilCard
+          {...config}
+          imageSrc={media.imageSrc}
+          flipped={Boolean(config.defaultFlipped)}
+          onFlip={(defaultFlipped) =>
+            events.onChange?.({ ...config, defaultFlipped })
           }
         />
       );
