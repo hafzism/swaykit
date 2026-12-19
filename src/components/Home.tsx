@@ -11,7 +11,6 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import { HeroConcept } from "./HeroExperiments";
 import LittleWorld from "./LittleWorld";
 import OrbitalObservatory from "./OrbitalObservatory";
 import FormInstrument from "./FormInstrument";
@@ -56,34 +55,6 @@ export default function Home() {
     <div ref={root}>
       <Header />
       <main id="main">
-        <div className="hero-screen">
-          <HeroConcept variant="chrome" />
-          <div className="ticker" aria-hidden="true">
-            <div className="ticker-track">
-              {[0, 1].map((group) => (
-                <div className="ticker-group" key={group}>
-                  {[
-                    "REACT",
-                    "CSS",
-                    "MOTION",
-                    "GSAP",
-                    "THREE.JS",
-                    "SVG",
-                    "SHADERS",
-                    "BENTO",
-                    "INTERACTIONS",
-                  ].map((keyword) => (
-                    <span className="ticker-item" key={keyword}>
-                      {keyword}
-                      <span className="ticker-star">✳</span>
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <HeroConcept variant="matter" />
         <LittleWorld />
         <OrbitalObservatory />
         <FormInstrument />
