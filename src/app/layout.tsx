@@ -3,16 +3,19 @@ import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "SwayKit — Make the web move.",
+  title: "SwayKit — Interactive React components",
   description:
-    "A playground for expressive React components. Explore, customise, and copy the code. Built for creative developers.",
+    "Explore interactive 3D elements and tactile UI components. Customise each one and copy the React source.",
 };
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      {/* Extensions can add attributes to body before hydration. Keep child checks enabled. */}
+      <body suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

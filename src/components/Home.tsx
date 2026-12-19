@@ -1,210 +1,177 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import {
-  ArrowUpRight,
+  ArrowLeft,
   ArrowRight,
-  Play,
+  ArrowUpRight,
   SlidersHorizontal,
+  X,
+  Hand,
+  ChevronDown,
+  Play,
+  Pause,
 } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import FormInstrument from "@/registry/form-instrument";
-import KineticType from "@/registry/kinetic-type";
-import { presets } from "@/lib/kinetic-catalog";
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { featured, playgroundPath, type Config } from "@/lib/catalog";
+import { Controls } from "./Controls";
+import Renderer from "./Renderer";
+import { Collection } from "./Catalog";
+
 export default function Home() {
-  const root = useRef<HTMLDivElement>(null),
-    [replay, setReplay] = useState(0),
-    [homePreset, setHomePreset] = useState<
-      "Signature" | "Outline" | "Editorial"
-    >("Signature");
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) =>
-          gsap.from(el, {
-            y: 50,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 92%", once: true },
-          }),
-        );
-        gsap.to(".manifesto-word", {
-          color: "#fff",
-          stagger: 0.08,
-          scrollTrigger: {
-            trigger: ".manifesto",
-            start: "top 70%",
-            end: "bottom 70%",
-            scrub: 0.5,
-          },
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
+  const [index, setIndex] = useState(0),
+    [settings, setSettings] = useState(() => featured.map((i) => i.defaults)),
+    [controls, setControls] = useState(false),
+    [playing, setPlaying] = useState(false),
+    [action, setAction] = useState<{ name: string }>();
+  const [resetCount, setResetCount] = useState(0);
+  const controlButton = useRef<HTMLButtonElement>(null);
+  const item = featured[index],
+    config = settings[index];
+  const titles: Record<string, string> = {
+  };
+  const change = (v: Config) =>
+    setSettings((prev) =>
+      prev.map((current, i) => (i === index ? v : current)),
+    );
+  function select(direction: number) {
+    setPlaying(false);
+    setAction(undefined);
+    setControls(false);
+    setIndex((index + direction + featured.length) % featured.length);
+  }
+  useEffect(() => {
+    const target = featured.findIndex(
+      (entry) => "#" + entry.slug === location.hash,
+    );
+    if (target >= 0) setIndex(target);
+  }, []);
+  useEffect(() => {
+    if (!controls) return;
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setControls(false);
+        controlButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [controls]);
   return (
-    <div ref={root}>
+    <>
       <Header />
       <main id="main">
-        <section id="form-instrument" className="form-instrument">
-          <FormInstrument />
-        </section>
-        <section className="collection section-pad" id="collection">
-          <div className="section-top reveal">
-            <span className="eyebrow">01 / THE COLLECTION</span>
-            <span className="mono muted">VOL. 001</span>
+        <section
+          id={item.slug}
+          className="showcase"
+          aria-label="Featured 3D components"
+        >
+          <div className="studio-stage" key={item.slug + resetCount}>
+            <h1 className="backtype" aria-live="polite">
+              {titles[item.slug] ?? item.name}
+            </h1>
+            <img
+              alt=""
+              className="studio-poster"
+              src={"/models/" + item.slug + ".webp"}
+              fetchPriority="high"
+            />
+            <Renderer
+              item={item}
+              config={config}
+              onChange={change}
+              onPlaying={setPlaying}
+              action={action}
+            />
           </div>
-          <div className="section-heading reveal">
-            <h2>Components with character.</h2>
-            <Link href="/components/" className="text-link">
-              Explore the collection <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          <div className="specimen-grid">
-            <Link
-              href="/components/kinetic-type/"
-              className="specimen specimen-type reveal"
-            >
-              <div className="specimen-stage">
-                <span className="specimen-corner mono">TYPE / 001</span>
-                <div className="specimen-word">
-                  Hello<span className="word-star">✳</span>
-                </div>
-              </div>
-              <div className="specimen-info">
-                <div>
-                  <h3>Kinetic Type</h3>
-                  <span>Character reveal · GSAP</span>
-                </div>
-                <span className="circle-arrow">
-                  <ArrowUpRight size={20} />
-                </span>
-              </div>
-            </Link>
-            <Link
-              href="/components/kinetic-type/?preset=Outline"
-              className="specimen specimen-outline reveal"
-            >
-              <div className="specimen-stage">
-                <span className="specimen-corner mono">TYPE / 001-B</span>
-                <div className="outline-stack">
-                  <span>OUTSIDE</span>
-                  <span>THE LINES</span>
-                </div>
-              </div>
-              <div className="specimen-info">
-                <div>
-                  <h3>Outside the lines</h3>
-                  <span>Kinetic Type · Outline preset</span>
-                </div>
-                <span className="circle-arrow">
-                  <ArrowUpRight size={20} />
-                </span>
-              </div>
-            </Link>
-            <Link
-              href="/components/kinetic-type/?preset=Editorial"
-              className="specimen specimen-editorial reveal"
-            >
-              <div className="specimen-stage">
-                <span className="specimen-corner mono">TYPE / 001-C</span>
-                <span className="editorial-word">
-                  A little
-                  <br />
-                  <em>drama.</em>
-                </span>
-              </div>
-              <div className="specimen-info">
-                <div>
-                  <h3>A little drama</h3>
-                  <span>Kinetic Type · Editorial preset</span>
-                </div>
-                <span className="circle-arrow">
-                  <ArrowUpRight size={20} />
-                </span>
-              </div>
-            </Link>
-          </div>
-          <div className="collection-foot">
-            <span className="mono muted">KINETIC TYPE / THREE PRESETS</span>
-            <span className="mono">REACT + TYPESCRIPT</span>
-          </div>
-        </section>
-        <section className="play-section section-pad" id="playground">
-          <div className="section-top reveal">
-            <span className="eyebrow">02 / THE PLAYGROUND</span>
-          </div>
-          <div className="section-heading reveal">
-            <h2>Make it yours.</h2>
-          </div>
-          <div className="home-playground reveal">
-            <div className="home-play-toolbar">
-              <span>
-                <span className="status-dot" /> LIVE PREVIEW
-              </span>
+          <div className="studio-foot">
+            <div className="instrument-switch">
               <button
-                onClick={() => setReplay(replay + 1)}
-                className="text-link"
+                aria-label="Previous component"
+                onClick={() => select(-1)}
               >
-                Replay <Play size={13} />
+                <ArrowLeft size={18} />
+              </button>
+              <label className="studio-picker">
+                <span className="mono">
+                  {String(index + 1).padStart(2, "0")}{" "}
+                  <span>/ {String(featured.length).padStart(2, "0")}</span>
+                </span>
+                <ChevronDown size={14} aria-hidden="true" />
+                <select
+                  aria-label="Choose featured element"
+                  value={index}
+                  onChange={(e) => select(Number(e.target.value) - index)}
+                >
+                  {featured.map((entry, i) => (
+                    <option key={entry.slug} value={i}>
+                      {entry.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button aria-label="Next component" onClick={() => select(1)}>
+                <ArrowRight size={18} />
               </button>
             </div>
-            <div className="home-play-stage">
-              <KineticType {...presets[homePreset]} replayKey={replay} />
-            </div>
-            <div className="home-presets" aria-label="Live demo presets">
-              {(["Signature", "Outline", "Editorial"] as const).map((name) => (
+            <span className="hint">
+              <Hand size={15} strokeWidth={1.5} />
+              {item.hint}
+            </span>
+            <div className="studio-buttons">
+              {item.action === "play" && (
                 <button
-                  key={name}
-                  aria-pressed={homePreset === name}
-                  onClick={() => {
-                    setHomePreset(name);
-                    setReplay(replay + 1);
-                  }}
+                  onClick={() => setAction({ name: "play" })}
+                  aria-label={playing ? "Pause" : "Play"}
                 >
-                  {name}
+                  {playing ? <Pause size={16} /> : <Play size={16} />}
                 </button>
-              ))}
-            </div>
-            <div className="home-play-bottom">
-              <span className="mono">{`<KineticType text="${presets[homePreset].text}" />`}</span>
-              <Link
-                href={`/components/kinetic-type/?preset=${homePreset}`}
-                className="button button-black"
+              )}
+              <button
+                ref={controlButton}
+                className="edit"
+                aria-label="Controls"
+                aria-expanded={controls}
+                onClick={() => setControls(!controls)}
               >
-                Open playground <SlidersHorizontal size={16} />
+                {controls ? <X size={16} /> : <SlidersHorizontal size={16} />}
+                <span>Controls</span>
+              </button>
+              <Link
+                className="get-code"
+                prefetch={false}
+                href={playgroundPath(item, config)}
+              >
+                Get code <ArrowUpRight size={16} />
               </Link>
             </div>
           </div>
-        </section>
-        <section className="manifesto section-pad">
-          <p>
-            {["Explore.", "Edit.", "Export."].map((word, i) => (
-              <span className="manifesto-word" key={i}>
-                {word}{" "}
-              </span>
-            ))}
-          </p>
-          <div className="manifesto-bottom">
-            <span className="mono">YOUR NEXT MOVE.</span>
-            <Link
-              href="/components/"
-              className="round-link"
-              aria-label="Explore components"
+          {controls && (
+            <div
+              className="control-panel studio-panel"
+              role="group"
+              aria-label="Component settings"
             >
-              <ArrowUpRight size={36} />
-            </Link>
-          </div>
+              <Controls
+                item={item}
+                config={config}
+                change={change}
+                reset={() => {
+                  setAction(undefined);
+                  setPlaying(false);
+                  change(item.defaults);
+                  setResetCount((n) => n + 1);
+                }}
+                command={(name) => setAction({ name })}
+                playing={playing}
+              />
+            </div>
+          )}
         </section>
+        <Collection category="3D" home />
+        <Collection category="UI" home />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

@@ -233,7 +233,7 @@ export default function Playground({
   };
   return (
     <>
-      <Header />
+      <Header current={item.category} />
       <main id="main">
         <div className="playground-heading">
           <div className="playground-title-row">

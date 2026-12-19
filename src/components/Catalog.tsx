@@ -1,110 +1,182 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowUpRight, Search, X, Play } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import { catalog } from "@/lib/kinetic-catalog";
-export default function Catalog() {
-  const [query, setQuery] = useState(""),
-    [filter, setFilter] = useState("All");
-  const items = catalog.filter(
-    (item) =>
-      (filter === "All" || item.category === filter) &&
-      [item.name, item.description, ...item.tags]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.toLowerCase()),
+import {
+  catalog,
+  sections,
+  playgroundPath,
+  type Item,
+  type Config,
+} from "@/lib/catalog";
+import Renderer from "./Renderer";
+
+export function Specimen({
+  initial,
+  title,
+  item,
+  active,
+  activate,
+}: {
+  initial?: Config;
+  title?: string;
+  item: Item;
+  active: boolean;
+  activate: (slug: string | null) => void;
+}) {
+  const [config, setConfig] = useState<Config>(initial ?? item.defaults);
+  const [replay, setReplay] = useState(0);
+  const kinetic = item.slug === "kinetic-type";
+  const model = item.category === "3D";
+  const demo = (
+    <Renderer
+      item={item}
+      config={
+        kinetic && !initial ? { ...config, text: "Hello✳", size: 100 } : config
+      }
+      onChange={setConfig}
+      replay={replay}
+    />
   );
   return (
-    <>
-      <Header />
-      <main id="main">
-        <div className="page-heading">
-          <span className="eyebrow">THE COLLECTION / VOL. 001</span>
-          <h1>
-            Small details.
-            <br />
-            Big feelings.
-          </h1>
-          <p>Explore. Customise. Copy.</p>
-        </div>
-        <div className="catalog-layout">
-          <div className="catalog-tools">
-            <label className="search-box">
-              <Search size={16} />
-              <input
-                aria-label="Search components"
-                placeholder="Find your next component…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              {query && (
-                <button
-                  className="icon-button"
-                  aria-label="Clear search"
-                  onClick={() => setQuery("")}
-                >
-                  <X size={13} />
-                </button>
+    <article className="specimen">
+      {model ? (
+        <div className={"specimen-stage model-stage " + item.slug}>
+          <img
+            src={`/models/${item.slug}.webp`}
+            className="specimen-poster"
+            alt=""
+            loading="lazy"
+            width={910}
+            height={690}
+          />
+          <button
+            className="model-trigger"
+            aria-label={(active ? "Close " : "Play ") + item.name}
+            aria-pressed={active}
+            onClick={() => activate(active ? null : item.slug)}
+          >
+            <span>
+              {active ? (
+                <X size={16} />
+              ) : (
+                <Play size={15} fill="currentColor" />
               )}
-            </label>
-            <div className="filter-buttons" aria-label="Categories">
-              {["All", "Text"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setFilter(cat)}
-                  aria-pressed={filter === cat}
-                >
-                  {cat} <span className="mono">01</span>
-                </button>
-              ))}
-            </div>
-            <span className="mono muted" role="status">
-              {items.length} COMPONENT{items.length === 1 ? "" : "S"}
             </span>
-          </div>
-          {items.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/components/${item.slug}/`}
-              className="specimen specimen-type catalog-card"
-            >
-              <div className="specimen-stage">
-                <span className="specimen-corner mono">TEXT / 001</span>
-                <div className="specimen-word">
-                  Hello<span className="word-star">✳</span>
-                </div>
-                <span className="specimen-hint mono">
-                  CUSTOMISE IN THE PLAYGROUND
-                </span>
-              </div>
-              <div className="specimen-info">
-                <div>
-                  <h3>{item.name}</h3>
-                  <span>Character reveal · {item.engine} · 4 presets</span>
-                </div>
-                <span className="circle-arrow">
-                  <ArrowUpRight size={20} />
-                </span>
-              </div>
-            </Link>
-          ))}
-          {items.length === 0 && (
-            <div className="empty-state">
-              <h2>No matches. Try another direction.</h2>
-              <p>Try “text”, “GSAP”, or “reveal”.</p>
-              <button
-                className="text-link"
-                onClick={() => {
-                  setQuery("");
-                  setFilter("All");
-                }}
-              >
-                Clear filters <ArrowUpRight size={15} />
-              </button>
-            </div>
-          )}
+          </button>
+          {active && demo}
         </div>
+      ) : kinetic ? (
+        <button
+          className="specimen-stage live-stage kinetic-type"
+          aria-label="Replay Kinetic Type"
+          onClick={() => setReplay((n) => n + 1)}
+        >
+          {demo}
+        </button>
+      ) : (
+        <div className={"specimen-stage live-stage " + item.slug}>{demo}</div>
+      )}
+      <Link
+        prefetch={false}
+        className="specimen-info"
+        href={playgroundPath(
+          item,
+          config === item.defaults ? undefined : config,
+        )}
+      >
+        {title ?? item.name} <ArrowUpRight size={18} />
+      </Link>
+    </article>
+  );
+}
+
+export function Collection({
+  category,
+  home = false,
+}: {
+  category: Item["category"];
+  home?: boolean;
+}) {
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState<string | null>(null);
+  const section = sections.find((s) => s.category === category)!;
+  const items = catalog.filter(
+    (i) =>
+      i.category === category &&
+      [i.name, i.component, section.name, ...i.tags, ...i.dependencies]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  const Heading = home ? "h2" : "h1";
+  return (
+    <section
+      id={category === "3D" ? "collection" : "ui"}
+      className="catalog-layout"
+    >
+      <div className="library-heading">
+        <Heading>
+          {section.name}
+          <sup>{String(items.length).padStart(2, "0")}</sup>
+        </Heading>
+        {home ? (
+          <Link href={section.path} className="text-link">
+            View all <ArrowUpRight size={15} />
+          </Link>
+        ) : (
+          <div className="search-box">
+            <Search size={16} />
+            <input
+              placeholder="Search"
+              aria-label={"Search " + section.name}
+              value={query}
+              onChange={(e) => {
+                setActive(null);
+                setQuery(e.target.value);
+              }}
+            />
+            {query && (
+              <button aria-label="Clear search" onClick={() => setQuery("")}>
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+      <div className="specimen-grid">
+        {(home ? items.slice(0, 6) : items).map((item) => (
+          <Specimen
+            key={item.slug}
+            item={item}
+            active={active === item.slug}
+            activate={setActive}
+          />
+        ))}
+      </div>
+      {!items.length && (
+        <div className="empty-state" role="status">
+          No matches.{" "}
+          <button className="text-link" onClick={() => setQuery("")}>
+            Clear search <X size={14} />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default function Catalog({
+  category = "3D",
+}: {
+  category?: Item["category"];
+}) {
+  return (
+    <>
+      <Header current={category} />
+      <main id="main">
+        <Collection category={category} />
       </main>
       <Footer />
     </>
