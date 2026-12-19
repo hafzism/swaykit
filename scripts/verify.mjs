@@ -47,6 +47,11 @@ assert.deepEqual(invalid, {
   stagger: 0.2,
   distance: 0,
 });
+const pulse = catalog.find((item) => item.slug === "pulse-sequencer");
+assert.equal(
+  parseConfig(pulse, { pattern: "bad" }).pattern,
+  pulse.defaults.pattern,
+);
 const sizes = JSON.parse(await readFile("public/npm/sizes.json", "utf8"));
 assert.deepEqual(
   Object.keys(sizes),

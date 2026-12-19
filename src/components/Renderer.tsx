@@ -11,6 +11,10 @@ const Form = dynamic(() => import("@/registry/form-instrument"), {
   ssr: false,
   loading,
 });
+const Pulse = dynamic(() => import("@/registry/pulse-sequencer"), {
+  ssr: false,
+  loading,
+});
 
 export default function Renderer({
   media = {},
@@ -36,6 +40,8 @@ export default function Renderer({
   switch (item.slug) {
     case "form-instrument":
       return <Form {...config} {...events} />;
+    case "pulse-sequencer":
+      return <Pulse {...config} {...events} />;
     default:
       return <KineticType {...config} replayKey={replay} />;
   }

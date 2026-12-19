@@ -90,6 +90,24 @@ export const catalog: Item[] = [
       Still: { hold: true, height: 24 },
     },
   },
+  {
+    slug: "pulse-sequencer",
+    name: "Pulse",
+    component: "PulseSequencer",
+    category: "3D",
+    action: "play",
+    hint: "Tap the pads, then press play",
+    tags: ["drum", "sequencer", "audio", "pads", "3D", "music"],
+    dependencies: three,
+    defaults: { tempo: 108, pattern: "100010100010001010101010", sound: true },
+    controls: [range("tempo", "Tempo", 60, 180, 1, " bpm"), audio],
+    presets: {
+      Break: {},
+      House: { tempo: 124, pattern: "101010100010001001010101" },
+      Shuffle: { tempo: 93, pattern: "100101000010001011010110" },
+      Blank: { pattern: "000000000000000000000000" },
+    },
+  },
 
   {
     slug: "kinetic-type",
@@ -164,6 +182,16 @@ export function parseConfig(item: Item, input: unknown): Config {
         Math.max(control.min, Number(stepped.toFixed(4))),
       );
     }
+  }
+  for (const key of ["pattern", "mutes"]) {
+    const bits = values[key];
+    if (
+      typeof config[key] === "string" &&
+      typeof bits === "string" &&
+      bits.length === config[key].length &&
+      /^[01]+$/.test(bits)
+    )
+      config[key] = bits;
   }
   return config;
 }

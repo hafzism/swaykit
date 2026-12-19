@@ -18,6 +18,13 @@ export function Controls({
 }) {
   const update = (key: string, value: Config[string]) =>
     change({ ...config, [key]: value });
+  const flip = (key: string, i: number) => {
+    const bits = String(config[key]);
+    update(
+      key,
+      bits.slice(0, i) + (bits[i] === "1" ? "0" : "1") + bits.slice(i + 1),
+    );
+  };
   const fieldInput = (field: Control) => {
     const { key, label } = field;
     if (field.type === "toggle")
@@ -88,6 +95,23 @@ export function Controls({
         </button>
       </div>
       {item.controls.map(fieldInput)}
+      {item.slug === "pulse-sequencer" && (
+        <div className="steps">
+          {["Kick", "Snare", "Hat"].map((voice, r) => (
+            <div key={voice}>
+              <span>{voice}</span>
+              {Array.from({ length: 8 }, (_, i) => (
+                <button
+                  key={i}
+                  aria-label={voice + " " + (i + 1)}
+                  aria-pressed={String(config.pattern)[r * 8 + i] === "1"}
+                  onClick={() => flip("pattern", r * 8 + i)}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
       {item.action && (
         <div className="transport-buttons">
           {item.action === "pulse" ? (
