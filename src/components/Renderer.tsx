@@ -5,6 +5,7 @@ import type { InstrumentProps } from "@/lib/instrument-frame";
 import KineticType from "@/registry/kinetic-type";
 import PressButton from "@/registry/press-button";
 import SlideSwitch from "@/registry/slide-switch";
+import HoldButton from "@/registry/hold-button";
 
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
@@ -76,6 +77,8 @@ export default function Renderer({
           }
         />
       );
+    case "hold-button":
+      return <HoldButton {...config} />;
     case "form-instrument":
       return <Form {...config} {...events} />;
     case "swing-pass":

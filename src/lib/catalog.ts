@@ -341,6 +341,37 @@ export const catalog: Item[] = [
     },
   },
   {
+    slug: "hold-button",
+    name: "Hold Button",
+    component: "HoldButton",
+    category: "UI",
+    hint: "Hold to confirm · Release early to cancel",
+    callback: "onConfirm",
+    tags: ["confirm", "unlock", "long press", "action"],
+    dependencies: [],
+    defaults: {
+      label: "Hold to unlock",
+      success: "Unlocked",
+      duration: 1200,
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 16),
+      text("success", "Success label", 16),
+      range("duration", "Hold time", 400, 3000, 100, "ms"),
+      disabled,
+    ],
+    presets: {
+      Unlock: {},
+      Confirm: {
+        label: "Hold to confirm",
+        success: "Confirmed",
+        duration: 800,
+      },
+      Secure: { label: "Hold to lock", success: "Locked", duration: 2000 },
+    },
+  },
+  {
     slug: "kinetic-type",
     name: "Kinetic Type",
     component: "KineticType",
