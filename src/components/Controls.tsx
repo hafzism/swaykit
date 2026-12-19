@@ -1,0 +1,136 @@
+import type { Item, Config, Control } from "@/lib/catalog";
+import { Pause, Play, RotateCcw, Waves } from "lucide-react";
+
+export function Controls({
+  item,
+  config,
+  change,
+  reset,
+  playing,
+  command,
+}: {
+  item: Item;
+  config: Config;
+  change: (config: Config) => void;
+  reset: () => void;
+  playing: boolean;
+  command: (action: string) => void;
+}) {
+  const update = (key: string, value: Config[string]) =>
+    change({ ...config, [key]: value });
+  const fieldInput = (field: Control) => {
+    const { key, label } = field;
+    if (field.type === "toggle")
+      return (
+        <label key={key} className="control-row">
+          {label}
+          <span className="switch">
+            <input
+              type="checkbox"
+              checked={Boolean(config[key])}
+              onChange={(e) => update(key, e.target.checked)}
+            />
+            <span />
+          </span>
+        </label>
+      );
+    return (
+      <label className="control-field" key={key}>
+        <span className="control-label">
+          {label}
+          {field.type === "range" && (
+            <output>
+              {config[key]}
+              {field.unit}
+            </output>
+          )}
+        </span>
+        {field.type === "text" ? (
+          <input
+            aria-label={label}
+            type="text"
+            maxLength={field.length}
+            value={String(config[key])}
+            onChange={(e) => update(key, e.target.value)}
+          />
+        ) : field.type === "select" ? (
+          <select
+            aria-label={label}
+            value={String(config[key])}
+            onChange={(e) => update(key, e.target.value)}
+          >
+            {field.options.map((value) => (
+              <option key={value} value={value}>
+                {value[0].toUpperCase() + value.slice(1)}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input
+            aria-label={label}
+            type="range"
+            value={Number(config[key])}
+            min={field.min}
+            max={field.max}
+            step={field.step}
+            onChange={(e) => update(key, Number(e.target.value))}
+          />
+        )}
+      </label>
+    );
+  };
+  return (
+    <>
+      <div className="controls-title">
+        Controls
+        <button aria-label="Reset settings" title="Reset" onClick={reset}>
+          <RotateCcw size={15} />
+        </button>
+      </div>
+      {item.controls.map(fieldInput)}
+      {item.action && (
+        <div className="transport-buttons">
+          {item.action === "pulse" ? (
+            <button onClick={() => command("pulse")}>
+              <Waves size={15} />
+              Pulse
+            </button>
+          ) : item.action === "play" ? (
+            <button onClick={() => command("play")}>
+              {playing ? <Pause size={14} /> : <Play size={14} />}
+              {playing ? "Pause" : "Play"}
+            </button>
+          ) : item.action === "advance" ? (
+            <>
+              <button onClick={() => command("zero")}>Clear</button>
+              <button onClick={() => command("advance")}>Count +1</button>
+            </>
+          ) : item.action === "swing" ? (
+            <button onClick={() => command("swing")}>Swing</button>
+          ) : item.action === "restart" ? (
+            <button onClick={() => command("restart")}>Restart maze</button>
+          ) : null}
+        </div>
+      )}
+      <div className="presets">
+        <span>Presets</span>
+        <div className="preset-buttons">
+          {Object.entries(item.presets).map(([name, patch]) => {
+            const values = { ...item.defaults, ...patch };
+            return (
+              <button
+                key={name}
+                aria-pressed={Object.keys(values).every(
+                  (k) => values[k] === config[k],
+                )}
+                onClick={() => change(values)}
+              >
+                {name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+}

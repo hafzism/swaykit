@@ -1,0 +1,42 @@
+"use client";
+import dynamic from "next/dynamic";
+import type { Config, Item, MediaValues } from "@/lib/catalog";
+import type { InstrumentProps } from "@/lib/instrument-frame";
+import KineticType from "@/registry/kinetic-type";
+
+const loading = () => (
+  <span className="render-loader" aria-label="Loading instrument" />
+);
+const Form = dynamic(() => import("@/registry/form-instrument"), {
+  ssr: false,
+  loading,
+});
+
+export default function Renderer({
+  media = {},
+  onCameraFile,
+  item,
+  config,
+  replay = 0,
+  onChange,
+  ...props
+}: InstrumentProps & {
+  item: Item;
+  config: Config;
+  replay?: number;
+  media?: MediaValues;
+  onCameraFile?: (file: File | null) => void;
+}) {
+  const events = {
+    ...props,
+    onChange: onChange
+      ? (next: Config) => onChange({ ...config, ...next })
+      : undefined,
+  };
+  switch (item.slug) {
+    case "form-instrument":
+      return <Form {...config} {...events} />;
+    default:
+      return <KineticType {...config} replayKey={replay} />;
+  }
+}
