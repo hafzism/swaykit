@@ -3,7 +3,7 @@
   "name": "kinetic-type",
   "type": "registry:component",
   "title": "Kinetic Type",
-  "description": "A configurable GSAP character reveal.",
+  "description": "A character-by-character reveal",
   "dependencies": [
     "gsap",
     "@gsap/react"

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import { catalog } from "@/lib/catalog";
+import { catalog } from "@/lib/kinetic-catalog";
 export default function Catalog() {
   const [query, setQuery] = useState(""),
     [filter, setFilter] = useState("All");

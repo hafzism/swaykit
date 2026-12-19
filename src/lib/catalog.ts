@@ -1,68 +1,233 @@
-import type { KineticTypeProps } from "@/registry/kinetic-type";
-export const catalog = [
+export type Config = Record<string, string | number | boolean>;
+type ControlBase = { key: string; label: string };
+export type Control = ControlBase &
+  (
+    | { type: "range"; min: number; max: number; step: number; unit: string }
+    | { type: "select"; options: string[] }
+    | { type: "toggle" }
+    | { type: "text"; length: number }
+  );
+export type MediaInput = {
+  key: "imageSrc" | "images" | "videoSrc" | "audioSrc" | "prizeImage";
+  kind: "image" | "images" | "video" | "audio";
+  label: string;
+};
+export type MediaValues = {
+  imageSrc?: string;
+  images?: string[];
+  videoSrc?: string;
+  audioSrc?: string;
+  prizeImage?: string;
+};
+export type Item = {
+  media?: MediaInput[];
+  slug: string;
+  name: string;
+  component: string;
+  category: "3D" | "UI";
+  callback?: string;
+  action?: "play" | "pulse" | "swing" | "advance" | "restart";
+  hint: string;
+  tags: string[];
+  dependencies: string[];
+  defaults: Config;
+  controls: Control[];
+  presets: Record<string, Config>;
+};
+const range = (
+  key: string,
+  label: string,
+  min = 0,
+  max = 100,
+  step = 1,
+  unit = "%",
+): Control => ({ key, label, type: "range", min, max, step, unit });
+const select = (key: string, label: string, ...options: string[]): Control => ({
+  key,
+  label,
+  type: "select",
+  options,
+});
+const toggle = (key: string, label: string): Control => ({
+  key,
+  label,
+  type: "toggle",
+});
+const text = (key: string, label: string, length: number): Control => ({
+  key,
+  label,
+  type: "text",
+  length,
+});
+const audio = toggle("sound", "Sound");
+const disabled = toggle("disabled", "Disabled");
+const metal = select("finish", "Finish", "silver", "graphite");
+const three = ["three", "@types/three"];
+export const catalog: Item[] = [
+
+
+
+  {
+    slug: "form-instrument",
+    name: "Form",
+    component: "FormInstrument",
+    category: "3D",
+    action: "pulse",
+    hint: "Press and drag the pins",
+    tags: ["surface", "pins", "3D", "waves", "physics"],
+    dependencies: three,
+    defaults: { mode: "wave", height: 72, frequency: 45, hold: false },
+    controls: [
+      select("mode", "Pattern", "wave", "ripple", "saddle"),
+      range("height", "Height"),
+      range("frequency", "Frequency"),
+      toggle("hold", "Hold motion"),
+    ],
+    presets: {
+      Rolling: {},
+      Echo: { mode: "ripple", height: 96, frequency: 34 },
+      Weave: { mode: "saddle", height: 95, frequency: 52 },
+      Still: { hold: true, height: 24 },
+    },
+  },
+
   {
     slug: "kinetic-type",
     name: "Kinetic Type",
-    category: "Text",
-    description:
-      "An expressive, character-by-character reveal. Your words, with a little more feeling.",
-    engine: "GSAP",
-    tags: ["text", "typography", "reveal", "gsap"],
+    component: "KineticType",
+    category: "UI",
+    hint: "A character-by-character reveal",
+    tags: ["typography", "reveal", "text", "animation"],
+    dependencies: ["gsap", "@gsap/react"],
+    defaults: {
+      text: "Make it move.",
+      size: 96,
+      duration: 1,
+      stagger: 0.06,
+      distance: 110,
+      font: "sans",
+      outline: false,
+    },
+    controls: [
+      text("text", "Your text", 100),
+      select("font", "Typeface", "sans", "serif", "mono"),
+      range("size", "Font size", 24, 160, 1, "px"),
+      range("duration", "Duration", 0.2, 3, 0.1, "s"),
+      range("stagger", "Character delay", 0, 0.2, 0.005, "s"),
+      range("distance", "Reveal distance", 0, 180, 5),
+      toggle("outline", "Outline text"),
+    ],
+    presets: {
+      Signature: {},
+      Editorial: {
+        text: "A little drama.",
+        font: "serif",
+        duration: 1.6,
+        stagger: 0.1,
+      },
+      Outline: { text: "Outside the lines.", outline: true, size: 76 },
+      "Quick cut": { text: "Less. But better.", duration: 0.6, stagger: 0.025 },
+    },
   },
 ];
-export const defaults: Required<KineticTypeProps> = {
-  text: "Make it move.",
-  size: 96,
-  duration: 1,
-  stagger: 0.06,
-  distance: 110,
-  font: "sans",
-  outline: false,
-  replayKey: 0,
-  paused: false,
-};
-export const presets = {
-  Signature: defaults,
-  Editorial: {
-    ...defaults,
-    text: "A little drama.",
-    font: "serif" as const,
-    duration: 1.6,
-    stagger: 0.1,
-  },
-  Outline: { ...defaults, text: "Outside the lines.", outline: true, size: 76 },
-  "Quick cut": {
-    ...defaults,
-    text: "Less. But better.",
-    duration: 0.6,
-    stagger: 0.025,
-  },
-};
-export function usageCode(config: Required<KineticTypeProps>) {
-  const { replayKey: _replay, paused: _paused, ...props } = config;
-  return `import KineticType from "./KineticType";\n\nexport default function Example() {\n  return (\n    <KineticType\n${Object.entries(
-    props,
+export const sections = [
+  { category: "3D", name: "3D Elements", path: "/components/" },
+  { category: "UI", name: "UI Components", path: "/ui/" },
+] as const;
+export const featured = catalog.filter((item) => item.category === "3D");
+export function parseConfig(item: Item, input: unknown): Config {
+  const config = { ...item.defaults };
+  if (!input || typeof input !== "object") return config;
+  const values = input as Config;
+  for (const control of item.controls) {
+    const { key, type } = control,
+      value = values[key];
+    if (type === "toggle" && typeof value === "boolean") config[key] = value;
+    if (type === "text" && typeof value === "string")
+      config[key] = value.slice(0, control.length);
+    if (
+      type === "select" &&
+      typeof value === "string" &&
+      control.options.includes(value)
+    )
+      config[key] = value;
+    if (
+      type === "range" &&
+      typeof value === "number" &&
+      Number.isFinite(value)
+    ) {
+      const stepped =
+        control.min +
+        Math.round((value - control.min) / control.step) * control.step;
+      config[key] = Math.min(
+        control.max,
+        Math.max(control.min, Number(stepped.toFixed(4))),
+      );
+    }
+  }
+  return config;
+}
+export function installCommand(origin: string, version: string) {
+  return `npm install ${origin}/npm/swaykit-${version}.tgz`;
+}
+// Only symbolic asset paths may cross the copy/share boundary.
+export function mediaExamples(item: Item, media: MediaValues = {}) {
+  const examples: Record<string, string | string[]> = {};
+  for (const { key, kind } of item.media ?? []) {
+    if (!media[key]) continue;
+    if (kind === "images")
+      examples[key] = (media.images ?? [])
+        .slice(0, 6)
+        .map((_, i) => "/images/photo-" + (i + 1) + ".jpg");
+    else
+      examples[key] =
+        kind === "audio"
+          ? "/audio/track.mp3"
+          : kind === "video"
+            ? "/video/clip.mp4"
+            : "/images/photo.jpg";
+  }
+  return examples;
+}
+export function installPrompt(
+  item: Item,
+  config: Config,
+  command: string,
+  media?: MediaValues,
+) {
+  const assets = mediaExamples(item, media);
+  const hint = Object.keys(assets).length
+    ? " Use these additional media props with my own local assets: " +
+      JSON.stringify(assets) +
+      "."
+    : "";
+  const callback = item.callback
+    ? ` Connect ${item.callback} to the app's action.`
+    : "";
+  return `Add ${item.name} to my React app. Run \`${command}\`, then import ${item.component} from "swaykit/${item.slug}". Use the installed component with these props: ${JSON.stringify(parseConfig(item, config))}. Keep it responsive and preserve touch and keyboard interaction.${callback}${hint}`;
+}
+export function usageCode(
+  item: Item,
+  config: Config,
+  standalone = false,
+  media?: MediaValues,
+) {
+  const name = item.component;
+  const path = standalone ? "./" + name : "swaykit/" + item.slug;
+  return `import ${name} from "${path}";\n\nexport default function Example() {\n  return (\n    <${name}\n${Object.entries(
+    { ...parseConfig(item, config), ...mediaExamples(item, media) },
   )
     .map(([key, value]) => `      ${key}={${JSON.stringify(value)}}`)
     .join("\n")}\n    />\n  );\n}`;
 }
-export function parseConfig(input: unknown): Required<KineticTypeProps> {
-  if (!input || typeof input !== "object") return { ...defaults };
-  const v = input as Record<string, unknown>;
-  const number = (key: keyof KineticTypeProps, low: number, high: number) =>
-    typeof v[key] === "number" && Number.isFinite(v[key])
-      ? Math.min(high, Math.max(low, v[key] as number))
-      : (defaults[key] as number);
-  return {
-    ...defaults,
-    text: typeof v.text === "string" ? v.text.slice(0, 100) : defaults.text,
-    size: number("size", 24, 160),
-    duration: number("duration", 0.2, 3),
-    stagger: number("stagger", 0, 0.2),
-    distance: number("distance", 0, 180),
-    font: ["sans", "serif", "mono"].includes(String(v.font))
-      ? (v.font as Required<KineticTypeProps>["font"])
-      : "sans",
-    outline: v.outline === true,
-  };
+export function playgroundPath(item: Item, config?: Config) {
+  return (
+    "/components/" +
+    item.slug +
+    "/" +
+    (config
+      ? "?config=" +
+        encodeURIComponent(JSON.stringify(parseConfig(item, config)))
+      : "")
+  );
 }

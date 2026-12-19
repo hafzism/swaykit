@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import KineticType from "@/registry/kinetic-type";
-import { defaults, parseConfig } from "@/lib/catalog";
+import { defaults, parseConfig } from "@/lib/kinetic-catalog";
 export default function Preview() {
   const [config, setConfig] = useState({ ...defaults }),
     [theme, setTheme] = useState("light");

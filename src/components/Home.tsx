@@ -13,7 +13,7 @@ import {
 import { Header, Footer } from "./Shell";
 import FormInstrument from "@/registry/form-instrument";
 import KineticType from "@/registry/kinetic-type";
-import { presets } from "@/lib/catalog";
+import { presets } from "@/lib/kinetic-catalog";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function Home() {
   const root = useRef<HTMLDivElement>(null),

@@ -17,7 +17,7 @@ import {
   Bookmark,
 } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import { defaults, parseConfig, presets, usageCode } from "@/lib/catalog";
+import { defaults, parseConfig, presets, usageCode } from "@/lib/kinetic-catalog";
 import type { KineticTypeProps } from "@/registry/kinetic-type";
 type Config = Required<KineticTypeProps>;
 type Tab = "Usage" | "Source" | "AI prompt" | "Install";

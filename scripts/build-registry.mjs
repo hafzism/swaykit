@@ -1,28 +1,34 @@
-import { readFile, mkdir, writeFile } from "node:fs/promises";
-const source = await readFile("src/registry/kinetic-type.tsx", "utf8");
+import { buildPackage } from "./package.mjs";
+import { mkdir, writeFile } from "node:fs/promises";
+import { loadModule, standalone } from "./source.mjs";
+
+const { catalog } = await loadModule("src/lib/catalog.ts");
 await mkdir("public/r", { recursive: true });
-await writeFile(
-  "public/r/kinetic-type.json",
-  JSON.stringify(
-    {
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: "kinetic-type",
-      type: "registry:component",
-      title: "Kinetic Type",
-      description: "A configurable GSAP character reveal.",
-      dependencies: ["gsap", "@gsap/react"],
-      files: [
-        {
-          path: "kinetic-type.tsx",
-          type: "registry:component",
-          target: "components/swaykit/KineticType.tsx",
-          content: source,
-        },
-      ],
-    },
-    null,
-    2,
-  ),
-);
 await mkdir("public/source", { recursive: true });
-await writeFile("public/source/KineticType.tsx", source);
+for (const item of catalog) {
+  const source = await standalone(item.slug);
+  const file = item.component + ".tsx";
+  const registry = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: item.slug,
+    type: "registry:component",
+    title: item.name,
+    description: item.hint,
+    dependencies: item.dependencies,
+    files: [
+      {
+        path: item.slug + ".tsx",
+        type: "registry:component",
+        target: "components/swaykit/" + file,
+        content: source,
+      },
+    ],
+  };
+  await writeFile(
+    "public/r/" + item.slug + ".json",
+    JSON.stringify(registry, null, 2) + "\n",
+  );
+  await writeFile("public/source/" + file, source);
+}
+
+await buildPackage(catalog);

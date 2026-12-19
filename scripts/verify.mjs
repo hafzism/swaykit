@@ -1,16 +1,37 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
-const catalogSource = await readFile("src/lib/catalog.ts", "utf8");
-const compiled = ts.transpileModule(catalogSource, {
-  compilerOptions: { module: ts.ModuleKind.ESNext },
-}).outputText;
-const { defaults, parseConfig, usageCode, presets } = await import(
-  `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
+import { loadModule } from "./source.mjs";
+const {
+  catalog,
+  mediaExamples,
+  parseConfig,
+  usageCode,
+  playgroundPath,
+  installCommand,
+  installPrompt,
+  featured,
+} = await loadModule("src/lib/catalog.ts");
+const metadata = JSON.parse(await readFile("public/npm/swaykit", "utf8"));
+const { version } = JSON.parse(await readFile("package.json", "utf8"));
+assert.equal(metadata["dist-tags"].latest, version);
+const manifest = metadata.versions[version];
+const tarball = new URL(manifest.dist.tarball);
+const install = installCommand(tarball.origin, version);
+assert.equal(install, "npm install " + tarball.href);
+const archive = await readFile("public" + tarball.pathname);
+assert.equal(
+  manifest.dist.integrity,
+  "sha512-" + createHash("sha512").update(archive).digest("base64"),
 );
-assert.deepEqual(parseConfig(null), defaults);
-const invalid = parseConfig({
+for (const item of featured) {
+  const poster = await readFile("public/models/" + item.slug + ".webp");
+  assert.equal(poster.toString("ascii", 8, 12), "WEBP");
+}
+const type = catalog.find((item) => item.slug === "kinetic-type");
+const invalid = parseConfig(type, {
   text: "a".repeat(300),
   size: -50,
   duration: Infinity,
@@ -19,56 +40,85 @@ const invalid = parseConfig({
   font: "unknown",
   outline: "true",
 });
-assert.equal(invalid.text.length, 100);
-assert.equal(invalid.size, 24);
-assert.equal(invalid.duration, defaults.duration);
-assert.equal(invalid.stagger, 0.2);
-assert.equal(invalid.distance, 0);
-assert.equal(invalid.font, "sans");
-assert.equal(invalid.outline, false);
-for (const config of [
-  ...Object.values(presets),
-  { ...defaults, text: 'Quotes " and backslashes \\ and\nnewlines <>&' },
-]) {
-  const parsed = parseConfig(JSON.parse(JSON.stringify(config)));
-  assert.equal(parsed.text, config.text);
-  const code = usageCode(parsed);
-  assert.ok(code.includes(`text={${JSON.stringify(parsed.text)}}`));
-  assert.ok(!code.includes("replayKey="));
-  const ast = ts.createSourceFile(
-    "example.tsx",
-    code,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
+assert.deepEqual(invalid, {
+  ...type.defaults,
+  text: "a".repeat(100),
+  size: 24,
+  stagger: 0.2,
+  distance: 0,
+});
+const sizes = JSON.parse(await readFile("public/npm/sizes.json", "utf8"));
+assert.deepEqual(
+  Object.keys(sizes),
+  catalog.map((item) => item.slug),
+);
+assert.equal(new Set(catalog.map((item) => item.slug)).size, catalog.length);
+const files = new Map();
+for (const item of catalog) {
+  const source = await readFile(
+    "public/source/" + item.component + ".tsx",
+    "utf8",
   );
+  const registry = JSON.parse(
+    await readFile("public/r/" + item.slug + ".json", "utf8"),
+  );
+  assert.equal(registry.files[0].content, source);
   assert.equal(
-    ast.parseDiagnostics.length,
-    0,
-    "Exported JSX must remain valid for arbitrary text",
+    registry.files[0].target,
+    "components/swaykit/" + item.component + ".tsx",
   );
+  assert.deepEqual(registry.dependencies, item.dependencies);
+  assert.ok(manifest.exports["./" + item.slug]?.types);
+  for (const dep of item.dependencies) assert.ok(manifest.dependencies[dep]);
+  assert.ok(!/from ["'](?:@\/|\.)/.test(source), "No local imports");
+  assert.deepEqual(parseConfig(item, null), item.defaults);
+  assert.ok(sizes[item.slug] > 0);
+  const patches = [...Object.values(item.presets)];
+  if (item === type)
+    patches.push({ text: 'Quotes " and backslashes \\ and\nnewlines <>&' });
+  for (const [i, patch] of patches.entries()) {
+    const config = { ...item.defaults, ...patch };
+    const url = new URL(playgroundPath(item, config), "https://example.com");
+    const restored = parseConfig(
+      item,
+      JSON.parse(url.searchParams.get("config")),
+    );
+    assert.deepEqual(restored, config);
+    const prompt = installPrompt(item, restored, install);
+    assert.ok(prompt.includes(install));
+    assert.ok(prompt.includes(JSON.stringify(restored)));
+    assert.ok(prompt.includes("swaykit/" + item.slug));
+    assert.ok(!prompt.includes(source) && prompt.length < 1000);
+    assert.ok(
+      usageCode(item, restored).includes('from "swaykit/' + item.slug + '"'),
+    );
+    const code = usageCode(item, restored, true);
+    if (item === type)
+      assert.ok(code.includes("text={" + JSON.stringify(config.text) + "}"));
+    files.set("public/source/" + item.component + i + ".tsx", code);
+  }
 }
-const source = await readFile("src/registry/kinetic-type.tsx", "utf8");
-const registry = JSON.parse(
-  await readFile("public/r/kinetic-type.json", "utf8"),
-);
-assert.equal(
-  registry.files[0].content,
-  source,
-  "Registry must deliver the exact preview source",
-);
-assert.equal(await readFile("public/source/KineticType.tsx", "utf8"), source);
-assert.deepEqual(registry.dependencies, ["gsap", "@gsap/react"]);
+// Typecheck the generated usage for every preset against the standalone files.
+const options = {
+  target: ts.ScriptTarget.ES2020,
+  module: ts.ModuleKind.ESNext,
+  moduleResolution: ts.ModuleResolutionKind.Bundler,
+  jsx: ts.JsxEmit.ReactJSX,
+  strict: true,
+  skipLibCheck: true,
+  noEmit: true,
+};
+const host = ts.createCompilerHost(options);
+const read = host.readFile;
+host.readFile = (file) => files.get(file) ?? read(file);
+const program = ts.createProgram([...files.keys()], options, host);
+const errors = ts.getPreEmitDiagnostics(program);
+assert.equal(errors.length, 0, ts.formatDiagnostics(errors, host));
 console.log(
-  "Verified configuration bounds, round trips, JSX escaping, and exact registry source.",
+  "Verified standalone registry files, usage examples, config bounds and shared presets.",
 );
-
-const fieldSource = await readFile("src/lib/form-dynamics.ts", "utf8");
-const fieldCompiled = ts.transpileModule(fieldSource, {
-  compilerOptions: { module: ts.ModuleKind.ESNext },
-}).outputText;
-const { PinField, surfaceHeight, fieldModes } = await import(
-  `data:text/javascript;base64,${Buffer.from(fieldCompiled).toString("base64")}`
+const { PinField, surfaceHeight, fieldModes } = await loadModule(
+  "src/lib/form-dynamics.ts",
 );
 const idlePointer = { x: 0, z: 0, down: false, active: false };
 const lattice = new PinField(15, 15, 0.208),
