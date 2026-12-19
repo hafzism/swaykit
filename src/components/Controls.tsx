@@ -112,6 +112,20 @@ export function Controls({
           ))}
         </div>
       )}
+      {item.slug === "mix-console" && (
+        <div className="mute-buttons">
+          {["Bass", "Keys", "Pad", "Lead"].map((name, i) => (
+            <button
+              key={name}
+              aria-label={"Mute " + name}
+              aria-pressed={String(config.mutes)[i] === "1"}
+              onClick={() => flip("mutes", i)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
       {item.action && (
         <div className="transport-buttons">
           {item.action === "pulse" ? (

@@ -19,6 +19,10 @@ const Loop = dynamic(() => import("@/registry/loop-deck"), {
   ssr: false,
   loading,
 });
+const Mix = dynamic(() => import("@/registry/mix-console"), {
+  ssr: false,
+  loading,
+});
 
 export default function Renderer({
   media = {},
@@ -48,6 +52,8 @@ export default function Renderer({
       return <Pulse {...config} {...events} />;
     case "loop-deck":
       return <Loop {...config} audioSrc={media.audioSrc} {...events} />;
+    case "mix-console":
+      return <Mix {...config} {...events} />;
     default:
       return <KineticType {...config} replayKey={replay} />;
   }

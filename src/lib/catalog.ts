@@ -132,6 +132,37 @@ export const catalog: Item[] = [
       Silent: { sound: false },
     },
   },
+  {
+    slug: "mix-console",
+    name: "Mix",
+    component: "MixConsole",
+    category: "3D",
+    action: "play",
+    hint: "Drag the faders or mute a channel",
+    tags: ["audio", "3D", "mixer", "fader", "slider", "music"],
+    dependencies: three,
+    defaults: {
+      bass: 74,
+      keys: 42,
+      pad: 85,
+      lead: 56,
+      mutes: "0000",
+      sound: true,
+    },
+    controls: [
+      range("bass", "Bass"),
+      range("keys", "Keys"),
+      range("pad", "Pad"),
+      range("lead", "Lead"),
+      audio,
+    ],
+    presets: {
+      Studio: {},
+      Ambient: { bass: 22, keys: 65, pad: 96, lead: 18 },
+      Bass: { bass: 94, keys: 30, pad: 47, lead: 14 },
+      Flat: { bass: 60, keys: 60, pad: 60, lead: 60 },
+    },
+  },
 
   {
     slug: "kinetic-type",
