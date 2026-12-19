@@ -15,6 +15,10 @@ const Pulse = dynamic(() => import("@/registry/pulse-sequencer"), {
   ssr: false,
   loading,
 });
+const Loop = dynamic(() => import("@/registry/loop-deck"), {
+  ssr: false,
+  loading,
+});
 
 export default function Renderer({
   media = {},
@@ -42,6 +46,8 @@ export default function Renderer({
       return <Form {...config} {...events} />;
     case "pulse-sequencer":
       return <Pulse {...config} {...events} />;
+    case "loop-deck":
+      return <Loop {...config} audioSrc={media.audioSrc} {...events} />;
     default:
       return <KineticType {...config} replayKey={replay} />;
   }

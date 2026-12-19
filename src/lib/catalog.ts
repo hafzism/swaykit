@@ -108,6 +108,30 @@ export const catalog: Item[] = [
       Blank: { pattern: "000000000000000000000000" },
     },
   },
+  {
+    slug: "loop-deck",
+    media: [{ key: "audioSrc", label: "Audio track", kind: "audio" }],
+    name: "Loop",
+    component: "LoopDeck",
+    category: "3D",
+    action: "play",
+    hint: "Press play or spin the record",
+    tags: ["turntable", "audio", "vinyl", "music", "3D", "player"],
+    dependencies: three,
+    defaults: { label: "Side A", speed: 100, position: 0, sound: true },
+    controls: [
+      text("label", "Record label", 14),
+      range("speed", "Speed", 50, 150),
+      range("position", "Cue point"),
+      audio,
+    ],
+    presets: {
+      Original: {},
+      Slow: { label: "After hours", speed: 68, position: 25 },
+      Fast: { label: "45 RPM", speed: 135 },
+      Silent: { sound: false },
+    },
+  },
 
   {
     slug: "kinetic-type",

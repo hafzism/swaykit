@@ -134,6 +134,9 @@ export function Controls({
           ) : item.action === "restart" ? (
             <button onClick={() => command("restart")}>Restart maze</button>
           ) : null}
+          {item.slug === "loop-deck" && (
+            <button onClick={() => command("cue")}>Cue</button>
+          )}
         </div>
       )}
       <div className="presets">
