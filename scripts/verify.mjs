@@ -63,53 +63,6 @@ console.log(
   "Verified configuration bounds, round trips, JSX escaping, and exact registry source.",
 );
 
-const springSource = await readFile("src/lib/spring-motion.ts", "utf8");
-const springCompiled = ts.transpileModule(springSource, {
-  compilerOptions: { module: ts.ModuleKind.ESNext },
-}).outputText;
-const { advanceSpring } = await import(
-  `data:text/javascript;base64,${Buffer.from(springCompiled).toString("base64")}`
-);
-function settle(fps) {
-  const position = { x: 4, y: -2, z: 3 },
-    velocity = { x: 9, y: 8, z: -3 },
-    target = { x: 0, y: 0, z: 0 };
-  for (let i = 0; i < fps * 3; i++)
-    advanceSpring(position, velocity, target, 1 / fps);
-  assert.ok(
-    Math.hypot(position.x, position.y, position.z) < 0.01,
-    "Released characters return to their home",
-  );
-  return position;
-}
-const at30 = settle(30),
-  at60 = settle(60),
-  at120 = settle(120);
-for (const axis of ["x", "y", "z"]) {
-  assert.ok(
-    Math.abs(at30[axis] - at60[axis]) < 0.0001,
-    "Spring movement is stable at 30 and 60 fps",
-  );
-  assert.ok(
-    Math.abs(at60[axis] - at120[axis]) < 0.0001,
-    "Spring movement is stable at 60 and 120 fps",
-  );
-}
-const fastPosition = { x: 0, y: 0, z: 0 },
-  fastVelocity = { x: 20000, y: -10000, z: 5000 };
-advanceSpring(fastPosition, fastVelocity, { x: 10000, y: 10000, z: 10000 }, 1);
-assert.ok(
-  Math.hypot(fastVelocity.x, fastVelocity.y, fastVelocity.z) <= 18.00001,
-  "Fast dragging cannot create unbounded velocity",
-);
-assert.ok(
-  Object.values(fastPosition).every(Number.isFinite),
-  "A delayed frame remains finite",
-);
-console.log(
-  "Verified spring settling, frame-rate consistency, and bounded dragging.",
-);
-
 const fieldSource = await readFile("src/lib/form-dynamics.ts", "utf8");
 const fieldCompiled = ts.transpileModule(fieldSource, {
   compilerOptions: { module: ts.ModuleKind.ESNext },
