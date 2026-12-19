@@ -378,6 +378,32 @@ export const catalog: Item[] = [
     },
   },
   {
+    slug: "rail-slider",
+    name: "Rail Slider",
+    component: "RailSlider",
+    category: "UI",
+    hint: "Drag the fader or tap the rail",
+    callback: "onValueChange",
+    tags: ["range", "fader", "level", "input"],
+    dependencies: [],
+    defaults: {
+      label: "Intensity",
+      finish: "silver",
+      defaultValue: 64,
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 20),
+      metal,
+      range("defaultValue", "Value"),
+      disabled,
+    ],
+    presets: {
+      Silver: {},
+      Graphite: { finish: "graphite", label: "Opacity", defaultValue: 38 },
+    },
+  },
+  {
     slug: "hold-button",
     name: "Hold Button",
     component: "HoldButton",

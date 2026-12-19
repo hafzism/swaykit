@@ -6,6 +6,7 @@ import KineticType from "@/registry/kinetic-type";
 import PressButton from "@/registry/press-button";
 import SlideSwitch from "@/registry/slide-switch";
 import FoilCard from "@/registry/foil-card";
+import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
 
 const loading = () => (
@@ -86,6 +87,16 @@ export default function Renderer({
           flipped={Boolean(config.defaultFlipped)}
           onFlip={(defaultFlipped) =>
             events.onChange?.({ ...config, defaultFlipped })
+          }
+        />
+      );
+    case "rail-slider":
+      return (
+        <RailSlider
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) =>
+            events.onChange?.({ ...config, defaultValue })
           }
         />
       );
