@@ -11,6 +11,10 @@ const Form = dynamic(() => import("@/registry/form-instrument"), {
   ssr: false,
   loading,
 });
+const Lamp = dynamic(() => import("@/registry/desk-lamp"), {
+  ssr: false,
+  loading,
+});
 const Pulse = dynamic(() => import("@/registry/pulse-sequencer"), {
   ssr: false,
   loading,
@@ -48,6 +52,8 @@ export default function Renderer({
   switch (item.slug) {
     case "form-instrument":
       return <Form {...config} {...events} />;
+    case "desk-lamp":
+      return <Lamp {...config} {...events} />;
     case "pulse-sequencer":
       return <Pulse {...config} {...events} />;
     case "loop-deck":
