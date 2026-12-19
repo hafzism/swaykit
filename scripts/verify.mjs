@@ -169,3 +169,70 @@ for (const mode of fieldModes) {
 console.log(
   "Verified FORM wave propagation, energy decay, bounded pressure, and reset.",
 );
+
+const { SteelBall, railsFor, goal, radius } = await loadModule(
+  "src/lib/maze-physics.ts",
+);
+const routes = {
+  switchback: [
+    [-3, -1],
+    [-3, 2.1],
+    [-1.56, 2.1],
+    [-1.56, -2.22],
+    [0.93, -2.22],
+    [0.93, 2.22],
+    [2.9, 2.22],
+    [2.9, -1.96],
+  ],
+  spiral: [
+    [-3.36, 2.18],
+    [3.36, 2.18],
+  ],
+  open: [
+    [-3.36, 2.15],
+    [0, 2.15],
+    [0, -1.98],
+  ],
+};
+for (const [layout, route] of Object.entries(routes)) {
+  const ball = new SteelBall(),
+    rails = railsFor(layout);
+  for (const [x, y] of [...route, [goal.x, goal.y]]) {
+    for (let i = 0; i < 210 && !ball.sunk; i++) {
+      // Steer towards each waypoint using only tilt forces, never setting the ball position.
+      const steer = (delta, speed) =>
+        Math.min(25, Math.max(-25, delta * 26 - speed * 6));
+      ball.step(
+        1 / 60,
+        steer(x - ball.x, ball.vx),
+        steer(y - ball.y, ball.vy),
+        rails,
+        3,
+      );
+    }
+  }
+  assert.ok(ball.sunk, layout + " must be solvable");
+  ball.restart();
+  assert.deepEqual(ball, new SteelBall());
+  for (let i = 0; i < 700; i++) {
+    ball.step(
+      0.05,
+      36 * Math.sin(i * 0.09),
+      36 * Math.cos(i * 0.13),
+      rails,
+      1.2,
+    );
+    for (const [x, y, w, h] of rails) {
+      const distance = Math.hypot(
+        Math.max(0, Math.abs(ball.x - x) - w / 2),
+        Math.max(0, Math.abs(ball.y - y) - h / 2),
+      );
+      assert.ok(
+        distance >= radius - 1e-5,
+        layout + " marble must stay outside the walls",
+      );
+    }
+    if (ball.sunk) ball.restart();
+  }
+}
+console.log("Verified all maze routes, wall collisions, goals and restarts.");

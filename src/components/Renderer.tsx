@@ -15,6 +15,10 @@ const Flip = dynamic(() => import("@/registry/flip-counter"), {
   ssr: false,
   loading,
 });
+const Maze = dynamic(() => import("@/registry/tilt-maze"), {
+  ssr: false,
+  loading,
+});
 const Lamp = dynamic(() => import("@/registry/desk-lamp"), {
   ssr: false,
   loading,
@@ -58,6 +62,8 @@ export default function Renderer({
       return <Form {...config} {...events} />;
     case "flip-counter":
       return <Flip {...config} {...events} />;
+    case "tilt-maze":
+      return <Maze {...config} {...events} />;
     case "desk-lamp":
       return <Lamp {...config} {...events} />;
     case "pulse-sequencer":
