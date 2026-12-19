@@ -338,6 +338,9 @@ export default function Playground({
               <iframe
                 ref={frame}
                 src="/preview/"
+                allow={
+                  item.slug === "instant-camera" ? "camera 'self'" : undefined
+                }
                 title={item.name + " live preview"}
                 className="preview-iframe"
                 style={{

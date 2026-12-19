@@ -30,6 +30,36 @@ for (const item of featured) {
   const poster = await readFile("public/models/" + item.slug + ".webp");
   assert.equal(poster.toString("ascii", 8, 12), "WEBP");
 }
+const { squareFrame, filmProgress } = await loadModule(
+  "src/lib/instant-film.ts",
+);
+const camera = catalog.find((i) => i.slug === "instant-camera");
+assert.deepEqual(squareFrame(1600, 1200, 1), { left: 200, top: 0, size: 1200 });
+assert.deepEqual(squareFrame(1200, 1600, 3), {
+  left: 400,
+  top: 600,
+  size: 400,
+});
+assert.equal(squareFrame(1920, 1080, 0).size, 1080);
+assert.equal(squareFrame(1920, 1080, 12).size, 360);
+assert.equal(filmProgress(0).feed, 0);
+assert.equal(filmProgress(0.82).lift, 0);
+assert.equal(filmProgress(1.2).feed, 1);
+assert.equal(filmProgress(1.75).done, false);
+assert.equal(filmProgress(2.6).done, true);
+assert.equal(filmProgress(2.6).reveal, 1);
+const withPhoto = {
+  ...camera.defaults,
+  photo: "private",
+  src: "blob:local",
+  stream: "media",
+};
+assert.deepEqual(parseConfig(camera, withPhoto), camera.defaults);
+assert.ok(!installPrompt(camera, withPhoto, install).includes("blob:local"));
+console.log(
+  "Verified instant camera framing, print timing and photo isolation.",
+);
+
 const { keyboardLayout, editKey, paintKey, paintKeys, paintSlot } =
   await loadModule("src/lib/keyboard-layout.ts");
 for (const [compact, alternate, violet] of [

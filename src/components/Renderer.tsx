@@ -12,6 +12,10 @@ import HoldButton from "@/registry/hold-button";
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
 );
+const Camera = dynamic(() => import("@/registry/instant-camera"), {
+  ssr: false,
+  loading,
+});
 const Keyboard = dynamic(() => import("@/registry/mechanical-keyboard"), {
   ssr: false,
   loading,
@@ -71,6 +75,15 @@ export default function Renderer({
       : undefined,
   };
   switch (item.slug) {
+    case "instant-camera":
+      return (
+        <Camera
+          {...config}
+          onFileChange={onCameraFile}
+          imageSrc={media.imageSrc}
+          {...events}
+        />
+      );
     case "mechanical-keyboard":
       return <Keyboard {...config} {...events} />;
     case "press-button":
