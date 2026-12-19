@@ -315,6 +315,32 @@ export const catalog: Item[] = [
     },
   },
   {
+    slug: "slide-switch",
+    name: "Slide Switch",
+    component: "SlideSwitch",
+    category: "UI",
+    hint: "Tap or drag the metal thumb",
+    callback: "onCheckedChange",
+    tags: ["toggle", "power", "settings", "on", "off"],
+    dependencies: [],
+    defaults: {
+      label: "Power",
+      finish: "silver",
+      defaultChecked: true,
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 32),
+      metal,
+      toggle("defaultChecked", "Switched on"),
+      disabled,
+    ],
+    presets: {
+      Silver: {},
+      Graphite: { finish: "graphite", defaultChecked: false },
+    },
+  },
+  {
     slug: "kinetic-type",
     name: "Kinetic Type",
     component: "KineticType",

@@ -1473,6 +1473,10 @@ p {
 .live-stage.hold-button {
   background: linear-gradient(140deg, #ebece8, #d7d8d3);
 }
+.live-stage.slide-switch,
+.live-stage.rail-slider {
+  background: linear-gradient(140deg, #e0e1dc, #efefeb);
+}
 a.specimen-info {
   min-height: 48px;
 }
