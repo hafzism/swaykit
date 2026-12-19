@@ -1,0 +1,149 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { gzipSync } from "node:zlib";
+import ts from "typescript";
+
+// Emit only the components and the modules they import. The site stays private.
+export async function buildPackage(catalog) {
+  const root = JSON.parse(await readFile("package.json", "utf8"));
+  const out = await mkdtemp(join(tmpdir(), "swaykit-"));
+  const registry = "public/npm";
+  try {
+    const options = {
+      rootDir: "src",
+      outDir: out,
+      target: ts.ScriptTarget.ES2020,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      jsx: ts.JsxEmit.ReactJSX,
+      strict: true,
+      declaration: true,
+      skipLibCheck: true,
+      noEmitOnError: true,
+    };
+    const host = ts.createCompilerHost(options);
+    const program = ts.createProgram(
+      catalog.map((i) => "src/registry/" + i.slug + ".tsx"),
+      options,
+      host,
+    );
+    const build = program.emit(undefined, (file, data, ...rest) => {
+      // ESM consumers need file extensions, including in type declarations.
+      const esm = data.replace(/from "(\.\.?\/[^"]+)"/g, 'from "$1.js"');
+      host.writeFile(file, esm, ...rest);
+    });
+    if (build.emitSkipped)
+      throw new Error(ts.formatDiagnostics(build.diagnostics, host));
+
+    // Include shared modules once per entry. Measure the actual emitted JS, excluding external packages.
+    const sizes = {};
+    for (const { slug } of catalog) {
+      const seen = new Set(),
+        parts = [];
+      async function collect(file) {
+        if (seen.has(file)) return;
+        seen.add(file);
+        const source = await readFile(file, "utf8");
+        parts.push(source);
+        for (const { fileName } of ts.preProcessFile(source, true, true)
+          .importedFiles) {
+          if (fileName.startsWith("."))
+            await collect(join(dirname(file), fileName));
+        }
+      }
+      await collect(join(out, "registry", slug + ".js"));
+      sizes[slug] = gzipSync(parts.join("\n")).length;
+    }
+    const exports = {};
+    const index = ['"use client";'];
+    for (const { slug, component } of catalog) {
+      const base = "./registry/" + slug;
+      exports["./" + slug] = { types: base + ".d.ts", default: base + ".js" };
+      index.push(`export { default as ${component} } from "${base}.js";`);
+    }
+    const dependencies = {};
+    for (const dep of new Set(catalog.flatMap((i) => i.dependencies))) {
+      dependencies[dep] = root.dependencies[dep] ?? root.devDependencies[dep];
+      if (!dependencies[dep]) throw new Error("Unknown dependency: " + dep);
+    }
+    const manifest = {
+      name: "swaykit",
+      version: root.version,
+      type: "module",
+      sideEffects: false,
+      description:
+        "Interactive 3D elements and tactile UI components for React.",
+      main: "./index.js",
+      types: "./index.d.ts",
+      exports: {
+        ".": { types: "./index.d.ts", default: "./index.js" },
+        ...exports,
+      },
+      peerDependencies: {
+        react: "^18.2.0 || ^19.0.0",
+        "react-dom": "^18.2.0 || ^19.0.0",
+      },
+      dependencies,
+    };
+    for (const file of ["index.js", "index.d.ts"]) {
+      await writeFile(join(out, file), index.join("\n") + "\n");
+    }
+    await writeFile(
+      join(out, "package.json"),
+      JSON.stringify(manifest, null, 2),
+    );
+    await writeFile(
+      join(out, "README.md"),
+      [
+        "# SwayKit",
+        "",
+        manifest.description,
+        "",
+        "Import only what you use.",
+        "",
+        "```tsx",
+        ...catalog.map(
+          ({ slug, component }) =>
+            `import ${component} from "swaykit/${slug}";`,
+        ),
+        "```",
+        "",
+      ].join("\n"),
+    );
+    const [pack] = JSON.parse(
+      execFileSync("npm", ["pack", "--ignore-scripts", "--json"], {
+        cwd: out,
+        encoding: "utf8",
+      }),
+    );
+    const archive = await readFile(join(out, pack.filename));
+    const hostName =
+      process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    const origin =
+      process.env.SWAYKIT_REGISTRY_ORIGIN ||
+      (hostName ? "https://" + hostName : "http://localhost:3001");
+    const dist = {
+      tarball: new URL("/npm/" + pack.filename, origin).href,
+      integrity:
+        "sha512-" + createHash("sha512").update(archive).digest("base64"),
+      shasum: pack.shasum,
+    };
+    const metadata = {
+      name: manifest.name,
+      "dist-tags": { latest: manifest.version },
+      versions: { [manifest.version]: { ...manifest, dist } },
+    };
+    await mkdir(registry, { recursive: true });
+    await writeFile(join(registry, "sizes.json"), JSON.stringify(sizes));
+    await writeFile(join(registry, pack.filename), archive);
+    await writeFile(join(registry, manifest.name), JSON.stringify(metadata));
+    console.log(
+      `Packed ${catalog.length} components in ${pack.filename} (${Math.round(archive.length / 1024)} kB).`,
+    );
+  } finally {
+    await rm(out, { recursive: true, force: true });
+  }
+}
