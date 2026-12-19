@@ -11,7 +11,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import FormInstrument from "./FormInstrument";
+import FormInstrument from "@/registry/form-instrument";
 import KineticType from "@/registry/kinetic-type";
 import { presets } from "@/lib/catalog";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -53,7 +53,9 @@ export default function Home() {
     <div ref={root}>
       <Header />
       <main id="main">
-        <FormInstrument />
+        <section id="form-instrument" className="form-instrument">
+          <FormInstrument />
+        </section>
         <section className="collection section-pad" id="collection">
           <div className="section-top reveal">
             <span className="eyebrow">01 / THE COLLECTION</span>

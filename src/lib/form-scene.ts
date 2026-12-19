@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { sceneControls } from "./scene-controls";
+import { studioLight } from "./studio-light";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import {
   PinField,
@@ -13,12 +14,13 @@ export type FormState = {
   amplitude: number;
   rate: number;
   held: boolean;
-  action: string;
+  studio?: Record<string, string | number | boolean>;
 };
 export type FormScene = {
   resize(): void;
   setActive(active: boolean): void;
   dispose(): void;
+  sync(next: FormState): void;
   setMode(mode: FieldMode): void;
   setAmplitude(value: number): void;
   setRate(value: number): void;
@@ -30,10 +32,11 @@ type Part = "field" | "dial" | "fader" | "hold" | "pulse" | "case" | FieldMode;
 const clamp = THREE.MathUtils.clamp,
   TAU = Math.PI * 2;
 
-export async function createFormScene(
+export function createFormScene(
   canvas: HTMLCanvasElement,
   onChange: (state: FormState) => void,
-): Promise<FormScene> {
+  initial: FormState,
+): FormScene {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -52,18 +55,16 @@ export async function createFormScene(
     camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
   const rig = new THREE.Group();
   scene.add(rig);
-  const envScene = new RoomEnvironment();
-  const pmrem = new THREE.PMREMGenerator(renderer),
-    environment = pmrem.fromScene(envScene, 0.035);
-  scene.environment = environment.texture;
+  const environment = studioLight();
+  scene.environment = environment;
   scene.environmentIntensity = 0.8;
-  envScene.dispose();
-  pmrem.dispose();
+
   scene.add(new THREE.HemisphereLight(0xffffff, 0x70706e, 2.1));
   const key = new THREE.DirectionalLight(0xffffff, 4.5);
   key.position.set(-4, 10, 6);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  const shadowSize = canvas.clientWidth < 700 ? 512 : 1024;
+  key.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(key.shadow.camera, {
     left: -9,
     right: 9,
@@ -512,13 +513,10 @@ export async function createFormScene(
   softShadow.position.set(0.3, -0.58, 0.4);
   scene.add(softShadow);
 
-  let state: FormState = {
-    mode: "wave",
-    amplitude: 0.72,
-    rate: 0.45,
-    held: false,
-    action: "Brush the surface. Feel the response.",
-  };
+  let state: FormState = { ...initial };
+  softShadow.userData.softShadow = true;
+  const controls = sceneControls(scene, camera, renderer);
+  controls.sync(initial.studio ?? {});
   let active = false,
     disposed = false,
     frame = 0,
@@ -568,13 +566,23 @@ export async function createFormScene(
   let captureTarget: HTMLElement = canvas;
   // Only the projected object owns touch gestures. The surrounding stage scrolls normally.
   const touchSurface = document.createElement("div");
-  touchSurface.className = "form-touch-surface";
+  touchSurface.style.cssText =
+    "position:absolute;z-index:2;touch-action:none;user-select:none;-webkit-touch-callout:none";
   touchSurface.setAttribute("aria-hidden", "true");
   canvas.parentElement!.appendChild(touchSurface);
   const projected = new THREE.Vector3();
   const coarsePointer = window.matchMedia("(pointer: coarse)");
   function placeTouchSurface() {
-    if (canvas.clientWidth > 760 && !coarsePointer.matches) return;
+    const width = canvas.clientWidth,
+      height = canvas.clientHeight;
+    const useOverlay = width <= 760 || coarsePointer.matches;
+    if (!useOverlay) {
+      touchSurface.style.display = "none";
+      canvas.style.pointerEvents = "auto";
+      return;
+    }
+    canvas.style.pointerEvents = "none";
+    touchSurface.style.display = "block";
     rig.updateMatrixWorld();
     camera.updateMatrixWorld();
     let left = Infinity,
@@ -585,17 +593,17 @@ export async function createFormScene(
       for (const y of [-0.58, 2.3])
         for (const z of [-3.5, 3.5]) {
           projected.set(x, y, z).applyMatrix4(rig.matrixWorld).project(camera);
-          const px = ((projected.x + 1) * canvas.clientWidth) / 2;
-          const py = ((1 - projected.y) * canvas.clientHeight) / 2;
+          const px = ((projected.x + 1) * width) / 2;
+          const py = ((1 - projected.y) * height) / 2;
           left = Math.min(left, px);
           right = Math.max(right, px);
           top = Math.min(top, py);
           bottom = Math.max(bottom, py);
         }
     left = Math.max(18, left - 8);
-    right = Math.min(canvas.clientWidth - 18, right + 8);
+    right = Math.min(width - 18, right + 8);
     top = Math.max(0, top - 8);
-    bottom = Math.min(canvas.clientHeight, bottom + 8);
+    bottom = Math.min(height, bottom + 8);
     Object.assign(touchSurface.style, {
       left: `${left}px`,
       top: `${top}px`,
@@ -603,8 +611,7 @@ export async function createFormScene(
       height: `${bottom - top}px`,
     });
   }
-  function publish(action?: string) {
-    if (action) state.action = action;
+  function publish() {
     onChange({ ...state });
   }
   function wake() {
@@ -614,48 +621,32 @@ export async function createFormScene(
   function setMode(mode: FieldMode) {
     state.mode = mode;
     field.impulse(0, 0, 3);
-    publish(
-      `${mode[0].toUpperCase() + mode.slice(1)} selected. Same surface, a new response.`,
-    );
+    publish();
     wake();
   }
   function setAmplitude(value: number) {
     state.amplitude = clamp(value, 0, 1);
-    publish(
-      `Height ${Math.round(state.amplitude * 100)}% · Every pin follows.`,
-    );
+    publish();
     wake();
   }
   function setRate(value: number) {
     state.rate = clamp(value, 0, 1);
-    publish(
-      `Frequency ${Math.round(state.rate * 100)}% · Turn it to find your rhythm.`,
-    );
+    publish();
     wake();
   }
   function toggleHold() {
     state.held = !state.held;
-    publish(
-      state.held
-        ? "Shape held. You can still touch it."
-        : "Released. Back into motion.",
-    );
+    publish();
     wake();
   }
   function pulse() {
     field.impulse(0, 0, 11, 0.65);
     pulseUntil = elapsed + 0.17;
-    publish("One touch. A ripple through the whole surface.");
+
     wake();
   }
   function reset() {
-    state = {
-      mode: "wave",
-      amplitude: 0.72,
-      rate: 0.45,
-      held: false,
-      action: "A fresh start. Make something move.",
-    };
+    state = { ...initial };
     targetYaw = -0.13;
     targetPitch = 0;
     phase = 1.2;
@@ -663,17 +654,6 @@ export async function createFormScene(
     publish();
     wake();
   }
-  const hints: Record<Part, string> = {
-    field: "Brush to lift. Press and drag to sculpt.",
-    dial: "Frequency · Drag or scroll to turn.",
-    fader: "Height · Slide to reshape the surface.",
-    hold: "Hold · Latch the shape. Keep playing.",
-    pulse: "Impulse · Press to send a wave.",
-    case: "Drag the case to change your perspective.",
-    wave: "Wave · A rolling landscape.",
-    ripple: "Ripple · Concentric motion.",
-    saddle: "Saddle · An interference pattern.",
-  };
   function rayFromPointer() {
     rig.updateMatrixWorld();
     raycaster.setFromCamera(mouse, camera);
@@ -749,7 +729,6 @@ export async function createFormScene(
     canvas.focus({ preventScroll: true });
     if (dragging === "field") {
       field.impulse(pointer.x, pointer.z, -6);
-      publish("Pressure travels. Release and watch it settle.");
     }
     if (dragging === "pulse") pulse();
     if (fieldModes.includes(dragging as FieldMode))
@@ -834,7 +813,8 @@ export async function createFormScene(
     target.addEventListener("pointerleave", leave);
     target.addEventListener("contextmenu", preventContextMenu);
   }
-  canvas.addEventListener("wheel", onWheel, { passive: false });
+  for (const target of inputTargets)
+    target.addEventListener("wheel", onWheel, { passive: false });
   canvas.addEventListener("keydown", onKey);
   const onBlur = () => release();
   window.addEventListener("blur", onBlur);
@@ -845,9 +825,8 @@ export async function createFormScene(
     if (!w || !h) return;
     camera.aspect = w / h;
     // Fit the entire instrument at both desktop and portrait widths.
-    const distance = Math.max(16.8, 21.2 / camera.aspect);
-    camera.position.set(distance * 0.34, distance * 0.67, distance * 0.73);
-    camera.lookAt(0, 0.25, 0);
+    const distance = Math.max(17.4, 21.2 / camera.aspect);
+    controls.position(distance * 0.34, distance * 0.67, distance * 0.73);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
     placeTouchSurface();
@@ -904,15 +883,23 @@ export async function createFormScene(
     amplitude += (state.amplitude - amplitude) * ease;
     rate += (state.rate - rate) * ease;
     if (!state.held && !reduced.matches) phase += dt * (0.25 + rate * 2.1);
-    yaw += (targetYaw - yaw) * ease;
-    pitch += (targetPitch - pitch) * ease;
-    rig.rotation.set(pitch, yaw, 0);
-    placeTouchSurface();
+    if (rig.rotation.y !== targetYaw || rig.rotation.x !== targetPitch) {
+      yaw =
+        Math.abs(targetYaw - yaw) < 0.0001
+          ? targetYaw
+          : yaw + (targetYaw - yaw) * ease;
+      pitch =
+        Math.abs(targetPitch - pitch) < 0.0001
+          ? targetPitch
+          : pitch + (targetPitch - pitch) * ease;
+      rig.rotation.set(pitch, yaw, 0);
+      placeTouchSurface();
+    }
     if (pointerInside) {
       const part = pointerDown ? dragging : pick();
       if (part !== hover) {
         hover = part;
-        if (part && !pointerDown) publish(hints[part]);
+
         canvas.style.cursor =
           part === "field"
             ? pointerDown
@@ -992,15 +979,24 @@ export async function createFormScene(
     frame = 0;
     if (!active || disposed) return;
     const interval = last ? (now - last) / 1000 : 1 / 60;
+    // Let the ambient wave run at 30 fps. Use the full refresh rate while interacting.
+    const idle = !pointerDown && elapsed >= activityUntil;
+    if (idle && interval < 0.032) {
+      frame = requestAnimationFrame(animate);
+      return;
+    }
     const dt = Math.min(interval, 1 / 30);
     last = now;
-    frameDuration += interval;
-    frameSamples++;
+    if (!idle && interval < 0.25) {
+      frameDuration += interval;
+      frameSamples++;
+    }
     if (frameSamples >= 90) {
       // Reduce fill cost on slower GPUs without changing the physical simulation.
       if (
         frameDuration / frameSamples > 0.026 &&
-        renderer.getPixelRatio() > 1
+        renderer.getPixelRatio() > 1 &&
+        state.studio?.studioQuality !== "high"
       ) {
         renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - 0.25));
         renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
@@ -1009,7 +1005,11 @@ export async function createFormScene(
       frameSamples = 0;
     }
     render(dt);
-    if (!reduced.matches || pointerDown || elapsed < activityUntil)
+    if (
+      (!state.held && !reduced.matches) ||
+      pointerDown ||
+      elapsed < activityUntil
+    )
       frame = requestAnimationFrame(animate);
   }
   function setActive(value: boolean) {
@@ -1038,8 +1038,12 @@ export async function createFormScene(
     );
   resize();
   render(1 / 60);
-  publish();
   return {
+    sync(next) {
+      Object.assign(state, next);
+      if (controls.sync(next.studio ?? {})) resize();
+      wake();
+    },
     resize,
     setActive,
     setMode,
@@ -1062,7 +1066,8 @@ export async function createFormScene(
         target.removeEventListener("contextmenu", preventContextMenu);
       }
       touchSurface.remove();
-      canvas.removeEventListener("wheel", onWheel);
+      for (const target of inputTargets)
+        target.removeEventListener("wheel", onWheel);
       canvas.removeEventListener("keydown", onKey);
       window.removeEventListener("blur", onBlur);
       reduced.removeEventListener("change", motionChange);
@@ -1082,6 +1087,7 @@ export async function createFormScene(
       materials.forEach((material) => material.dispose());
       textures.forEach((map) => map.dispose());
       environment.dispose();
+      key.shadow.dispose();
       renderer.dispose();
       canvas.style.cursor = "";
     },
