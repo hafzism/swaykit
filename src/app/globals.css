@@ -1469,6 +1469,10 @@ p {
   border: 0;
   padding: 0 10%;
 }
+.live-stage.press-button,
+.live-stage.hold-button {
+  background: linear-gradient(140deg, #ebece8, #d7d8d3);
+}
 a.specimen-info {
   min-height: 48px;
 }

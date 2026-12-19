@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import type { Config, Item, MediaValues } from "@/lib/catalog";
 import type { InstrumentProps } from "@/lib/instrument-frame";
 import KineticType from "@/registry/kinetic-type";
+import PressButton from "@/registry/press-button";
 
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
@@ -62,6 +63,8 @@ export default function Renderer({
       : undefined,
   };
   switch (item.slug) {
+    case "press-button":
+      return <PressButton {...config} />;
     case "form-instrument":
       return <Form {...config} {...events} />;
     case "swing-pass":

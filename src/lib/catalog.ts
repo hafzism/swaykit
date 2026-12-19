@@ -286,6 +286,35 @@ export const catalog: Item[] = [
   },
 
   {
+    slug: "press-button",
+    name: "Press Button",
+    component: "PressButton",
+    category: "UI",
+    hint: "Press either edge to tilt the key",
+    callback: "onClick",
+    tags: ["keycap", "cta", "action", "submit"],
+    dependencies: [],
+    defaults: {
+      label: "Continue",
+      finish: "graphite",
+      depth: 6,
+      feedback: true,
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 22),
+      select("finish", "Finish", "graphite", "porcelain"),
+      range("depth", "Travel", 2, 10, 1, "px"),
+      toggle("feedback", "Show checkmark"),
+      disabled,
+    ],
+    presets: {
+      Graphite: {},
+      Porcelain: { finish: "porcelain", label: "Get started", depth: 8 },
+      Flat: { label: "Next", depth: 2, feedback: false },
+    },
+  },
+  {
     slug: "kinetic-type",
     name: "Kinetic Type",
     component: "KineticType",
