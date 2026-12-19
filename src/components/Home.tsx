@@ -29,6 +29,7 @@ export default function Home() {
   const item = featured[index],
     config = settings[index];
   const titles: Record<string, string> = {
+    "mechanical-keyboard": "Keys",
   };
   const change = (v: Config) =>
     setSettings((prev) =>

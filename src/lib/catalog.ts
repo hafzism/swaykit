@@ -68,6 +68,111 @@ export const catalog: Item[] = [
 
 
   {
+    slug: "mechanical-keyboard",
+    name: "Keyboard",
+    component: "MechanicalKeyboard",
+    category: "3D",
+    tags: [
+      "keys",
+      "type",
+      "mechanical",
+      "typing",
+      "switches",
+      "keycaps",
+      "qwerty",
+    ],
+    hint: "Type, hold or slide · Brush to paint keys",
+    dependencies: three,
+    callback: "onTextChange",
+    defaults: {
+      layout: "auto",
+      keycaps: "midnight",
+      caseFinish: "black",
+      accent: "lavender",
+      legends: "sans",
+      spaceLabel: "",
+      switchType: "thock",
+      angle: 42,
+      turn: -35,
+      travel: 4,
+      volume: 58,
+      sound: true,
+      backlight: true,
+      paint: "",
+    },
+    controls: [
+      select(
+        "keycaps",
+        "Keycaps",
+        "midnight",
+        "porcelain",
+        "carbon",
+        "sand",
+        "ice",
+      ),
+      select(
+        "accent",
+        "Accent",
+        "lavender",
+        "graphite",
+        "orange",
+        "blue",
+        "sage",
+      ),
+      select("caseFinish", "Case", "silver", "black"),
+      select("legends", "Legends", "sans", "mono", "blank"),
+      text("spaceLabel", "Spacebar", 16),
+      select("switchType", "Switch sound", "thock", "clicky", "silent"),
+      range("volume", "Volume"),
+      audio,
+      range("travel", "Key travel", 1, 5, 0.5, "mm"),
+      toggle("backlight", "Backlight"),
+      select("layout", "Layout", "auto", "full", "compact"),
+      range("angle", "Tilt", 0, 48, 1, "°"),
+      range("turn", "Rotation", -35, 35, 1, "°"),
+    ],
+    presets: {
+      Violet: {},
+      Studio: {
+        keycaps: "porcelain",
+        caseFinish: "silver",
+        accent: "graphite",
+        angle: 30,
+        turn: 6,
+        spaceLabel: "Swaykit",
+        backlight: false,
+      },
+      Noir: {
+        keycaps: "carbon",
+        caseFinish: "black",
+        accent: "orange",
+        switchType: "clicky",
+        legends: "mono",
+        turn: 6,
+        angle: 30,
+        backlight: true,
+      },
+      Dune: {
+        keycaps: "sand",
+        accent: "sage",
+        switchType: "silent",
+        turn: -5,
+        caseFinish: "silver",
+        angle: 30,
+        backlight: false,
+      },
+      Glacier: {
+        keycaps: "ice",
+        caseFinish: "silver",
+        backlight: false,
+        accent: "blue",
+        legends: "mono",
+        angle: 18,
+        turn: 0,
+      },
+    },
+  },
+  {
     slug: "form-instrument",
     name: "Form",
     component: "FormInstrument",
@@ -508,6 +613,12 @@ export function parseConfig(item: Item, input: unknown): Config {
       );
     }
   }
+  if (
+    item.slug === "mechanical-keyboard" &&
+    typeof values.paint === "string" &&
+    /^[0-8]{0,70}$/.test(values.paint)
+  )
+    config.paint = values.paint;
   for (const key of ["pattern", "mutes"]) {
     const bits = values[key];
     if (

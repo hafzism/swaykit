@@ -30,6 +30,78 @@ for (const item of featured) {
   const poster = await readFile("public/models/" + item.slug + ".webp");
   assert.equal(poster.toString("ascii", 8, 12), "WEBP");
 }
+const { keyboardLayout, editKey, paintKey, paintKeys, paintSlot } =
+  await loadModule("src/lib/keyboard-layout.ts");
+for (const [compact, alternate, violet] of [
+  [false, false],
+  [false, false, true],
+  [true, false],
+  [true, true],
+]) {
+  const caps = keyboardLayout(compact, alternate, violet);
+  assert.equal(new Set(caps.map((k) => k.code)).size, caps.length);
+  for (const cap of caps)
+    assert.ok(
+      paintSlot(cap.code) >= 0 && paintSlot(cap.code) < paintKeys.length,
+      cap.code,
+    );
+  for (let y = -2; y <= 2; y++) {
+    const row = caps.filter((k) => k.y === y);
+    let left = compact ? -5 : -8;
+    for (const key of row) {
+      assert.equal(key.x - key.width / 2, left);
+      left += key.width;
+    }
+    assert.equal(left, compact ? 5 : 8);
+  }
+}
+const keyboard = catalog.find((i) => i.slug === "mechanical-keyboard");
+const violetKeys = keyboardLayout(false, false, true);
+assert.equal(violetKeys.find((k) => k.x === 7.5 && k.y === 0).code, "PageUp");
+assert.equal(
+  violetKeys.find((k) => k.x === 7.5 && k.y === -1).code,
+  "PageDown",
+);
+assert.equal(paintKey("", "PageUp", 8), paintKey("", "Home", 8));
+assert.equal(parseConfig(keyboard, { paint: "8" }).paint, "8");
+const caps = keyboardLayout(false);
+const key = (code) => caps.find((c) => c.code === code);
+const typeAt = (
+  text,
+  code,
+  shift = false,
+  lock = false,
+  start = text.length,
+  end = start,
+) => editKey({ value: text, start, end }, key(code), shift, lock);
+assert.equal(typeAt("", "KeyQ", true).value, "Q");
+assert.equal(typeAt("", "KeyQ", true, true).value, "q");
+assert.equal(typeAt("", "Digit1", true).value, "!");
+assert.equal(typeAt("a😀", "Backspace").value, "a");
+assert.equal(typeAt("one two", "KeyA", false, false, 4, 7).value, "one a");
+assert.equal(typeAt("abc\nde", "ArrowUp").start, 2);
+assert.equal(typeAt("abc", "Enter").value, "abc\n");
+assert.equal(typeAt("a".repeat(500), "Space").value.length, 500);
+const painted = paintKey(paintKey("", "KeyS", 7), "Enter", 1);
+assert.equal(parseConfig(keyboard, { paint: painted }).paint, painted);
+assert.equal(parseConfig(keyboard, { paint: "7".repeat(71) }).paint, "");
+assert.equal(parseConfig(keyboard, { paint: "99" }).paint, "");
+assert.equal(paintKey(paintKey(painted, "KeyS", 0), "Enter", 0), "");
+assert.ok(
+  !installPrompt(keyboard, { typed: "private input" }, install).includes(
+    "private input",
+  ),
+);
+const { keyImpact } = await loadModule("src/lib/key-sound.ts");
+for (const profile of ["thock", "clicky", "silent"]) {
+  const sample = keyImpact(48000, profile, false, false);
+  assert.ok(sample.every(Number.isFinite));
+  assert.ok(sample.some((s) => Math.abs(s) > 0.08));
+  assert.ok(sample.slice(-240).every((s) => Math.abs(s) < 0.001));
+}
+console.log(
+  "Verified keyboard layouts, editing, paint, prompt isolation and switch sounds.",
+);
 const type = catalog.find((item) => item.slug === "kinetic-type");
 const invalid = parseConfig(type, {
   text: "a".repeat(300),

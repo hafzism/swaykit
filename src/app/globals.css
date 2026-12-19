@@ -1542,6 +1542,63 @@ article.specimen:focus-within .specimen-info svg {
     font-size: 12px;
   }
 }
+.studio-stage > [data-sk-keys] {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(94%, 1450px);
+  height: 94%;
+}
+.studio-stage [data-sk-keys] .sk-key-bar {
+  order: 2;
+  padding: 0 8px;
+}
+.model-stage.mechanical-keyboard:has([data-sk-keys]) .specimen-poster {
+  opacity: 0;
+}
+.model-stage.mechanical-keyboard:has([data-sk-keys]) .model-trigger {
+  top: 0;
+  right: 0;
+}
+.model-stage.mechanical-keyboard [data-sk-keys] .sk-key-bar {
+  width: calc(100% - 56px);
+  margin-left: 10px;
+}
+@media (max-width: 760px) {
+  .studio-stage > [data-sk-keys] {
+    width: 100%;
+    height: calc(100% - 94px);
+    bottom: 30px;
+  }
+  .preview-column:has(iframe[title="Keyboard live preview"]) .preview-canvas {
+    min-height: 310px;
+  }
+  .specimen-stage.mechanical-keyboard {
+    min-height: 260px;
+  }
+}
+.studio-stage:has([data-sk-keys="midnight"]) .backtype {
+  color: #dcd7e7;
+}
+.specimen-stage.mechanical-keyboard {
+  background: #c7b9e3;
+}
+.model-stage.mechanical-keyboard {
+  width: 100%;
+  min-width: 0;
+}
+.studio-stage:has([data-sk-keys="midnight"]) > [data-sk-keys] {
+  width: 100%;
+}
+.studio-stage:has([data-sk-keys="midnight"]) {
+  background: linear-gradient(
+    to bottom,
+    #beb1dc00,
+    #c7b7e43d 43%,
+    #c7b7e43d 62%,
+    #beb1dc00 98%
+  );
+}
 
 /* Studio, preview and preset library */
 .studio-poster {
