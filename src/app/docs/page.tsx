@@ -1,123 +1,133 @@
 import Link from "next/link";
 import { Header, Footer } from "@/components/Shell";
-export const metadata = { title: "Getting Started — SwayKit" };
+import { catalog, sections, playgroundPath } from "@/lib/catalog";
+export const metadata = { title: "Docs — SwayKit" };
+
 export default function Page() {
   return (
     <>
       <Header />
       <main id="main">
         <div className="page-heading">
-          <span className="eyebrow">DOCUMENTATION / GETTING STARTED</span>
-          <h1>
-            From a good idea
-            <br />
-            to your own code.
-          </h1>
-          <p>A small guide to finding your feel and taking it with you.</p>
+          <h1>Quick start</h1>
         </div>
         <div className="docs-layout">
-          <nav className="docs-nav" aria-label="Documentation sections">
-            <a href="#start">Getting started</a>
-            <a href="#copy">Copy the source</a>
-            <a href="#install">CLI installation</a>
-            <a href="#ai">Using an AI assistant</a>
-            <a href="#customise">Customisation</a>
+          <nav aria-label="Playgrounds" className="docs-nav">
+            {sections.map((section) => (
+              <div key={section.category}>
+                <Link href={section.path}>
+                  <strong>{section.name}</strong>
+                </Link>
+                {catalog
+                  .filter((item) => item.category === section.category)
+                  .map((item) => (
+                    <Link key={item.slug} href={playgroundPath(item)}>
+                      {item.name} ↗
+                    </Link>
+                  ))}
+              </div>
+            ))}
           </nav>
           <article className="docs-article">
-            <section id="start">
-              <h2>Start in the playground.</h2>
+            <section>
+              <h2>Try it</h2>
               <p>
-                Choose a component from the{" "}
-                <Link href="/components/">collection</Link>. Each component page
-                has a live preview, visual controls, complete source, and an
-                implementation prompt. The first component is{" "}
-                <Link href="/components/kinetic-type/">Kinetic Type</Link>, a
-                GSAP character reveal.
+                Play with a <Link href="/components/">3D element</Link> or tap a{" "}
+                <Link href="/ui/">UI component</Link>. Select its name to
+                customise it. Use <strong>Save</strong> to name a preset and
+                choose a collection. Find it in{" "}
+                <Link href="/saved/">Saved</Link> on this browser. Share copies
+                a link with your settings.
               </p>
               <p>
-                SwayKit currently targets React and TypeScript. Components
-                arrive as source files you can edit, with their dependencies
-                listed on the component page.
-              </p>
-            </section>
-            <section id="copy">
-              <h2>Copy the source.</h2>
-              <p>For Kinetic Type, install its animation dependencies:</p>
-              <pre>npm install gsap @gsap/react</pre>
-              <p>
-                Copy the <strong>Source</strong> tab into{" "}
-                <code>KineticType.tsx</code> in your project. Then copy the{" "}
-                <strong>Usage</strong> tab and adjust its import path to match
-                where you put the file. Usage always reflects your current
-                playground settings.
+                Try dragging the switch or tilting the card. Hold the lock with
+                a finger, Space or Enter. Release early to cancel.
               </p>
               <p>
-                The default font and text colour inherit from the parent. You
-                can use your own font without installing SwayKit’s website
-                fonts.
+                On the{" "}
+                <Link href="/components/instant-camera/">instant camera</Link>,
+                drag the lens to zoom and press the red shutter. Tap the print
+                to enlarge it. Choose a photo or enable your camera on HTTPS or
+                localhost. Photos stay on your device.
+              </p>
+              <p>
+                On the{" "}
+                <Link href="/components/mechanical-keyboard/">keyboard</Link>,
+                tap a key or focus the typing line. Hold to repeat, drag the
+                dial for volume or use the brush to paint keycaps. On small
+                screens, tap <strong>#+=</strong> for symbols.
               </p>
             </section>
-            <section id="install">
-              <h2>One command, real source.</h2>
+            <section>
+              <h2>Scene</h2>
               <p>
-                The <strong>Install</strong> tab generates a shadcn registry
-                command using this website’s current domain. Run it from your
-                React project. If prompted, initialise shadcn for your project.
+                Set the camera, light, surface and shadows in any 3D playground.
+                Open the sliders in fullscreen to keep editing. Use Eco
+                resolution for a lighter preview.
               </p>
-              <pre>
-                {
-                  "npx shadcn@latest add https://YOUR-DEPLOYED-DOMAIN/r/kinetic-type.json"
-                }
-              </pre>
               <p>
-                It adds <code>components/swaykit/KineticType.tsx</code> and its
-                animation dependencies. Import the component from that location,
-                adjusting for your configured aliases. Deploy this website
-                before sharing a production install URL.
+                The frame meter samples active 3D renders. Gzip sizes include
+                the component’s local imports and exclude third-party packages.
               </p>
             </section>
-            <section id="ai">
-              <h2>Give your AI the full picture.</h2>
+            <section>
+              <h2>Your media</h2>
               <p>
-                The <strong>AI prompt</strong> tab includes your exact
-                configuration, complete component source, dependencies, and
-                integration instructions. Copy it into your coding assistant and
-                add where you want the component placed.
+                Add up to six images to the{" "}
+                <Link href="/components/photo-gallery/">gallery</Link>, a track
+                to <Link href="/components/loop-deck/">Loop</Link> or a muted
+                clip to the <Link href="/components/crt-television/">TV</Link>.
+                Try artwork on a pass, card or prize.
               </p>
               <p>
-                This prompt is assembled in your browser. There is no AI API
-                call or account required to create it.
+                Files stay in this tab until you remove them, reset or reload.
+                Replace the paths in Usage with your own assets. Shared settings
+                include editable text, so use sample names and notes.
+              </p>
+              <pre>{'<PhotoGallery images={["/one.jpg", "/two.jpg"]} />'}</pre>
+            </section>
+            <section>
+              <h2>Install</h2>
+              <p>
+                Run the command from <strong>Install</strong> in your React
+                project, then paste <strong>Usage</strong>. SwayKit serves the
+                npm package directly. Import each component by its own path.
+              </p>
+              <pre>{`"use client";
+
+import SlideSwitch from "swaykit/slide-switch";
+
+export default function Example() {
+  return (
+    <SlideSwitch
+      label="Notifications"
+      defaultChecked={false}
+      onCheckedChange={enabled => console.log(enabled)}
+    />
+  );
+}`}</pre>
+              <p style={{ marginTop: 16 }}>
+                3D elements need WebGL 2 and a container with width. The
+                buttons, switch, slider and card only need React.
               </p>
             </section>
-            <section id="customise">
-              <h2>Find your version.</h2>
-              <ul>
-                <li>
-                  Adjust text, typeface, font size, duration, character delay,
-                  reveal distance, and outline.
-                </li>
-                <li>
-                  Use a preset as a starting point, or reset to the defaults.
-                </li>
-                <li>
-                  Switch preview themes independently of your component
-                  settings.
-                </li>
-                <li>
-                  Device controls resize an actual iframe viewport. On narrow
-                  screens, the viewport is capped to the available space.
-                </li>
-                <li>Replay the animation to inspect its timing.</li>
-                <li>
-                  Save a preset in this browser, or copy a share link that
-                  contains the configuration.
-                </li>
-              </ul>
+            <section>
+              <h2>AI prompt</h2>
               <p>
-                Components respect your system’s reduced-motion preference.
-                Kinetic Type shows the text immediately when reduced motion is
-                enabled.
+                Copy <strong>AI prompt</strong> and tell your coding assistant
+                where the component belongs. It gets the install command, import
+                path and your settings. Use a public SwayKit URL if your
+                assistant runs remotely.
               </p>
+            </section>
+            <section>
+              <h2>Copy source</h2>
+              <p>
+                <strong>Source</strong> has the standalone TSX file,
+                dependencies and an optional shadcn command. For a local file,
+                change the import in Usage to its path.
+              </p>
+              <pre>{'import SlideSwitch from "./SlideSwitch";'}</pre>
             </section>
           </article>
         </div>
