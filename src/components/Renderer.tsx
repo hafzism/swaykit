@@ -13,6 +13,7 @@ import KeycapButton from "@/registry/keycap-button";
 import RotaryDial from "@/registry/rotary-dial";
 import RockerSwitch from "@/registry/rocker-switch";
 import CreditCard from "@/registry/credit-card";
+import AnalogGauge from "@/registry/analog-gauge";
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
 );
@@ -109,6 +110,16 @@ export default function Renderer({
           flipped={Boolean(config.defaultFlipped)}
           onFlip={(defaultFlipped) =>
             events.onChange?.({ ...config, defaultFlipped })
+          }
+        />
+      );
+    case "analog-gauge":
+      return (
+        <AnalogGauge
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) =>
+            events.onChange?.({ ...config, defaultValue })
           }
         />
       );
