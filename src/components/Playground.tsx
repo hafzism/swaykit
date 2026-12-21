@@ -29,9 +29,11 @@ import {
   type Config,
   type Item,
 } from "@/lib/catalog";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useMedia } from "./Media";
 import { Controls } from "./Controls";
+const SaveDialog = dynamic(() => import("./Saved").then((m) => m.SaveDialog));
 type Tab = "Usage" | "Source" | "AI prompt" | "Install";
 export default function Playground({
   source,
@@ -47,7 +49,8 @@ export default function Playground({
   const router = useRouter();
   const media = useMedia(item),
     assetKey = JSON.stringify(media.values);
-  const [panel, setPanel] = useState(false),
+  const [saving, setSaving] = useState(false),
+    [panel, setPanel] = useState(false),
     [fps, setFps] = useState<number | null>(null);
   const meterTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
@@ -233,17 +236,6 @@ export default function Playground({
     const url = new URL(playgroundPath(item, config), location.origin);
     copy(url.href, false);
   };
-  const save = () => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(config));
-      setSaved(true);
-      notify("Preset saved in this browser. It will be here when you return.");
-    } catch {
-      notify(
-        "Browser storage is unavailable. Use Share to keep your configuration.",
-      );
-    }
-  };
   const reset = () => {
     media.clear();
     setConfig({ ...defaults });
@@ -291,7 +283,7 @@ export default function Playground({
               </button>
               <button
                 className="button button-black"
-                onClick={save}
+                onClick={() => setSaving(true)}
               >
                 {saved ? <Check size={13} /> : <Bookmark size={13} />}{" "}
                 {saved ? "Saved" : "Save"}
@@ -518,6 +510,19 @@ export default function Playground({
         </div>
       </main>
       <Footer />
+      {saving && (
+        <SaveDialog
+          item={item}
+          config={config}
+          close={(ok) => {
+            setSaving(false);
+            if (ok) {
+              setSaved(true);
+              notify("Preset saved in this browser.");
+            }
+          }}
+        />
+      )}
       {notice && (
         <div className="toast" role="status">
           {notice}

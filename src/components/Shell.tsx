@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Bookmark } from "lucide-react";
 import { sections, type Item } from "@/lib/catalog";
 export function Logo() {
   return (
@@ -44,6 +44,10 @@ export function Header({ current }: { current?: Item["category"] }) {
           </Link>
         ))}
         <Link href="/docs/">Docs</Link>
+        <Link href="/saved/" className="saved-link" aria-label="Saved">
+          <Bookmark size={15} />
+          <span>Saved</span>
+        </Link>
       </nav>
       <a href="https://github.com/hafzism/swaykit" className="github">
         GitHub <ArrowUpRight size={15} />

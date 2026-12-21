@@ -1886,6 +1886,84 @@ article.specimen:focus-within .specimen-info svg {
   border-color: #d4d4ce;
   border-radius: 14px;
 }
+.save-dialog {
+  background: #fafaf7;
+  color: #141412;
+  border: none;
+  padding: 24px 28px 28px;
+  border-radius: 18px;
+  max-width: min(400px, 92vw);
+  width: 100%;
+  box-shadow: 0 16px 65px #0002;
+}
+.save-dialog::backdrop {
+  background: #17191663;
+  backdrop-filter: blur(5px);
+}
+.save-dialog header,
+.save-dialog footer,
+.saved-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.save-dialog header .bare-icon {
+  margin-right: -10px;
+}
+.save-dialog h2 {
+  font-size: 26px;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.save-dialog input[type="text"] {
+  font-size: 16px;
+  min-height: 46px;
+  border-radius: 7px;
+}
+.save-dialog .button,
+.collection-select {
+  border-radius: 40px;
+  min-height: 44px;
+  padding: 0 18px;
+  gap: 9px;
+}
+.save-dialog p,
+.saved-caption {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.save-dialog p {
+  margin: 15px 0 23px;
+}
+.save-dialog .text-link {
+  font-size: 12px;
+  gap: 5px;
+}
+.saved-caption {
+  color: #5a5a57;
+  border-bottom: 1px solid var(--line);
+}
+.saved-caption span {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.saved-caption button {
+  min-height: 44px;
+  font-size: 12px;
+}
+.saved-item {
+  min-width: 0;
+}
+.saved-item .specimen-info {
+  overflow-wrap: anywhere;
+}
+.collection-select {
+  background: transparent;
+  border: 1px solid #c7c7c4;
+  max-width: 100%;
+  font-size: 13px;
+}
 .empty-state {
   margin: 70px 0 120px;
   display: flex;
@@ -1920,6 +1998,14 @@ article.specimen:focus-within .specimen-info svg {
   }
 }
 @media (max-width: 760px) {
+  .site-header .saved-link {
+    min-width: 30px;
+    justify-content: center;
+    margin-inline: -6px;
+  }
+  .saved-link span {
+    display: none;
+  }
   .site-header nav {
     gap: clamp(9px, 2.8vw, 16px);
   }
@@ -1981,6 +2067,9 @@ article.specimen:focus-within .specimen-info svg {
   .scene-settings summary span,
   .asset-controls small {
     font-size: 11px;
+  }
+  .collection-select {
+    font-size: 16px;
   }
   .playground-actions .button {
     font-size: 12px;
