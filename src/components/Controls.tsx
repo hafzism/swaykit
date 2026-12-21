@@ -1,3 +1,4 @@
+import { MediaFields } from "./Media";
 import type { Item, Config, Control } from "@/lib/catalog";
 import { Pause, Play, RotateCcw, Waves } from "lucide-react";
 
@@ -104,6 +105,10 @@ export function Controls({
             .map(fieldInput)}
         </details>
       )}
+      <MediaFields
+        item={item}
+        change={(patch) => change({ ...config, ...patch })}
+      />
       {item.controls.filter((f) => !f.key.startsWith("studio")).map(fieldInput)}
       {item.slug === "pulse-sequencer" && (
         <div className="steps">

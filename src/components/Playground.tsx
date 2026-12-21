@@ -30,6 +30,7 @@ import {
   type Item,
 } from "@/lib/catalog";
 import { useRouter } from "next/navigation";
+import { useMedia } from "./Media";
 import { Controls } from "./Controls";
 type Tab = "Usage" | "Source" | "AI prompt" | "Install";
 export default function Playground({
@@ -44,6 +45,8 @@ export default function Playground({
   version: string;
 }) {
   const router = useRouter();
+  const media = useMedia(item),
+    assetKey = JSON.stringify(media.values);
   const [panel, setPanel] = useState(false),
     [fps, setFps] = useState<number | null>(null);
   const meterTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -115,12 +118,13 @@ export default function Playground({
         config,
         theme,
         replay,
+        media: media.values,
       },
       window.location.origin,
     );
   useEffect(() => {
     sendConfig();
-  }, [config, theme, replay, item]);
+  }, [config, theme, replay, item, assetKey]);
   useEffect(() => {
     if (!fullscreen) return;
     const previous = document.activeElement as HTMLElement | null,
@@ -164,6 +168,13 @@ export default function Playground({
         return;
       const { type, value } = event.data ?? {};
       if (type === "swaykit:ready") sendConfig();
+      if (
+        type === "swaykit:camera-file" &&
+        item.slug === "instant-camera" &&
+        (value === null ||
+          (value instanceof File && value.type.startsWith("image/")))
+      )
+        media.replace("imageSrc", value ? [value] : []);
       if (type === "swaykit:exit") setFullscreen(false);
       if (type === "swaykit:fps" && typeof value === "number") {
         setFps(value);
@@ -178,7 +189,7 @@ export default function Playground({
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [config, theme, replay, item]);
+  }, [config, theme, replay, item, assetKey]);
   function change(next: Config) {
     setSaved(false);
     setConfig(next);
@@ -188,12 +199,12 @@ export default function Playground({
       { type: "swaykit:command", name },
       location.origin,
     );
-  const usage = usageCode(item, config);
+  const usage = usageCode(item, config, false, media.values);
   const install = installCommand(origin, version);
   const dependencies = item.dependencies.length
     ? "npm install " + item.dependencies.join(" ")
     : "React only";
-  const prompt = installPrompt(item, config, install);
+  const prompt = installPrompt(item, config, install, media.values);
   const code = {
     Source: source,
     Usage: usage,
@@ -207,7 +218,9 @@ export default function Playground({
       notify(
         isCode
           ? "Copied to clipboard."
-          : "Share link copied.",
+          : media.assets.length
+            ? "Link copied. Files stay on this device."
+            : "Share link copied.",
       );
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -232,6 +245,7 @@ export default function Playground({
     }
   };
   const reset = () => {
+    media.clear();
     setConfig({ ...defaults });
     setPlaying(false);
     setReplay((r) => r + 1);
@@ -468,6 +482,10 @@ export default function Playground({
                   : tab === "Install"
                     ? "Run in your project, then copy Usage."
                     : "Includes the install command and your settings."}
+              {media.assets.length > 0 &&
+                (tab === "Usage" || tab === "AI prompt") && (
+                  <p>Replace the sample paths with your own files.</p>
+                )}
               <span
                 className="module-size"
                 title="Gzipped JavaScript for this component and its local imports, excluding third-party packages"

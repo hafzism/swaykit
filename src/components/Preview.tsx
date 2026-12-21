@@ -5,6 +5,7 @@ import {
   parseConfig,
   type Item,
   type Config,
+  type MediaValues,
 } from "@/lib/catalog";
 import Renderer from "./Renderer";
 
@@ -21,6 +22,7 @@ export default function Preview() {
     config: Config;
     theme: string;
     replay: number;
+    media: MediaValues;
   }>();
   const [action, setAction] = useState<{ name: string }>();
   useEffect(() => {
@@ -36,7 +38,19 @@ export default function Preview() {
       if (!item) return;
       // A reset remounts the scene. Never replay the previous transport command.
       setAction(undefined);
+      const media: MediaValues = {};
+      const ownBlob = (url: unknown): url is string =>
+        typeof url === "string" &&
+        url.startsWith("blob:" + location.origin + "/");
+      for (const { key } of item.media ?? []) {
+        const value = data.media?.[key];
+        if (key === "images") {
+          if (Array.isArray(value))
+            media.images = value.filter(ownBlob).slice(0, 6);
+        } else if (ownBlob(value)) media[key] = value;
+      }
       setView({
+        media,
         item,
         config: parseConfig(item, data.config),
         theme: data.theme === "dark" ? "dark" : "light",
@@ -105,6 +119,8 @@ export default function Preview() {
           item={view.item}
           config={view.config}
           replay={view.replay}
+          media={view.media}
+          onCameraFile={(file) => send("camera-file", file)}
           action={action}
           onChange={(v) => send("change", v)}
           onPlaying={(v) => send("playing", v)}

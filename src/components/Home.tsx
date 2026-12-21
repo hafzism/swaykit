@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Header, Footer } from "./Shell";
 import { featured, playgroundPath, type Config } from "@/lib/catalog";
+import { useMedia } from "./Media";
 import { Controls } from "./Controls";
 import Renderer from "./Renderer";
 import { Collection } from "./Catalog";
@@ -28,6 +29,7 @@ export default function Home() {
   const controlButton = useRef<HTMLButtonElement>(null);
   const item = featured[index],
     config = settings[index];
+  const media = useMedia(item);
   const titles: Record<string, string> = {
     "instant-camera": "Snap",
     "mechanical-keyboard": "Keys",
@@ -88,6 +90,10 @@ export default function Home() {
             <Renderer
               item={item}
               config={config}
+              media={media.values}
+              onCameraFile={(file) =>
+                media.replace("imageSrc", file ? [file] : [])
+              }
               onChange={change}
               onPlaying={setPlaying}
               action={action}
@@ -168,6 +174,7 @@ export default function Home() {
                 reset={() => {
                   setAction(undefined);
                   setPlaying(false);
+                  media.clear();
                   change(item.defaults);
                   setResetCount((n) => n + 1);
                 }}

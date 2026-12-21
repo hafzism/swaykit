@@ -1,3 +1,4 @@
+import { MediaProvider } from "@/components/Media";
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
@@ -14,7 +15,7 @@ export default function RootLayout({
     <html lang="en">
       {/* Extensions can add attributes to body before hydration. Keep child checks enabled. */}
       <body suppressHydrationWarning>
-        {children}
+        <MediaProvider>{children}</MediaProvider>
       </body>
     </html>
   );

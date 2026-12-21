@@ -213,6 +213,32 @@ for (const item of catalog) {
   assert.ok(!/from ["'](?:@\/|\.)/.test(source), "No local imports");
   assert.deepEqual(parseConfig(item, null), item.defaults);
   assert.ok(sizes[item.slug] > 0);
+  if (item.media?.length) {
+    const url = "blob:https://example.com/private-test";
+    const assets = Object.fromEntries(
+      item.media.map(({ key, kind }) => [
+        key,
+        kind === "images" ? [url, url] : url,
+      ]),
+    );
+    const withFiles = { ...item.defaults, ...assets };
+    assert.deepEqual(parseConfig(item, withFiles), item.defaults);
+    const usage = usageCode(item, withFiles, true, assets);
+    const prompt = installPrompt(item, withFiles, install, assets);
+    for (const text of [
+      usage,
+      prompt,
+      decodeURIComponent(playgroundPath(item, withFiles)),
+    ])
+      assert.ok(!text.includes("private-test"));
+    for (const { key } of item.media) {
+      const path = JSON.stringify(mediaExamples(item, assets)[key]);
+      assert.ok(
+        usage.includes(key + "={" + path + "}") && prompt.includes(path),
+      );
+    }
+    files.set("public/source/" + item.component + "Media.tsx", usage);
+  }
   if (item.category === "3D") {
     const studio = parseConfig(item, {
       studioYaw: 320,
