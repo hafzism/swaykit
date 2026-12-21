@@ -31,6 +31,7 @@ export default function Home() {
   const titles: Record<string, string> = {
     "instant-camera": "Snap",
     "mechanical-keyboard": "Keys",
+    "retro-handheld": "Play",
   };
   const change = (v: Config) =>
     setSettings((prev) =>

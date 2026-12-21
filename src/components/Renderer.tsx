@@ -59,6 +59,10 @@ const Mix = dynamic(() => import("@/registry/mix-console"), {
   loading,
 });
 
+const RetroHandheld = dynamic(() => import("@/registry/retro-handheld"), {
+  ssr: false,
+  loading,
+});
 export default function Renderer({
   media = {},
   onCameraFile,
@@ -81,6 +85,8 @@ export default function Renderer({
       : undefined,
   };
   switch (item.slug) {
+    case "retro-handheld":
+      return <RetroHandheld {...config} {...media} {...events} />;
     case "keycap-button":
       return <KeycapButton {...config} />;
     case "rotary-dial":

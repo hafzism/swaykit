@@ -64,6 +64,43 @@ const disabled = toggle("disabled", "Disabled");
 const metal = select("finish", "Finish", "silver", "graphite");
 const three = ["three", "@types/three"];
 export const catalog: Item[] = [
+  {
+    slug: "retro-handheld",
+    name: "Retro Handheld",
+    component: "RetroHandheld",
+    category: "3D",
+    tags: [
+      "game",
+      "console",
+      "arcade",
+      "pixel",
+      "portable",
+      "cartridge",
+      "retro",
+    ],
+    hint: "Tap the screen to play · Tap the cartridge to switch games",
+    dependencies: three,
+    defaults: {
+      game: "orbit",
+      finish: "ivory",
+      brightness: 95,
+      speed: 1,
+      sound: true,
+    },
+    controls: [
+      select("game", "Cartridge", "orbit", "stack"),
+      select("finish", "Shell", "ivory", "mango", "lavender", "graphite"),
+      range("brightness", "Brightness", 25),
+      range("speed", "Game speed", 0.5, 1.5, 0.1, "×"),
+      audio,
+    ],
+    presets: {
+      Classic: {},
+      Citrus: { finish: "mango", game: "stack" },
+      Dream: { finish: "lavender", speed: 0.7 },
+      Turbo: { finish: "graphite", game: "stack", speed: 1.3 },
+    },
+  },
 
 
 
