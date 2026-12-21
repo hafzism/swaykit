@@ -63,7 +63,7 @@ const audio = toggle("sound", "Sound");
 const disabled = toggle("disabled", "Disabled");
 const metal = select("finish", "Finish", "silver", "graphite");
 const three = ["three", "@types/three"];
-export const catalog: Item[] = [
+const entries: Item[] = [
   {
     slug: "retro-handheld",
     name: "Retro Handheld",
@@ -1153,6 +1153,33 @@ export const catalog: Item[] = [
     },
   },
 ];
+const studioControls: Control[] = [
+  range("studioYaw", "Orbit", -40, 40, 1, "°"),
+  range("studioPitch", "Elevation", -25, 25, 1, "°"),
+  range("studioZoom", "Scale", 60, 145),
+  range("studioLight", "Lighting", 40, 165),
+  select("studioMaterial", "Surface", "original", "satin", "matte", "polished"),
+  toggle("studioShadows", "Shadows"),
+  select("studioQuality", "Resolution", "auto", "eco", "high"),
+];
+export const catalog: Item[] = entries.map((item) =>
+  item.category === "UI"
+    ? item
+    : {
+        ...item,
+        controls: [...item.controls, ...studioControls],
+        defaults: {
+          ...item.defaults,
+          studioYaw: 0,
+          studioPitch: 0,
+          studioZoom: 100,
+          studioLight: 100,
+          studioMaterial: "original",
+          studioShadows: true,
+          studioQuality: "auto",
+        },
+      },
+);
 export const sections = [
   { category: "3D", name: "3D Elements", path: "/components/" },
   { category: "UI", name: "UI Components", path: "/ui/" },

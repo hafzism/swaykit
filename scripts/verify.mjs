@@ -213,6 +213,25 @@ for (const item of catalog) {
   assert.ok(!/from ["'](?:@\/|\.)/.test(source), "No local imports");
   assert.deepEqual(parseConfig(item, null), item.defaults);
   assert.ok(sizes[item.slug] > 0);
+  if (item.category === "3D") {
+    const studio = parseConfig(item, {
+      studioYaw: 320,
+      studioZoom: 0,
+      studioQuality: "invalid",
+      studioLight: 120,
+      studioShadows: false,
+    });
+    assert.deepEqual(
+      [
+        studio.studioYaw,
+        studio.studioZoom,
+        studio.studioQuality,
+        studio.studioLight,
+        studio.studioShadows,
+      ],
+      [40, 60, "auto", 120, false],
+    );
+  }
   const patches = [...Object.values(item.presets)];
   if (item === type)
     patches.push({ text: 'Quotes " and backslashes \\ and\nnewlines <>&' });

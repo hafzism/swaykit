@@ -94,7 +94,17 @@ export function Controls({
           <RotateCcw size={15} />
         </button>
       </div>
-      {item.controls.map(fieldInput)}
+      {item.category === "3D" && (
+        <details className="scene-settings">
+          <summary>
+            Scene <span>Camera & lighting</span>
+          </summary>
+          {item.controls
+            .filter((f) => f.key.startsWith("studio"))
+            .map(fieldInput)}
+        </details>
+      )}
+      {item.controls.filter((f) => !f.key.startsWith("studio")).map(fieldInput)}
       {item.slug === "pulse-sequencer" && (
         <div className="steps">
           {["Kick", "Snare", "Hat"].map((voice, r) => (

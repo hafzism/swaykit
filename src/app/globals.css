@@ -1676,6 +1676,45 @@ article.specimen:focus-within .specimen-info svg {
 .model-stage:has(:is([data-sk-gallery], [data-sk-cube])) {
   min-height: 228px;
 }
+.scene-settings {
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.scene-settings[open] {
+  padding-bottom: 18px;
+}
+.scene-settings summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  font-weight: 650;
+  list-style: none;
+}
+.scene-settings summary::-webkit-details-marker {
+  display: none;
+}
+.scene-settings summary span {
+  margin-left: auto;
+  color: #61625c;
+  font-size: 11px;
+  font-weight: 500;
+}
+.scene-settings summary:after {
+  content: "+";
+  font: 17px var(--mono);
+}
+.scene-settings[open] summary:after {
+  content: "−";
+}
+.scene-settings summary:focus-visible {
+  outline: 2px solid;
+  outline-offset: 2px;
+}
+.scene-settings .control-field {
+  padding-top: 10px;
+}
 .control-panel .control-field input[type="text"],
 .control-panel select {
   border-radius: 7px;
