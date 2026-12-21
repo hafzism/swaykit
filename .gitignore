@@ -8,3 +8,4 @@ out/
 public/npm/*
 # Preserve released tarballs when the build rolls forward to a new version.
 !public/npm/swaykit-0.4.0.tgz
+!public/npm/swaykit-0.4.1.tgz

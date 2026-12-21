@@ -42,7 +42,11 @@ export async function buildPackage(catalog) {
     );
     const build = program.emit(undefined, (file, data, ...rest) => {
       // ESM consumers need file extensions, including in type declarations.
-      const esm = data.replace(/from "(\.\.?\/[^"]+)"/g, 'from "$1.js"');
+      const esm = data.replace(
+        /((?:from |import\()")(\.\.?\/[^"]+)"/g,
+        (_, prefix, path) =>
+          prefix + path + (path.endsWith(".js") ? '"' : '.js"'),
+      );
       host.writeFile(file, esm, ...rest);
     });
     if (build.emitSkipped)
@@ -80,12 +84,19 @@ export async function buildPackage(catalog) {
       if (!dependencies[dep]) throw new Error("Unknown dependency: " + dep);
     }
     const manifest = {
-      name: "swaykit",
+      name: root.name,
       version: root.version,
       type: "module",
       sideEffects: false,
       description:
         "Interactive 3D elements and tactile UI components for React.",
+      homepage: "https://swaykit.vercel.app/",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/hafzism/swaykit.git",
+      },
+      bugs: { url: "https://github.com/hafzism/swaykit/issues" },
+      keywords: ["react", "typescript", "three.js", "3d", "ui", "components"],
       main: "./index.js",
       types: "./index.d.ts",
       exports: {
@@ -112,14 +123,38 @@ export async function buildPackage(catalog) {
         "",
         manifest.description,
         "",
-        "Import only what you use.",
+        "[Playground](https://swaykit.vercel.app/) · [Documentation](https://swaykit.vercel.app/docs/) · [Source](https://github.com/hafzism/swaykit)",
+        "",
+        "## Install",
+        "",
+        "Use React 18.2 or 19 with React DOM.",
+        "",
+        "```sh",
+        "npm install swaykit",
+        "```",
+        "",
+        "## Example",
         "",
         "```tsx",
-        ...catalog.map(
-          ({ slug, component }) =>
-            `import ${component} from "swaykit/${slug}";`,
-        ),
+        '"use client";',
+        "",
+        'import PressButton from "swaykit/press-button";',
+        "",
+        "export default function Example() {",
+        '  return <PressButton label="Continue" finish="graphite" />;',
+        "}",
         "```",
+        "",
+        "Import individual components by path. TypeScript declarations are included. For 3D elements, use a browser with WebGL 2 and give the parent container a width.",
+        "",
+        "## Components",
+        "",
+        ...catalog.map(
+          ({ slug, name }) =>
+            `- [${name}](${manifest.homepage}components/${slug}/) · \`swaykit/${slug}\``,
+        ),
+        "",
+        "The instant camera sample is [Earthrise](https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/) by NASA / Bill Anders.",
         "",
       ].join("\n"),
     );
