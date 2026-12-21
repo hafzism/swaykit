@@ -44,7 +44,11 @@ export default function Playground({
   version: string;
 }) {
   const router = useRouter();
-  const [panel, setPanel] = useState(false);
+  const [panel, setPanel] = useState(false),
+    [fps, setFps] = useState<number | null>(null);
+  const meterTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const storageKey = "swaykit:" + item.slug;
   const { defaults, presets } = item;
   const [replay, setReplay] = useState(0),
@@ -100,6 +104,7 @@ export default function Playground({
     return () => {
       window.removeEventListener("keydown", onKey);
       if (noticeTimer.current) clearTimeout(noticeTimer.current);
+      clearTimeout(meterTimer.current);
     };
   }, [item, storageKey, defaults, presets]);
   const sendConfig = () =>
@@ -160,6 +165,11 @@ export default function Playground({
       const { type, value } = event.data ?? {};
       if (type === "swaykit:ready") sendConfig();
       if (type === "swaykit:exit") setFullscreen(false);
+      if (type === "swaykit:fps" && typeof value === "number") {
+        setFps(value);
+        clearTimeout(meterTimer.current);
+        meterTimer.current = setTimeout(() => setFps(null), 1250);
+      }
       if (type === "swaykit:playing") setPlaying(value === true);
       if (type === "swaykit:change") {
         const next = parseConfig(item, value);
@@ -356,6 +366,15 @@ export default function Playground({
             </div>
             <div className="preview-footer">
               <span>{item.hint}</span>
+              {item.category === "3D" && (
+                <span
+                  className="frame-meter"
+                  title="Frames rendered per second during animation"
+                >
+                  <i data-live={fps !== null} />
+                  {fps === null ? "Idle" : fps + " FPS"}
+                </span>
+              )}
               {item.slug === "kinetic-type" && (
                 <button
                   className="text-link"

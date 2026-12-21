@@ -54,6 +54,38 @@ export default function Preview() {
       window.removeEventListener("keydown", key);
     };
   }, []);
+  useEffect(() => {
+    if (view?.item.category !== "3D") return;
+    let start = 0,
+      frames = 0,
+      last = 0;
+    const hook = () =>
+      document
+        .querySelector("[data-instrument] canvas")
+        ?.setAttribute("data-meter", "");
+    hook();
+    const watch = new MutationObserver(hook);
+    watch.observe(document.body, { childList: true, subtree: true });
+    const sample = () => {
+      const now = performance.now();
+      if (!start || now - last > 600) {
+        start = now;
+        frames = 0;
+      }
+      last = now;
+      frames++;
+      if (now - start > 500) {
+        send("fps", Math.round(((frames - 1) * 1000) / (now - start)));
+        frames = 1;
+        start = now;
+      }
+    };
+    document.addEventListener("scene-frame", sample);
+    return () => {
+      watch.disconnect();
+      document.removeEventListener("scene-frame", sample);
+    };
+  }, [view?.item.slug]);
   return (
     <main
       className="preview-document"
