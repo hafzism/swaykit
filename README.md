@@ -106,10 +106,10 @@ The build generates the registry assets and exports the site to `out/`. Fonts an
 
 ## Install a component
 
-In a playground, copy **Install** into your React project, then copy **Usage**. The public build serves a versioned npm archive. Your usual npm registry handles third-party dependencies.
+Install [SwayKit from npm](https://www.npmjs.com/package/swaykit) once in your React project. Copy **Usage** from any playground to import that component with your settings.
 
 ```bash
-npm install https://swaykit.vercel.app/npm/swaykit-0.4.1.tgz
+npm install swaykit
 ```
 
 ```tsx
@@ -126,17 +126,17 @@ Use **AI prompt** for the install command, import path and selected props. For s
 npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 ```
 
-### Self-hosted registry
+### Package releases
 
-The build compiles the component entry points and their shared modules into ESM with TypeScript declarations. It writes the package metadata and archive under `public/npm/`. These files also ship in `out/npm/`. Check the public release with the following command.
+The website stays private in the root manifest. The build compiles the library into ESM with TypeScript declarations and packs a separate archive under `public/npm/`. Check the published version on npm with the following command.
 
 ```bash
-npm view swaykit version dist.tarball --registry=https://swaykit.vercel.app/npm/
+npm view swaykit version dist.tarball
 ```
 
-Production metadata uses the public Vercel domain. Previews use their own deployment URL and local development uses `http://localhost:3001`. Set `SWAYKIT_REGISTRY_ORIGIN` at build time to override the registry origin. The playground always uses the current host.
+Before bumping the version, keep the previous hosted archive at its original URL for existing lockfiles. Add a filename exception to `.gitignore` and commit that exact file under `public/npm/`. After bumping the version, run `npm run verify` and `npm run build`. Inspect the generated archive with `npm publish --dry-run ./public/npm/swaykit-<version>.tgz`. Publish that same archive with `--access public` and verify the install in a clean project before deploying the site.
 
-Before bumping the package version, preserve the previous public tarball byte for byte. Add an exception for its filename in `.gitignore` and commit it under `public/npm/` so existing lockfiles keep working. Run `npm run verify` and update the install example above for each new release.
+The site still serves the shadcn registry and versioned archives. `SWAYKIT_REGISTRY_ORIGIN` overrides the origin in the hosted archive metadata. The playground's Install and AI prompt tabs use the public npm package on every host.
 
 ## Deploy to Vercel
 

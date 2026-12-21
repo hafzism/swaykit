@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { Header, Footer } from "@/components/Shell";
-import { catalog, sections, playgroundPath } from "@/lib/catalog";
+import {
+  catalog,
+  installCommand,
+  sections,
+  playgroundPath,
+} from "@/lib/catalog";
 export const metadata = { title: "Docs — SwayKit" };
 
 export default function Page() {
@@ -88,10 +93,11 @@ export default function Page() {
             </section>
             <section>
               <h2>Install</h2>
+              <p>Install SwayKit once in your React project.</p>
+              <pre>{installCommand}</pre>
               <p>
-                Run the command from <strong>Install</strong> in your React
-                project, then paste <strong>Usage</strong>. SwayKit serves the
-                npm package directly. Import each component by its own path.
+                Copy <strong>Usage</strong> from the playground to import your
+                component.
               </p>
               <pre>{`"use client";
 
@@ -116,8 +122,7 @@ export default function Example() {
               <p>
                 Copy <strong>AI prompt</strong> and tell your coding assistant
                 where the component belongs. It gets the install command, import
-                path and your settings. Use a public SwayKit URL if your
-                assistant runs remotely.
+                path and your settings. Local files stay on your device.
               </p>
             </section>
             <section>
