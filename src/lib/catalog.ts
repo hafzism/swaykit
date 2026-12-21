@@ -282,6 +282,36 @@ export const catalog: Item[] = [
     },
   },
 
+  {
+    slug: "puzzle-cube",
+    name: "Puzzle Cube",
+    component: "PuzzleCube",
+    category: "3D",
+    tags: [
+      "rubik",
+      "toy",
+      "game",
+      "puzzle",
+      "twist",
+      "cube",
+      "solve",
+      "scramble",
+    ],
+    hint: "Swipe a row · Tap a face · Switch to Rotate",
+    dependencies: three,
+    defaults: { palette: "classic", body: "graphite", mark: true, speed: 1 },
+    controls: [
+      select("palette", "Tiles", "classic", "sherbet", "mineral"),
+      select("body", "Core", "graphite", "ivory"),
+      range("speed", "Turn speed", 0.5, 2, 0.1, "×"),
+      toggle("mark", "Maker’s mark"),
+    ],
+    presets: {
+      Classic: {},
+      Sorbet: { palette: "sherbet", body: "ivory" },
+      Earth: { palette: "mineral", mark: false, speed: 0.7 },
+    },
+  },
 
   {
     slug: "instant-camera",

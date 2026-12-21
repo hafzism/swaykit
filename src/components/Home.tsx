@@ -35,6 +35,7 @@ export default function Home() {
     "claw-machine": "Claw",
     "desktop-fan": "Fan",
     "mechanical-safe": "Safe",
+    "puzzle-cube": "Cube",
     "crt-television": "Tune",
   };
   const change = (v: Config) =>

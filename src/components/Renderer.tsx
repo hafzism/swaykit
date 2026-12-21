@@ -79,6 +79,10 @@ const MechanicalSafe = dynamic(() => import("@/registry/mechanical-safe"), {
   ssr: false,
   loading,
 });
+const PuzzleCube = dynamic(() => import("@/registry/puzzle-cube"), {
+  ssr: false,
+  loading,
+});
 export default function Renderer({
   media = {},
   onCameraFile,
@@ -111,6 +115,8 @@ export default function Renderer({
       return <DesktopFan {...config} {...media} {...events} />;
     case "mechanical-safe":
       return <MechanicalSafe {...config} {...media} {...events} />;
+    case "puzzle-cube":
+      return <PuzzleCube {...config} {...media} {...events} />;
     case "keycap-button":
       return <KeycapButton {...config} />;
     case "rotary-dial":

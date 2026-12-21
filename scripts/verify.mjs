@@ -160,6 +160,22 @@ assert.deepEqual(
   catalog.map((item) => item.slug),
 );
 assert.equal(new Set(catalog.map((item) => item.slug)).size, catalog.length);
+const { scrambleTurns, undoTurns } = await loadModule("src/lib/cube-turns.ts");
+const scramble = scrambleTurns(50);
+const { Vector3 } = await import("three");
+for (let x = -1; x < 2; x++)
+  for (let y = -1; y < 2; y++)
+    for (let z = -1; z < 2; z++) {
+      const start = new Vector3(x, y, z),
+        piece = start.clone();
+      for (const turn of [...scramble, ...undoTurns(scramble)]) {
+        const unit = new Vector3();
+        unit[turn.axis] = 1;
+        if (piece[turn.axis] === turn.slice)
+          piece.applyAxisAngle(unit, (turn.direction * Math.PI) / 2).round();
+      }
+      assert.ok(piece.equals(start));
+    }
 const { arcadeGames } = await loadModule("src/lib/arcade-games.ts");
 const audio = [];
 const game = arcadeGames((notes) => audio.push(notes));
@@ -174,6 +190,9 @@ for (let i = 0; i < 51; i++) game.frame(1 / 60, "");
 game.action();
 assert.ok(game.running);
 assert.deepEqual(audio.at(-1), [740, 988]);
+console.log(
+  "Verified cube move inversion, handheld pause, cartridge swap and scoring.",
+);
 const files = new Map();
 for (const item of catalog) {
   const source = await readFile(

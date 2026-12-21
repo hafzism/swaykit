@@ -1662,6 +1662,19 @@ article.specimen:focus-within .specimen-info svg {
   :is(.render-loader, [data-instrument="loading"] [role="status"]) {
   visibility: hidden;
 }
+.studio-stage > [data-sk-cube] {
+  position: absolute !important;
+  inset: 0;
+  margin: auto;
+  max-height: 96%;
+}
+.studio-stage:has([data-sk-cube]) .studio-poster {
+  height: calc(96% - 52px);
+  top: 2%;
+}
+.model-stage:has(:is([data-sk-gallery], [data-sk-cube])) {
+  min-height: 228px;
+}
 .control-panel .control-field input[type="text"],
 .control-panel select {
   border-radius: 7px;
