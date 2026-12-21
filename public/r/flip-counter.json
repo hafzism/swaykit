@@ -5,8 +5,8 @@
   "title": "Flip",
   "description": "Tap, hold or slide a digit",
   "dependencies": [
-    "three",
-    "@types/three"
+    "three@^0.186.1",
+    "@types/three@^0.186.0"
   ],
   "files": [
     {

@@ -5,8 +5,8 @@
   "title": "Claw Machine",
   "description": "Drag the stick or tap a prize · Press the red button to grab",
   "dependencies": [
-    "three",
-    "@types/three"
+    "three@^0.186.1",
+    "@types/three@^0.186.0"
   ],
   "files": [
     {

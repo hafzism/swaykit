@@ -5,8 +5,8 @@
   "title": "Retro Handheld",
   "description": "Tap the screen to play · Tap the cartridge to switch games",
   "dependencies": [
-    "three",
-    "@types/three"
+    "three@^0.186.1",
+    "@types/three@^0.186.0"
   ],
   "files": [
     {

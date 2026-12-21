@@ -221,7 +221,7 @@ const setupCube = objectStage(8.65, 8.75, (s) => {
       }
       picked = undefined;
     },
-    draw(dt, held, reduced) {
+    draw(dt, _held, reduced) {
       const blend = reduced ? 1 : 1 - Math.exp(-dt * 17);
       rx += (tilt - rx) * blend;
       ry += (yaw - ry) * blend;

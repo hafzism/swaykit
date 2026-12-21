@@ -5,8 +5,8 @@
   "title": "Form",
   "description": "Press and drag the pins",
   "dependencies": [
-    "three",
-    "@types/three"
+    "three@^0.186.1",
+    "@types/three@^0.186.0"
   ],
   "files": [
     {

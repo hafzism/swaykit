@@ -148,6 +148,7 @@ export async function buildPackage(catalog) {
     console.log(
       `Packed ${catalog.length} components in ${pack.filename} (${Math.round(archive.length / 1024)} kB).`,
     );
+    return dependencies;
   } finally {
     await rm(out, { recursive: true, force: true });
   }

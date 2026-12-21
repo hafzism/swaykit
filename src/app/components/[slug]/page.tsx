@@ -20,17 +20,16 @@ export async function generateMetadata(props: Props) {
 export default async function Page(props: Props) {
   const item = await getItem(props);
   const sizes = JSON.parse(await readFile("public/npm/sizes.json", "utf8"));
-  const source = await readFile(
-    "public/source/" + item.component + ".tsx",
-    "utf8",
+  const registry = JSON.parse(
+    await readFile("public/r/" + item.slug + ".json", "utf8"),
   );
   return (
     <Playground
       key={item.slug}
-      item={item}
+      item={{ ...item, dependencies: registry.dependencies }}
       bytes={sizes[item.slug]}
       version={version}
-      source={source}
+      source={registry.files[0].content}
     />
   );
 }

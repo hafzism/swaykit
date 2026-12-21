@@ -5,8 +5,8 @@
   "title": "Loop",
   "description": "Press play or spin the record",
   "dependencies": [
-    "three",
-    "@types/three"
+    "three@^0.186.1",
+    "@types/three@^0.186.0"
   ],
   "files": [
     {

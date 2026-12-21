@@ -5,8 +5,8 @@
   "title": "Kinetic Type",
   "description": "A character-by-character reveal",
   "dependencies": [
-    "gsap",
-    "@gsap/react"
+    "gsap@3.15.0",
+    "@gsap/react@2.1.2"
   ],
   "files": [
     {

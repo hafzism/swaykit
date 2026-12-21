@@ -5,8 +5,8 @@
   "title": "CRT Television",
   "description": "Tap to tune · Hold to freeze · Turn the dials",
   "dependencies": [
-    "three",
-    "@types/three"
+    "three@^0.186.1",
+    "@types/three@^0.186.0"
   ],
   "files": [
     {

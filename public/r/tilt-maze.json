@@ -5,8 +5,8 @@
   "title": "Maze",
   "description": "Hold or drag to tilt the board",
   "dependencies": [
-    "three",
-    "@types/three"
+    "three@^0.186.1",
+    "@types/three@^0.186.0"
   ],
   "files": [
     {

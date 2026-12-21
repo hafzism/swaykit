@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { loadModule, standalone } from "./source.mjs";
 
 const { catalog } = await loadModule("src/lib/catalog.ts");
+const dependencies = await buildPackage(catalog);
 await mkdir("public/r", { recursive: true });
 await mkdir("public/source", { recursive: true });
 for (const item of catalog) {
@@ -14,7 +15,9 @@ for (const item of catalog) {
     type: "registry:component",
     title: item.name,
     description: item.hint,
-    dependencies: item.dependencies,
+    dependencies: item.dependencies.map(
+      (name) => name + "@" + dependencies[name],
+    ),
     files: [
       {
         path: item.slug + ".tsx",
@@ -30,5 +33,3 @@ for (const item of catalog) {
   );
   await writeFile("public/source/" + file, source);
 }
-
-await buildPackage(catalog);

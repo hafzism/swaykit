@@ -246,7 +246,10 @@ for (const item of catalog) {
     registry.files[0].target,
     "components/swaykit/" + item.component + ".tsx",
   );
-  assert.deepEqual(registry.dependencies, item.dependencies);
+  assert.deepEqual(
+    registry.dependencies,
+    item.dependencies.map((name) => name + "@" + manifest.dependencies[name]),
+  );
   assert.ok(manifest.exports["./" + item.slug]?.types);
   for (const dep of item.dependencies) assert.ok(manifest.dependencies[dep]);
   assert.ok(!/from ["'](?:@\/|\.)/.test(source), "No local imports");
