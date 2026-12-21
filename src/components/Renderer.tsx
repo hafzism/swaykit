@@ -9,6 +9,7 @@ import FoilCard from "@/registry/foil-card";
 import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
 
+import KeycapButton from "@/registry/keycap-button";
 import RotaryDial from "@/registry/rotary-dial";
 import CreditCard from "@/registry/credit-card";
 const loading = () => (
@@ -77,6 +78,8 @@ export default function Renderer({
       : undefined,
   };
   switch (item.slug) {
+    case "keycap-button":
+      return <KeycapButton {...config} />;
     case "rotary-dial":
       return (
         <RotaryDial

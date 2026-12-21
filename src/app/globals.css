@@ -1627,6 +1627,10 @@ article.specimen:focus-within .specimen-info svg {
     font-size: 11px;
   }
 }
+.live-stage.keycap-button,
+.live-stage.rocker-switch {
+  background: linear-gradient(148deg, #f2f1ec, #d9d9d4);
+}
 .live-stage.rotary-dial,
 .live-stage.analog-gauge {
   background: linear-gradient(135deg, #ededea, #d1d1cd);
