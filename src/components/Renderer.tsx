@@ -75,6 +75,10 @@ const DesktopFan = dynamic(() => import("@/registry/desktop-fan"), {
   ssr: false,
   loading,
 });
+const MechanicalSafe = dynamic(() => import("@/registry/mechanical-safe"), {
+  ssr: false,
+  loading,
+});
 export default function Renderer({
   media = {},
   onCameraFile,
@@ -105,6 +109,8 @@ export default function Renderer({
       return <CrtTelevision {...config} {...media} {...events} />;
     case "desktop-fan":
       return <DesktopFan {...config} {...media} {...events} />;
+    case "mechanical-safe":
+      return <MechanicalSafe {...config} {...media} {...events} />;
     case "keycap-button":
       return <KeycapButton {...config} />;
     case "rotary-dial":

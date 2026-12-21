@@ -34,6 +34,7 @@ export default function Home() {
     "retro-handheld": "Play",
     "claw-machine": "Claw",
     "desktop-fan": "Fan",
+    "mechanical-safe": "Safe",
     "crt-television": "Tune",
   };
   const change = (v: Config) =>

@@ -235,6 +235,52 @@ export const catalog: Item[] = [
       Studio: { finish: "graphite", speed: 1, ribbons: false },
     },
   },
+  {
+    slug: "mechanical-safe",
+    name: "Mechanical Safe",
+    component: "MechanicalSafe",
+    category: "3D",
+    tags: [
+      "safe",
+      "vault",
+      "combination",
+      "lock",
+      "secret",
+      "puzzle",
+      "door",
+      "image",
+      "message",
+    ],
+    hint: "Match each digit · Tap the handle to confirm",
+    dependencies: three,
+    media: [{ key: "imageSrc", label: "Inside photo", kind: "image" }],
+    defaults: {
+      finish: "graphite",
+      combination: 246,
+      message: "For you",
+      open: false,
+    },
+    controls: [
+      select("finish", "Steel", "graphite", "ivory", "navy"),
+      range("combination", "Combination", 0, 999, 1, ""),
+      text("message", "Inside note", 28),
+      toggle("open", "Open door"),
+    ],
+    presets: {
+      Vault: {},
+      Archive: {
+        finish: "ivory",
+        combination: 135,
+        message: "Private collection",
+      },
+      Treasure: {
+        finish: "navy",
+        combination: 808,
+        message: "A little luck",
+        open: true,
+      },
+    },
+  },
 
 
   {
