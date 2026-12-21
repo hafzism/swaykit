@@ -44,8 +44,8 @@ assert.equal(metadata["dist-tags"].latest, version);
 const manifest = metadata.versions[version];
 const tarball = new URL(manifest.dist.tarball);
 assert.equal(tarball.origin, new URL(registryOrigin()).origin);
-const install = installCommand(tarball.origin, version);
-assert.equal(install, "npm install " + tarball.href);
+assert.equal(installCommand, "npm install swaykit");
+assert.equal(tarball.pathname, `/npm/swaykit-${version}.tgz`);
 const archive = await readFile("public" + tarball.pathname);
 const declarations = execFileSync("tar", ["-xOzf", "-", "package/index.d.ts"], {
   input: archive,
@@ -94,7 +94,7 @@ const withPhoto = {
   stream: "media",
 };
 assert.deepEqual(parseConfig(camera, withPhoto), camera.defaults);
-assert.ok(!installPrompt(camera, withPhoto, install).includes("blob:local"));
+assert.ok(!installPrompt(camera, withPhoto).includes("blob:local"));
 console.log(
   "Verified instant camera framing, print timing and photo isolation.",
 );
@@ -157,7 +157,7 @@ assert.equal(parseConfig(keyboard, { paint: "7".repeat(71) }).paint, "");
 assert.equal(parseConfig(keyboard, { paint: "99" }).paint, "");
 assert.equal(paintKey(paintKey(painted, "KeyS", 0), "Enter", 0), "");
 assert.ok(
-  !installPrompt(keyboard, { typed: "private input" }, install).includes(
+  !installPrompt(keyboard, { typed: "private input" }).includes(
     "private input",
   ),
 );
@@ -266,7 +266,7 @@ for (const item of catalog) {
     const withFiles = { ...item.defaults, ...assets };
     assert.deepEqual(parseConfig(item, withFiles), item.defaults);
     const usage = usageCode(item, withFiles, true, assets);
-    const prompt = installPrompt(item, withFiles, install, assets);
+    const prompt = installPrompt(item, withFiles, assets);
     for (const text of [
       usage,
       prompt,
@@ -311,8 +311,9 @@ for (const item of catalog) {
       JSON.parse(url.searchParams.get("config")),
     );
     assert.deepEqual(restored, config);
-    const prompt = installPrompt(item, restored, install);
-    assert.ok(prompt.includes(install));
+    const prompt = installPrompt(item, restored);
+    assert.ok(prompt.includes(`\`${installCommand}\``));
+    assert.ok(!prompt.includes(".tgz"));
     assert.ok(prompt.includes(JSON.stringify(restored)));
     assert.ok(prompt.includes("swaykit/" + item.slug));
     assert.ok(!prompt.includes(source) && prompt.length < 1000);

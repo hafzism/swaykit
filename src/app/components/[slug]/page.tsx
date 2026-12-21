@@ -2,7 +2,6 @@ import { readFile } from "node:fs/promises";
 import { notFound } from "next/navigation";
 import { catalog } from "@/lib/catalog";
 import Playground from "@/components/Playground";
-import { version } from "../../../../package.json";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -28,7 +27,6 @@ export default async function Page(props: Props) {
       key={item.slug}
       item={{ ...item, dependencies: registry.dependencies }}
       bytes={sizes[item.slug]}
-      version={version}
       source={registry.files[0].content}
     />
   );

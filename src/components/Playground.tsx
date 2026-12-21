@@ -38,13 +38,11 @@ type Tab = "Usage" | "Source" | "AI prompt" | "Install";
 export default function Playground({
   source,
   item,
-  version,
   bytes,
 }: {
   bytes: number;
   source: string;
   item: Item;
-  version: string;
 }) {
   const router = useRouter();
   const media = useMedia(item),
@@ -67,7 +65,6 @@ export default function Playground({
     [fullscreen, setFullscreen] = useState(false),
     [notice, setNotice] = useState(""),
     [copied, setCopied] = useState(false),
-    [origin, setOrigin] = useState(""),
     [saved, setSaved] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null),
     shell = useRef<HTMLDivElement>(null),
@@ -78,7 +75,6 @@ export default function Playground({
     noticeTimer.current = setTimeout(() => setNotice(""), 3500);
   };
   useEffect(() => {
-    setOrigin(window.location.origin);
     const params = new URLSearchParams(window.location.search),
       preset = params.get("preset"),
       shared = params.get("config");
@@ -203,16 +199,15 @@ export default function Playground({
       location.origin,
     );
   const usage = usageCode(item, config, false, media.values);
-  const install = installCommand(origin, version);
   const dependencies = item.dependencies.length
     ? "npm install " + item.dependencies.join(" ")
     : "React only";
-  const prompt = installPrompt(item, config, install, media.values);
+  const prompt = installPrompt(item, config, media.values);
   const code = {
     Source: source,
     Usage: usage,
     "AI prompt": prompt,
-    Install: install,
+    Install: installCommand,
   }[tab];
   const copy = async (text: string, isCode = true) => {
     try {
@@ -488,7 +483,9 @@ export default function Playground({
                 <button
                   className="text-link"
                   onClick={() =>
-                    copy(`npx shadcn@latest add ${origin}/r/${item.slug}.json`)
+                    copy(
+                      `npx shadcn@latest add ${location.origin}/r/${item.slug}.json`,
+                    )
                   }
                 >
                   Copy shadcn command <Copy size={12} />

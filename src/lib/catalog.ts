@@ -1233,9 +1233,7 @@ export function parseConfig(item: Item, input: unknown): Config {
   }
   return config;
 }
-export function installCommand(origin: string, version: string) {
-  return `npm install ${origin}/npm/swaykit-${version}.tgz`;
-}
+export const installCommand = "npm install swaykit";
 // Only symbolic asset paths may cross the copy/share boundary.
 export function mediaExamples(item: Item, media: MediaValues = {}) {
   const examples: Record<string, string | string[]> = {};
@@ -1255,12 +1253,7 @@ export function mediaExamples(item: Item, media: MediaValues = {}) {
   }
   return examples;
 }
-export function installPrompt(
-  item: Item,
-  config: Config,
-  command: string,
-  media?: MediaValues,
-) {
+export function installPrompt(item: Item, config: Config, media?: MediaValues) {
   const assets = mediaExamples(item, media);
   const hint = Object.keys(assets).length
     ? " Use these additional media props with my own local assets: " +
@@ -1270,7 +1263,7 @@ export function installPrompt(
   const callback = item.callback
     ? ` Connect ${item.callback} to the app's action.`
     : "";
-  return `Add ${item.name} to my React app. Run \`${command}\`, then import ${item.component} from "swaykit/${item.slug}". Use the installed component with these props: ${JSON.stringify(parseConfig(item, config))}. Keep it responsive and preserve touch and keyboard interaction.${callback}${hint}`;
+  return `Add ${item.name} to my React app. Run \`${installCommand}\`, then import ${item.component} from "swaykit/${item.slug}". Use the installed component with these props: ${JSON.stringify(parseConfig(item, config))}. Keep it responsive and preserve touch and keyboard interaction.${callback}${hint}`;
 }
 export function usageCode(
   item: Item,
