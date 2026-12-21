@@ -101,6 +101,44 @@ export const catalog: Item[] = [
       Turbo: { finish: "graphite", game: "stack", speed: 1.3 },
     },
   },
+  {
+    slug: "claw-machine",
+    name: "Claw Machine",
+    component: "ClawMachine",
+    category: "3D",
+    tags: [
+      "arcade",
+      "game",
+      "crane",
+      "prize",
+      "joystick",
+      "toy",
+      "grab",
+      "image",
+    ],
+    hint: "Drag the stick or tap a prize · Press the red button to grab",
+    dependencies: three,
+    media: [{ key: "prizeImage", label: "Prize artwork", kind: "image" }],
+    callback: "onWin",
+    defaults: {
+      finish: "cherry",
+      marquee: "LUCKY",
+      grip: 70,
+      sound: true,
+    },
+    controls: [
+      text("marquee", "Marquee", 10),
+      select("finish", "Cabinet", "cherry", "mint", "lilac", "graphite"),
+      range("grip", "Grip"),
+      audio,
+    ],
+    presets: {
+      Classic: {},
+      Mint: { finish: "mint", marquee: "CATCH", grip: 95 },
+      Candy: { finish: "lilac", marquee: "DREAM" },
+      Expert: { finish: "graphite", marquee: "JACKPOT", grip: 22 },
+    },
+  },
 
 
 

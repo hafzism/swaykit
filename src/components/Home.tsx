@@ -32,6 +32,7 @@ export default function Home() {
     "instant-camera": "Snap",
     "mechanical-keyboard": "Keys",
     "retro-handheld": "Play",
+    "claw-machine": "Claw",
   };
   const change = (v: Config) =>
     setSettings((prev) =>
