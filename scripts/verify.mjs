@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
@@ -46,6 +47,20 @@ assert.equal(tarball.origin, new URL(registryOrigin()).origin);
 const install = installCommand(tarball.origin, version);
 assert.equal(install, "npm install " + tarball.href);
 const archive = await readFile("public" + tarball.pathname);
+const declarations = execFileSync("tar", ["-xOzf", "-", "package/index.d.ts"], {
+  input: archive,
+  encoding: "utf8",
+});
+assert.equal(
+  declarations,
+  catalog
+    .map(
+      ({ component, slug }) =>
+        `export { default as ${component} } from "./registry/${slug}.js";\n`,
+    )
+    .join(""),
+  "The declaration entry point should only contain component exports",
+);
 assert.equal(
   manifest.dist.integrity,
   "sha512-" + createHash("sha512").update(archive).digest("base64"),

@@ -68,7 +68,7 @@ export async function buildPackage(catalog) {
       sizes[slug] = gzipSync(parts.join("\n")).length;
     }
     const exports = {};
-    const index = ['"use client";'];
+    const index = [];
     for (const { slug, component } of catalog) {
       const base = "./registry/" + slug;
       exports["./" + slug] = { types: base + ".d.ts", default: base + ".js" };
@@ -98,9 +98,9 @@ export async function buildPackage(catalog) {
       },
       dependencies,
     };
-    for (const file of ["index.js", "index.d.ts"]) {
-      await writeFile(join(out, file), index.join("\n") + "\n");
-    }
+    const reexports = index.join("\n") + "\n";
+    await writeFile(join(out, "index.js"), '"use client";\n' + reexports);
+    await writeFile(join(out, "index.d.ts"), reexports);
     await writeFile(
       join(out, "package.json"),
       JSON.stringify(manifest, null, 2),
