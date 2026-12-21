@@ -11,6 +11,7 @@ import HoldButton from "@/registry/hold-button";
 
 import KeycapButton from "@/registry/keycap-button";
 import RotaryDial from "@/registry/rotary-dial";
+import RockerSwitch from "@/registry/rocker-switch";
 import CreditCard from "@/registry/credit-card";
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
@@ -87,6 +88,16 @@ export default function Renderer({
           value={Number(config.defaultValue)}
           onValueChange={(defaultValue) =>
             events.onChange?.({ ...config, defaultValue })
+          }
+        />
+      );
+    case "rocker-switch":
+      return (
+        <RockerSwitch
+          {...config}
+          checked={Boolean(config.defaultChecked)}
+          onCheckedChange={(defaultChecked) =>
+            events.onChange?.({ ...config, defaultChecked })
           }
         />
       );
