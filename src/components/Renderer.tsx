@@ -14,6 +14,7 @@ import RotaryDial from "@/registry/rotary-dial";
 import RockerSwitch from "@/registry/rocker-switch";
 import CreditCard from "@/registry/credit-card";
 import AnalogGauge from "@/registry/analog-gauge";
+import CombinationInput from "@/registry/combination-input";
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
 );
@@ -123,6 +124,8 @@ export default function Renderer({
           }
         />
       );
+    case "combination-input":
+      return <CombinationInput {...config} />;
     case "instant-camera":
       return (
         <Camera

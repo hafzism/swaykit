@@ -640,6 +640,42 @@ export const catalog: Item[] = [
       Load: { label: "Load", defaultValue: 89, threshold: 75, finish: "amber" },
     },
   },
+  {
+    slug: "combination-input",
+    name: "Combination Input",
+    component: "CombinationInput",
+    category: "UI",
+    tags: [
+      "code",
+      "pin",
+      "combination",
+      "wheel",
+      "input",
+      "lock",
+      "digits",
+      "number",
+    ],
+    hint: "Tap or drag each wheel · Press the arrow to submit",
+    callback: "onComplete",
+    dependencies: [],
+    defaults: {
+      label: "Combination",
+      digits: 4,
+      finish: "graphite",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 32),
+      range("digits", "Digits", 3, 6, 1, ""),
+      metal,
+      disabled,
+    ],
+    presets: {
+      Four: {},
+      Three: { digits: 3, finish: "silver" },
+      Six: { digits: 6 },
+    },
+  },
 
   {
     slug: "press-button",
