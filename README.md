@@ -1,19 +1,85 @@
 # SwayKit
 
-**Components with character. Made to be explored.**
+Interactive React components you can play with, customise and take into your own project.
 
-SwayKit is an evolving collection of expressive React components and interactive experiments. Explore an idea, make it your own, and take the code with you.
+> **In development** — New components and playground updates are on the way.
 
-> **Work in progress** — SwayKit is still taking shape. The first component and playground are available now; more components, interactions, and refinements are on the way. No release date is set yet.
+## 3D Elements
 
-## What's here
+| Component | Try it |
+| --- | --- |
+| [Retro Handheld](src/registry/retro-handheld.tsx) | Play Orbit or Stack. Tap the cartridge to change games. |
+| [Claw Machine](src/registry/claw-machine.tsx) | Aim, grab, then turn your prize to inspect its custom artwork. |
+| [CRT Television](src/registry/crt-television.tsx) | Tune four channels. Show a photo or loop a muted video through curved glass. |
+| [Desktop Fan](src/registry/desktop-fan.tsx) | Change the speed, tilt the head or hold the grille for a gust. |
+| [Mechanical Safe](src/registry/mechanical-safe.tsx) | Turn the dial to reveal a picture or note. This is a visual puzzle. |
+| [Puzzle Cube](src/registry/puzzle-cube.tsx) | Swipe a row, tap a face, mix the cube or undo your moves. |
+| [Photo Gallery](src/registry/photo-gallery.tsx) | Flick, stack and enlarge up to six prints. |
+| [Instant Camera](src/registry/instant-camera.tsx) | Frame a shot, press the shutter and save the developed print. |
+| [Keyboard](src/registry/mechanical-keyboard.tsx) | Type on sprung caps, turn the volume dial or paint individual keys. |
+| [Form](src/registry/form-instrument.tsx) | Sculpt a field of 768 pins. Change the waveform, height and frequency. |
+| [Pass](src/registry/swing-pass.tsx) | Personalise a two-sided badge. Tap to flip, hold to lift and drag to swing. |
+| [Flip](src/registry/flip-counter.tsx) | Tap a mechanical digit, hold to repeat, or slide it vertically. |
+| [Maze](src/registry/tilt-maze.tsx) | Tilt three marble mazes by holding or dragging the board. |
+| [Lamp](src/registry/desk-lamp.tsx) | Drag the articulated shade, tap for power and hold to dim. |
+| [Pulse](src/registry/pulse-sequencer.tsx) | Paint an eight-step beat across three rows of pads. |
+| [Loop](src/registry/loop-deck.tsx) | Load a track, spin the record, cue a loop and adjust pitch. |
+| [Mix](src/registry/mix-console.tsx) | Balance four synthesised voices with faders and mute switches. |
 
-- **Kinetic Type** — a customizable character-reveal component with presets, live controls, and responsive sizing.
-- **Playground** — adjust the component, switch preview themes and device sizes, and replay the animation.
-- **Ready to use** — copy the source, usage code, or an AI prompt containing the component and your chosen settings. A shadcn-compatible registry item is also available.
-- **Interactive experiments** — five homepage concepts exploring motion, physics, 3D, and touch interaction. These are design studies, not registry components.
+## UI Components
 
-Playground saves stay in your browser; share links carry settings in the URL. The project does not require an AI API key or a database.
+| Component | Try it |
+| --- | --- |
+| [Keycap Button](src/registry/keycap-button.tsx) | Press a sculpted key with a configurable shortcut and switch sound. |
+| [Rotary Dial](src/registry/rotary-dial.tsx) | Tap the scale, turn the knob or use arrow keys. |
+| [Rocker Switch](src/registry/rocker-switch.tsx) | Rock a backlit lens on and off. |
+| [Credit Card](src/registry/credit-card.tsx) | Apply artwork, tilt the metal and flip the decorative card. |
+| [Analog Gauge](src/registry/analog-gauge.tsx) | Move a sprung needle and set its red zone. |
+| [Combination Input](src/registry/combination-input.tsx) | Roll the wheels and submit digits through a callback. |
+| [Press Button](src/registry/press-button.tsx) | Press a raised key at either edge. Adjust travel and finish. |
+| [Slide Switch](src/registry/slide-switch.tsx) | Tap, slide the metal thumb or use Space. |
+| [Foil Card](src/registry/foil-card.tsx) | Tilt the foil with a pointer or finger. Tap to flip. |
+| [Rail Slider](src/registry/rail-slider.tsx) | Drag, tap the rail or use the arrow keys. |
+| [Hold Button](src/registry/hold-button.tsx) | Hold to confirm with a finger, Space or Enter. Release early to cancel. |
+| [Kinetic Type](src/registry/kinetic-type.tsx) | Customise a character reveal. |
+
+Choose a component name to open its playground. Customise it, preview different screen sizes, save a preset or share settings by URL. WebGL 2 powers the 3D elements. Audio starts on playback.
+
+### Scene and presets
+
+Open **Scene** to set the camera angle, scale, light level, surface finish, shadows and resolution. Fullscreen keeps an editor available behind the sliders icon. The frame meter samples rendered frames while the scene moves. The gzip figure measures the emitted JavaScript and its local imports, excluding external packages.
+
+Use **Save** to add named presets to a collection in this browser. The last save for a component opens by default. A shared link takes precedence. Clear the current settings with Reset. Remove individual presets on [Saved](http://localhost:3001/saved/).
+
+### Local media
+
+Pick or drop files in Controls. The gallery accepts up to six images. The camera, gallery, TV, pass, claw machine, safe and both cards accept artwork. Loop takes an audio file and the TV can play video on channel two. Images are limited to 16 MB and 48 megapixels per file. Audio and video are limited to 100 MB per file. Playback depends on browser codec support.
+
+Preview files stay in memory for the current tab. Reset or reload to release them. Presets and shared links contain the editable settings, including labels and notes. Keep your personal information out of those fields. Copied examples use replaceable asset paths. Use same-origin assets or enable cross-origin access for canvas textures.
+
+```tsx
+import PhotoGallery from "swaykit/photo-gallery";
+
+export default function Prints() {
+  return (
+    <PhotoGallery images={["/photos/alps.jpg", "/photos/lake.jpg"]} caption="Summer" />
+  );
+}
+```
+
+### Instant camera
+
+Press the red button on the model or use Space while the camera is focused. Drag the lens for 1–3× digital zoom, tap the flash to change exposure or drag the case to rotate. Tap the viewfinder to compose the shot. Drag the print to move it, tap it to enlarge it or download the 1000 × 1200 JPEG. Choose the caption and film before taking the photo.
+
+The [sample frame](https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/) is *Earthrise* by NASA / Bill Anders. You can also choose a local photo or select **Use camera** on HTTPS or localhost. The live feed requires permission and stops when you close it or leave the camera. Flash is simulated. Photos and video stay in the browser and are excluded from presets, sharing and prompts. In your own app, pass `onCapture={(jpeg: Blob) => ...}` to `InstantCamera` to handle the finished file.
+
+### Mechanical keyboard
+
+Violet uses lavender modifiers, illuminated legends and a dark case. Choose Studio for the original white board.
+
+Focus the typing line to use your keyboard or tap the model directly. Hold to repeat, drag across caps or tap Shift before a letter. The automatic layout switches to larger keys below 590 px. Use **#+=** for symbols and **ABC** to return. Drag the dial to adjust volume and tap it to mute.
+
+Use the brush to paint individual caps, the eraser to restore a key and the checkmark to return to typing. Saved settings include paint, case, legends, travel and switch sound. Typed text stays in the local field and never enters the share link or prompt. To receive edits in your own app, pass an `onTextChange` callback to `MechanicalKeyboard` from `swaykit/mechanical-keyboard`.
 
 ## Getting started
 
@@ -24,7 +90,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000).
+Open [the showcase](http://localhost:3001/), [3D Elements](http://localhost:3001/components/) or [UI Components](http://localhost:3001/ui/).
 
 To check and build the project:
 
@@ -35,6 +101,30 @@ npm run build
 ```
 
 The build generates the registry assets and exports the site to `out/`. Fonts and production artwork are stored locally. The site runs as static files without a server, database, or runtime API keys.
+
+## Install a component
+
+In a playground, copy **Install** into your React project, then copy **Usage**. The command installs the versioned npm archive from the current SwayKit host. For local development, keep the server running and use a separate project.
+
+```bash
+npm install http://localhost:3001/npm/swaykit-0.4.0.tgz
+```
+
+```tsx
+import PressButton from "swaykit/press-button";
+
+export default function Example() {
+  return <PressButton label="Continue" finish="graphite" />;
+}
+```
+
+Use **AI prompt** for the install command, import path and selected props. Copy it from a publicly reachable deployment for cloud coding environments. **Source** still provides standalone TSX and a shadcn command for each component.
+
+### Self-hosted registry
+
+The build compiles the component entry points and their shared modules into ESM with TypeScript declarations. It writes the package metadata and archive under `public/npm/`. These files also ship in `out/npm/`. Inspect the local registry with `npm view swaykit --registry=http://localhost:3001/npm/`. The direct archive URL keeps third-party dependencies on the consumer's usual npm registry.
+
+The metadata uses the Vercel deployment URL or defaults to localhost. Set `SWAYKIT_REGISTRY_ORIGIN` to your public origin at build time for another host. The playground always uses its own origin. Bump the version in package.json when releasing changes and retain previous archives at their original URLs for existing lockfiles.
 
 ## Deploy to Vercel
 
@@ -48,24 +138,10 @@ SwayKit is set up for Vercel's Next.js integration. The Hobby plan can be used f
 
 If a build fails, open its build logs in Vercel and check the root directory and build command. For another static host, publish the generated `out/` directory. See [Vercel's Git deployment guide](https://vercel.com/docs/git) for more details.
 
-## Built with
+## Adding components
 
-Next.js, React, TypeScript, GSAP, Three.js, and Rapier. Each future component can use the tools suited to its interaction; dependencies for a portable component should be included in its registry entry and code instructions.
+1. Put the React component in `src/registry/` and add metadata, defaults, controls and presets to [the catalog](src/lib/catalog.ts).
+2. Register the preview in [Renderer](src/components/Renderer.tsx). Use category `UI` or `3D`. For a 3D element, save a transparent 910 × 690 WebP preview of the model in `public/models/<slug>.webp`. Component pages and npm exports are generated from the catalog.
+3. Run `npm run registry` after source edits. Commit the generated TSX in `public/source/` and registry items in `public/r/`. The development server and production build also regenerate them on startup.
 
-## Project map
-
-```text
-src/app/          Pages, layout, and global styles
-src/components/   Homepage, playground, and interactive scenes
-src/lib/          Component configuration and scene logic
-src/registry/     Portable component source
-public/r/         Generated registry items
-scripts/          Registry generation and verification
-docs/             Design research and image references
-```
-
-Kinetic Type's canonical source is `src/registry/kinetic-type.tsx`; the build generates the copyable source and registry item from it. See [design research](docs/design-research.md) and [image references](docs/image-prompts.md) for the thinking and assets behind the experiments.
-
-## What's next
-
-More components, playground controls, and interaction ideas will arrive as the collection grows. SwayKit is being actively developed, so its design and APIs may change.
+See [design notes](docs/design-research.md) for references and interaction decisions.
