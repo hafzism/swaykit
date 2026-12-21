@@ -33,6 +33,7 @@ export default function Home() {
     "mechanical-keyboard": "Keys",
     "retro-handheld": "Play",
     "claw-machine": "Claw",
+    "crt-television": "Tune",
   };
   const change = (v: Config) =>
     setSettings((prev) =>

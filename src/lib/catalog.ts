@@ -140,6 +140,50 @@ export const catalog: Item[] = [
     },
   },
 
+  {
+    slug: "crt-television",
+    name: "CRT Television",
+    component: "CrtTelevision",
+    category: "3D",
+    tags: [
+      "tv",
+      "vintage",
+      "crt",
+      "broadcast",
+      "channel",
+      "video",
+      "photo",
+      "static",
+    ],
+    hint: "Tap to tune · Hold to freeze · Turn the dials",
+    dependencies: three,
+    media: [
+      { key: "imageSrc", label: "Channel 1 image", kind: "image" },
+      { key: "videoSrc", label: "Channel 2 video", kind: "video" },
+    ],
+    defaults: {
+      finish: "tangerine",
+      channel: 1,
+      brightness: 90,
+      scanlines: 36,
+      mono: false,
+      on: true,
+    },
+    controls: [
+      select("finish", "Cabinet", "tangerine", "cream", "graphite"),
+      range("channel", "Channel", 1, 4, 1, ""),
+      range("brightness", "Brightness", 10, 100),
+      range("scanlines", "Scanlines"),
+      toggle("mono", "Monochrome"),
+      toggle("on", "Power"),
+    ],
+    presets: {
+      Sunset: {},
+      Vector: { finish: "graphite", channel: 2, scanlines: 58 },
+      Broadcast: { finish: "cream", channel: 3, scanlines: 28 },
+      Snow: { finish: "graphite", channel: 4, mono: true, brightness: 65 },
+    },
+  },
 
 
   {

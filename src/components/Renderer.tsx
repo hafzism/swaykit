@@ -67,6 +67,10 @@ const ClawMachine = dynamic(() => import("@/registry/claw-machine"), {
   ssr: false,
   loading,
 });
+const CrtTelevision = dynamic(() => import("@/registry/crt-television"), {
+  ssr: false,
+  loading,
+});
 export default function Renderer({
   media = {},
   onCameraFile,
@@ -93,6 +97,8 @@ export default function Renderer({
       return <RetroHandheld {...config} {...media} {...events} />;
     case "claw-machine":
       return <ClawMachine {...config} {...media} {...events} />;
+    case "crt-television":
+      return <CrtTelevision {...config} {...media} {...events} />;
     case "keycap-button":
       return <KeycapButton {...config} />;
     case "rotary-dial":
