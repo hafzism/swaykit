@@ -10,6 +10,7 @@ import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
 
 import RotaryDial from "@/registry/rotary-dial";
+import CreditCard from "@/registry/credit-card";
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
 );
@@ -83,6 +84,17 @@ export default function Renderer({
           value={Number(config.defaultValue)}
           onValueChange={(defaultValue) =>
             events.onChange?.({ ...config, defaultValue })
+          }
+        />
+      );
+    case "credit-card":
+      return (
+        <CreditCard
+          {...config}
+          imageSrc={media.imageSrc}
+          flipped={Boolean(config.defaultFlipped)}
+          onFlip={(defaultFlipped) =>
+            events.onChange?.({ ...config, defaultFlipped })
           }
         />
       );

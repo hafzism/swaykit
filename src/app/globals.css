@@ -1631,6 +1631,10 @@ article.specimen:focus-within .specimen-info svg {
 .live-stage.analog-gauge {
   background: linear-gradient(135deg, #ededea, #d1d1cd);
 }
+.live-stage.credit-card,
+.live-stage.combination-input {
+  background: linear-gradient(140deg, #ededeb, #d2d3d1);
+}
 
 /* Studio, preview and preset library */
 .studio-poster {
