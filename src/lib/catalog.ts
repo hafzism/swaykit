@@ -184,6 +184,57 @@ export const catalog: Item[] = [
       Snow: { finish: "graphite", channel: 4, mono: true, brightness: 65 },
     },
   },
+  {
+    slug: "desktop-fan",
+    name: "Desktop Fan",
+    component: "DesktopFan",
+    category: "3D",
+    tags: [
+      "fan",
+      "desk",
+      "wind",
+      "physics",
+      "breeze",
+      "oscillation",
+      "ribbons",
+    ],
+    hint: "Drag to aim · Tap for power · Hold for a gust",
+    dependencies: three,
+    defaults: {
+      finish: "seafoam",
+      speed: 2,
+      tilt: 6,
+      turn: 23,
+      oscillate: true,
+      ribbons: true,
+    },
+    controls: [
+      select("finish", "Enamel", "seafoam", "ivory", "graphite", "cherry"),
+      range("speed", "Speed", 0, 3, 1, ""),
+      range("tilt", "Tilt", -18, 30, 1, "°"),
+      range("turn", "Direction", -55, 55, 1, "°"),
+      toggle("oscillate", "Oscillate"),
+      toggle("ribbons", "Streamers"),
+    ],
+    presets: {
+      Breeze: {},
+      Still: {
+        finish: "ivory",
+        speed: 0,
+        turn: -16,
+        tilt: 8,
+        oscillate: false,
+      },
+      Gale: {
+        finish: "cherry",
+        speed: 3,
+        turn: 36,
+        tilt: 12,
+        oscillate: false,
+      },
+      Studio: { finish: "graphite", speed: 1, ribbons: false },
+    },
+  },
 
 
   {

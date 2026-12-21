@@ -71,6 +71,10 @@ const CrtTelevision = dynamic(() => import("@/registry/crt-television"), {
   ssr: false,
   loading,
 });
+const DesktopFan = dynamic(() => import("@/registry/desktop-fan"), {
+  ssr: false,
+  loading,
+});
 export default function Renderer({
   media = {},
   onCameraFile,
@@ -99,6 +103,8 @@ export default function Renderer({
       return <ClawMachine {...config} {...media} {...events} />;
     case "crt-television":
       return <CrtTelevision {...config} {...media} {...events} />;
+    case "desktop-fan":
+      return <DesktopFan {...config} {...media} {...events} />;
     case "keycap-button":
       return <KeycapButton {...config} />;
     case "rotary-dial":
