@@ -2,6 +2,8 @@
 
 Interactive React components you can play with, customise and take into your own project.
 
+[Live showcase](https://swaykit.vercel.app/) · [3D elements](https://swaykit.vercel.app/components/) · [UI components](https://swaykit.vercel.app/ui/) · [Docs](https://swaykit.vercel.app/docs/)
+
 > **In development** — New components and playground updates are on the way.
 
 ## 3D Elements
@@ -104,10 +106,10 @@ The build generates the registry assets and exports the site to `out/`. Fonts an
 
 ## Install a component
 
-In a playground, copy **Install** into your React project, then copy **Usage**. The command installs the versioned npm archive from the current SwayKit host. For local development, keep the server running and use a separate project.
+In a playground, copy **Install** into your React project, then copy **Usage**. The public build serves a versioned npm archive. Your usual npm registry handles third-party dependencies.
 
 ```bash
-npm install http://localhost:3001/npm/swaykit-0.4.0.tgz
+npm install https://swaykit.vercel.app/npm/swaykit-0.4.1.tgz
 ```
 
 ```tsx
@@ -118,13 +120,23 @@ export default function Example() {
 }
 ```
 
-Use **AI prompt** for the install command, import path and selected props. Copy it from a publicly reachable deployment for cloud coding environments. **Source** still provides standalone TSX and a shadcn command for each component.
+Use **AI prompt** for the install command, import path and selected props. For standalone TSX, the **Source** tab also gives you a shadcn command. In a project configured for shadcn, try the instant camera with the following command.
+
+```bash
+npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
+```
 
 ### Self-hosted registry
 
-The build compiles the component entry points and their shared modules into ESM with TypeScript declarations. It writes the package metadata and archive under `public/npm/`. These files also ship in `out/npm/`. Inspect the local registry with `npm view swaykit --registry=http://localhost:3001/npm/`. The direct archive URL keeps third-party dependencies on the consumer's usual npm registry.
+The build compiles the component entry points and their shared modules into ESM with TypeScript declarations. It writes the package metadata and archive under `public/npm/`. These files also ship in `out/npm/`. Check the public release with the following command.
 
-The metadata uses the Vercel deployment URL or defaults to localhost. Set `SWAYKIT_REGISTRY_ORIGIN` to your public origin at build time for another host. The playground always uses its own origin. Bump the version in package.json when releasing changes and retain previous archives at their original URLs for existing lockfiles.
+```bash
+npm view swaykit version dist.tarball --registry=https://swaykit.vercel.app/npm/
+```
+
+Production metadata uses the public Vercel domain. Previews use their own deployment URL and local development uses `http://localhost:3001`. Set `SWAYKIT_REGISTRY_ORIGIN` at build time to override the registry origin. The playground always uses the current host.
+
+Before bumping the package version, preserve the previous public tarball byte for byte. Add an exception for its filename in `.gitignore` and commit it under `public/npm/` so existing lockfiles keep working. Run `npm run verify` and update the install example above for each new release.
 
 ## Deploy to Vercel
 
