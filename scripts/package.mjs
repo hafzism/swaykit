@@ -6,6 +6,16 @@ import { join, dirname } from "node:path";
 import { gzipSync } from "node:zlib";
 import ts from "typescript";
 
+export function registryOrigin(env = process.env) {
+  if (env.SWAYKIT_REGISTRY_ORIGIN) return env.SWAYKIT_REGISTRY_ORIGIN;
+  // Generated deployment URLs can require sign-in, even in production.
+  const host =
+    env.VERCEL_ENV === "preview"
+      ? env.VERCEL_URL
+      : env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL;
+  return host ? "https://" + host : "http://localhost:3001";
+}
+
 // Emit only the components and the modules they import. The site stays private.
 export async function buildPackage(catalog) {
   const root = JSON.parse(await readFile("package.json", "utf8"));
@@ -120,13 +130,8 @@ export async function buildPackage(catalog) {
       }),
     );
     const archive = await readFile(join(out, pack.filename));
-    const hostName =
-      process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
-    const origin =
-      process.env.SWAYKIT_REGISTRY_ORIGIN ||
-      (hostName ? "https://" + hostName : "http://localhost:3001");
     const dist = {
-      tarball: new URL("/npm/" + pack.filename, origin).href,
+      tarball: new URL("/npm/" + pack.filename, registryOrigin()).href,
       integrity:
         "sha512-" + createHash("sha512").update(archive).digest("base64"),
       shasum: pack.shasum,

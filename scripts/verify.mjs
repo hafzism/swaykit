@@ -4,6 +4,29 @@ import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
 import { loadModule } from "./source.mjs";
+import { registryOrigin } from "./package.mjs";
+
+const hosts = {
+  VERCEL_URL: "build.example.com",
+  VERCEL_PROJECT_PRODUCTION_URL: "public.example.com",
+};
+assert.equal(
+  registryOrigin({ ...hosts, VERCEL_ENV: "production" }),
+  "https://public.example.com",
+);
+assert.equal(
+  registryOrigin({ ...hosts, VERCEL_ENV: "preview" }),
+  "https://build.example.com",
+);
+assert.equal(
+  registryOrigin({
+    ...hosts,
+    SWAYKIT_REGISTRY_ORIGIN: "https://cdn.example.com",
+  }),
+  "https://cdn.example.com",
+);
+assert.equal(registryOrigin({}), "http://localhost:3001");
+
 const {
   catalog,
   mediaExamples,
@@ -19,6 +42,7 @@ const { version } = JSON.parse(await readFile("package.json", "utf8"));
 assert.equal(metadata["dist-tags"].latest, version);
 const manifest = metadata.versions[version];
 const tarball = new URL(manifest.dist.tarball);
+assert.equal(tarball.origin, new URL(registryOrigin()).origin);
 const install = installCommand(tarball.origin, version);
 assert.equal(install, "npm install " + tarball.href);
 const archive = await readFile("public" + tarball.pathname);
