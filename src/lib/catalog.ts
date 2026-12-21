@@ -433,6 +433,42 @@ export const catalog: Item[] = [
       Flat: { bass: 60, keys: 60, pad: 60, lead: 60 },
     },
   },
+  {
+    slug: "rotary-dial",
+    name: "Rotary Dial",
+    component: "RotaryDial",
+    category: "UI",
+    tags: ["knob", "volume", "brightness", "level", "slider", "input", "range"],
+    hint: "Tap the scale · Drag the dial up or down",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Volume",
+      unit: "%",
+      defaultValue: 68,
+      finish: "graphite",
+      accent: "amber",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 12),
+      text("unit", "Unit", 3),
+      range("defaultValue", "Value", 0, 100, 1, ""),
+      metal,
+      select("accent", "Light", "amber", "ice", "mint"),
+      disabled,
+    ],
+    presets: {
+      Volume: {},
+      Brightness: {
+        label: "Brightness",
+        finish: "silver",
+        accent: "ice",
+        defaultValue: 88,
+      },
+      Tempo: { label: "Tempo", unit: "bpm", accent: "mint", defaultValue: 96 },
+    },
+  },
 
   {
     slug: "press-button",

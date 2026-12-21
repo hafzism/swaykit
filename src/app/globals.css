@@ -1627,6 +1627,10 @@ article.specimen:focus-within .specimen-info svg {
     font-size: 11px;
   }
 }
+.live-stage.rotary-dial,
+.live-stage.analog-gauge {
+  background: linear-gradient(135deg, #ededea, #d1d1cd);
+}
 
 /* Studio, preview and preset library */
 .studio-poster {

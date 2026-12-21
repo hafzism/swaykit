@@ -9,6 +9,7 @@ import FoilCard from "@/registry/foil-card";
 import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
 
+import RotaryDial from "@/registry/rotary-dial";
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
 );
@@ -75,6 +76,16 @@ export default function Renderer({
       : undefined,
   };
   switch (item.slug) {
+    case "rotary-dial":
+      return (
+        <RotaryDial
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) =>
+            events.onChange?.({ ...config, defaultValue })
+          }
+        />
+      );
     case "instant-camera":
       return (
         <Camera
