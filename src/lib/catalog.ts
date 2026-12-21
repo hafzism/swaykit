@@ -312,6 +312,48 @@ export const catalog: Item[] = [
       Earth: { palette: "mineral", mark: false, speed: 0.7 },
     },
   },
+  {
+    slug: "photo-gallery",
+    name: "Photo Gallery",
+    component: "PhotoGallery",
+    category: "3D",
+    tags: [
+      "image",
+      "photo",
+      "upload",
+      "pictures",
+      "draggable",
+      "gallery",
+      "prints",
+      "stack",
+      "polaroid",
+    ],
+    hint: "Flick a print · Tap to enlarge",
+    dependencies: three,
+    media: [{ key: "images", label: "Gallery photos", kind: "images" }],
+    defaults: {
+      caption: "Field notes",
+      film: "color",
+      paper: "white",
+      friction: 42,
+    },
+    controls: [
+      text("caption", "Caption", 22),
+      select("film", "Film", "color", "warm", "mono"),
+      select("paper", "Paper", "white", "cream", "ink"),
+      range("friction", "Friction"),
+    ],
+    presets: {
+      Studio: {},
+      Archive: { film: "warm", paper: "cream", caption: "From the archive" },
+      Noir: {
+        film: "mono",
+        paper: "ink",
+        caption: "After hours",
+        friction: 26,
+      },
+    },
+  },
 
   {
     slug: "instant-camera",

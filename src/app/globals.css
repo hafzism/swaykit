@@ -1662,13 +1662,14 @@ article.specimen:focus-within .specimen-info svg {
   :is(.render-loader, [data-instrument="loading"] [role="status"]) {
   visibility: hidden;
 }
-.studio-stage > [data-sk-cube] {
+.studio-stage > :is([data-sk-cube], [data-sk-gallery]) {
   position: absolute !important;
   inset: 0;
   margin: auto;
   max-height: 96%;
 }
-.studio-stage:has([data-sk-cube]) .studio-poster {
+.studio-stage:has([data-sk-cube]) .studio-poster,
+.studio-stage:has([data-sk-gallery]) .studio-poster {
   height: calc(96% - 52px);
   top: 2%;
 }
@@ -1782,7 +1783,7 @@ article.specimen:focus-within .specimen-info svg {
     line-height: 1.45;
     top: -42px;
   }
-  .studio-stage > [data-sk-cube] {
+  .studio-stage > :is([data-sk-cube], [data-sk-gallery]) {
     max-height: calc(100% - 72px);
     bottom: 42px;
   }

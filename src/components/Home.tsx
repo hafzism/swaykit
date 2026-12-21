@@ -36,6 +36,7 @@ export default function Home() {
     "desktop-fan": "Fan",
     "mechanical-safe": "Safe",
     "puzzle-cube": "Cube",
+    "photo-gallery": "Film",
     "crt-television": "Tune",
   };
   const change = (v: Config) =>

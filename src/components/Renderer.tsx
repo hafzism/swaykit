@@ -83,6 +83,10 @@ const PuzzleCube = dynamic(() => import("@/registry/puzzle-cube"), {
   ssr: false,
   loading,
 });
+const PhotoGallery = dynamic(() => import("@/registry/photo-gallery"), {
+  ssr: false,
+  loading,
+});
 export default function Renderer({
   media = {},
   onCameraFile,
@@ -117,6 +121,8 @@ export default function Renderer({
       return <MechanicalSafe {...config} {...media} {...events} />;
     case "puzzle-cube":
       return <PuzzleCube {...config} {...media} {...events} />;
+    case "photo-gallery":
+      return <PhotoGallery {...config} {...media} {...events} />;
     case "keycap-button":
       return <KeycapButton {...config} />;
     case "rotary-dial":
