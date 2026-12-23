@@ -31,6 +31,9 @@ export default function Home() {
     config = settings[index];
   const media = useMedia(item);
   const titles: Record<string, string> = {
+    "solar-orrery": "Orbit",
+    "capsule-machine": "Pop",
+    "receipt-printer": "Print",
     "instant-camera": "Snap",
     "mechanical-keyboard": "Keys",
     "retro-handheld": "Play",

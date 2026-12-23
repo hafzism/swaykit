@@ -18,6 +18,18 @@ import CombinationInput from "@/registry/combination-input";
 const loading = () => (
   <span className="render-loader" aria-label="Loading instrument" />
 );
+const SolarOrrery = dynamic(() => import("@/registry/solar-orrery"), {
+  ssr: false,
+  loading,
+});
+const CapsuleMachine = dynamic(() => import("@/registry/capsule-machine"), {
+  ssr: false,
+  loading,
+});
+const ReceiptPrinter = dynamic(() => import("@/registry/receipt-printer"), {
+  ssr: false,
+  loading,
+});
 const Camera = dynamic(() => import("@/registry/instant-camera"), {
   ssr: false,
   loading,
@@ -109,6 +121,16 @@ export default function Renderer({
       : undefined,
   };
   switch (item.slug) {
+    case "solar-orrery":
+      return <SolarOrrery {...config} {...events} />;
+    case "capsule-machine":
+      return (
+        <CapsuleMachine {...config} imageSrc={media.imageSrc} {...events} />
+      );
+    case "receipt-printer":
+      return (
+        <ReceiptPrinter {...config} imageSrc={media.imageSrc} {...events} />
+      );
     case "retro-handheld":
       return <RetroHandheld {...config} {...media} {...events} />;
     case "claw-machine":

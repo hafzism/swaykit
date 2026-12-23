@@ -82,7 +82,10 @@ export default function Page() {
                 <Link href="/components/photo-gallery/">gallery</Link>, a track
                 to <Link href="/components/loop-deck/">Loop</Link> or a muted
                 clip to the <Link href="/components/crt-television/">TV</Link>.
-                Try artwork on a pass, card or prize.
+                Print an image on a{" "}
+                <Link href="/components/receipt-printer/">receipt</Link> or hide
+                it inside a{" "}
+                <Link href="/components/capsule-machine/">capsule</Link>.
               </p>
               <p>
                 Files stay in this tab until you remove them, reset or reload.

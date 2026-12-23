@@ -10,6 +10,9 @@ Interactive React components you can play with, customise and take into your own
 
 | Component | Try it |
 | --- | --- |
+| [Solar Orrery](src/registry/solar-orrery.tsx) | Wind the orbits, pause the sun or hold a planet for a closer look. |
+| [Capsule Machine](src/registry/capsule-machine.tsx) | Shake the globe, crank out a capsule and open it to reveal a prize. |
+| [Receipt Printer](src/registry/receipt-printer.tsx) | Print a custom image and note on thermal paper. Pull to tear and tap to save. |
 | [Retro Handheld](src/registry/retro-handheld.tsx) | Play Orbit or Stack. Tap the cartridge to change games. |
 | [Claw Machine](src/registry/claw-machine.tsx) | Aim, grab, then turn your prize to inspect its custom artwork. |
 | [CRT Television](src/registry/crt-television.tsx) | Tune four channels. Show a photo or loop a muted video through curved glass. |
@@ -55,7 +58,7 @@ Use **Save** to add named presets to a collection in this browser. The last save
 
 ### Local media
 
-Pick or drop files in Controls. The gallery accepts up to six images. The camera, gallery, TV, pass, claw machine, safe and both cards accept artwork. Loop takes an audio file and the TV can play video on channel two. Images are limited to 16 MB and 48 megapixels per file. Audio and video are limited to 100 MB per file. Playback depends on browser codec support.
+Pick or drop files in Controls. The gallery accepts up to six images. The camera, printer, TV, pass, capsule machine, claw machine, safe and both cards accept artwork. Loop takes an audio file and the TV can play video on channel two. Images are limited to 16 MB and 48 megapixels per file. Audio and video are limited to 100 MB per file. Playback depends on browser codec support.
 
 Preview files stay in memory for the current tab. Reset or reload to release them. Presets and shared links contain the editable settings, including labels and notes. Keep your personal information out of those fields. Copied examples use replaceable asset paths. Use same-origin assets or enable cross-origin access for canvas textures.
 
@@ -68,6 +71,12 @@ export default function Prints() {
   );
 }
 ```
+
+### Clockwork and collectibles
+
+- **Solar Orrery** models six planets with compressed orbits. Drag to wind, tap the sun to pause or tap the base to reverse. Hold a planet to peek, or tap it and drag to rotate. Space pauses, the arrow keys wind or select, and Home returns to the system.
+- **Capsule Machine** accepts a custom badge through `imageSrc`. Shake the globe, turn the crank, then tap the capsule to reveal a charm. Space or Enter advances each step. The `onPrize` callback receives the charm name when it opens.
+- **Receipt Printer** converts `imageSrc` to a single ink colour. Hold Feed to speed up the rollers. Pull the paper to tear it off, then tap it to save. Space prints, Up tears and Enter saves. The `onPrint` callback receives an 800 × 1000 PNG data URL when the feed finishes.
 
 ### Instant camera
 

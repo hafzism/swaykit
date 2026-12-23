@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 import ts from "typescript";
 
 import { loadModule } from "./source.mjs";
@@ -79,6 +80,45 @@ assert.equal(
   manifest.dist.integrity,
   "sha512-" + createHash("sha512").update(archive).digest("base64"),
 );
+// Exercise the actual package, including rewritten ESM imports, with the
+// project's installed dependencies. No browser globals should be needed here.
+const unpacked = await mkdtemp("./.verify-package-");
+try {
+  execFileSync("tar", ["-xzf", "-", "-C", unpacked], { input: archive });
+  const root = pathToFileURL(unpacked + "/package/");
+  const library = await import(new URL(packed.exports["."].default, root));
+  for (const { slug, component } of catalog) {
+    const entry = await import(
+      new URL(packed.exports["./" + slug].default, root)
+    );
+    assert.ok(entry.default, slug);
+    assert.equal(library[component], entry.default, slug);
+  }
+  const { capsuleDrum } = await import(new URL("lib/capsule-physics.js", root));
+  const drum = capsuleDrum();
+  const count = drum.balls.length;
+  assert.ok(count > 1);
+  assert.equal(drum.advance(1 / 60), false);
+  drum.shake(5, 1);
+  assert.ok(drum.advance(1 / 60));
+  for (const fps of [30, 60, 120]) {
+    const available = new Set(drum.balls.map((ball) => ball.color));
+    assert.ok(available.has(drum.vend()));
+    for (let i = 0; i < 3 * fps; i++) drum.advance(1 / fps);
+    assert.equal(drum.advance(1 / fps), false, "The drum should settle");
+    assert.equal(drum.balls.length, count);
+    for (const ball of drum.balls) {
+      assert.ok(
+        ball.position.length() < 2.02,
+        "Capsules stay inside the globe",
+      );
+      assert.ok(Math.abs(ball.rotation.length() - 1) < 1e-6);
+    }
+  }
+  console.log("Verified packed component imports and capsule refill physics.");
+} finally {
+  await rm(unpacked, { recursive: true, force: true });
+}
 for (const item of featured) {
   const poster = await readFile("public/models/" + item.slug + ".webp");
   assert.equal(poster.toString("ascii", 8, 12), "WEBP");
