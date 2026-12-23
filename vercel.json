@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/npm/swaykit(/)?",
+      "destination": "https://registry.npmjs.org/swaykit",
+      "permanent": false
+    },
+    {
+      "source": "/npm/swaykit-0.4.2.tgz",
+      "destination": "https://registry.npmjs.org/swaykit/-/swaykit-0.4.2.tgz",
+      "permanent": false
+    }
+  ]
+}
