@@ -1,0 +1,113 @@
+name: Release components
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test the next patch without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swaykit-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    if: github.repository == 'hafzism/swaykit' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      latest: ${{ steps.plan.outputs.latest }}
+      version: ${{ steps.plan.outputs.version }}
+      changed: ${{ steps.plan.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compare with the published library
+        id: plan
+        run: node scripts/plan-release.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Build and verify the release archive
+        env:
+          SWAYKIT_PACKAGE_VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          npm run build
+          npm run typecheck
+          node scripts/verify.mjs
+      - name: Save the verified archive
+        if: steps.plan.outputs.changed == 'true' || inputs.dry_run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: library
+          path: public/npm/swaykit-${{ steps.plan.outputs.version }}.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true' || inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: package-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: library
+      - name: Publish the current master revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.build.outputs.latest }}
+          VERSION: ${{ needs.build.outputs.version }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "A newer push superseded this release."
+            exit 0
+          fi
+          latest=$(npm view swaykit@latest version --prefer-online)
+          [[ "$latest" == "$BASE" ]] || { echo "The published version changed. Re-run the workflow."; exit 1; }
+          archive="./swaykit-$VERSION.tgz"
+          if [[ "$DRY_RUN" == true ]]; then
+            npm publish "$archive" --access public --ignore-scripts --dry-run 2>&1 | tee "$RUNNER_TEMP/dry-run.log"
+            # npm can allow an unauthenticated dry run with only a warning.
+            if grep -qi 'requires you to be logged in' "$RUNNER_TEMP/dry-run.log"; then
+              echo "::error::Could not authenticate as the trusted publisher."
+              exit 1
+            fi
+            exit 0
+          fi
+          npm publish "$archive" --access public --ignore-scripts --provenance
+          expected="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+          for attempt in {1..30}; do
+            if [[ "$(npm view swaykit@latest dist.integrity --prefer-online --fetch-retries=0)" == "$expected" ]]; then
+              echo "Verified swaykit@$VERSION on the public registry."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The published archive could not be verified on npm."
+          exit 1

@@ -128,15 +128,22 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 
 ### Package releases
 
-The website stays private in the root manifest. The build compiles the library into ESM with TypeScript declarations and packs a separate archive under `public/npm/`. Check the published version on npm with the following command.
+Push or merge into `master`. Two things happen automatically.
+
+- [Vercel](https://swaykit.vercel.app/) builds the site and the shadcn registry through its Git integration.
+- [Release components](https://github.com/hafzism/swaykit/actions/workflows/release.yml) compares the packed library with `swaykit@latest`. When the files differ, it builds the next patch, checks the site and components, publishes the verified archive with provenance and checks its integrity on npm. Site-only changes skip publication.
+
+The private website keeps its own version. No version edit, release commit or tag is needed. The workflow serializes releases and skips superseded commits. To check the public version, run
 
 ```bash
 npm view swaykit version dist.tarball
 ```
 
-Before bumping the version, keep the previous hosted archive at its original URL for existing lockfiles. Add a filename exception to `.gitignore` and commit that exact file under `public/npm/`. After bumping the version, run `npm run verify` and `npm run build`. Inspect the generated archive with `npm publish --dry-run ./public/npm/swaykit-<version>.tgz`. Publish that same archive with `--access public` and verify the install in a clean project before deploying the site.
+To test the release path, choose **Actions → Release components → Run workflow** on `master`. Leave **Test the next patch without publishing** checked. To retry a failed release, clear it. The workflow compares with npm again before publishing.
 
-The site still serves the shadcn registry and versioned archives. `SWAYKIT_REGISTRY_ORIGIN` overrides the origin in the hosted archive metadata. The playground's Install and AI prompt tabs use the public npm package on every host.
+Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `hafzism/swaykit`, workflow `release.yml`, environment `package-release`. The environment accepts only the `master` branch. Keep these settings in sync if renaming the workflow, repository or branch. No npm token or Vercel key is needed in repository secrets.
+
+Existing lockfiles keep working. Vercel serves the original 0.4.0 and 0.4.1 archives and redirects 0.4.2 and the old package metadata endpoint to npm. Local builds still generate archives under `public/npm/`. `SWAYKIT_REGISTRY_ORIGIN` overrides the origin in their metadata.
 
 ## Deploy to Vercel
 
