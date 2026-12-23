@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
 import { loadModule } from "./source.mjs";
@@ -35,6 +37,7 @@ const {
   parseConfig,
   usageCode,
   playgroundPath,
+  selectionOptions,
   installCommand,
   installPrompt,
   featured,
@@ -94,6 +97,31 @@ try {
     assert.ok(entry.default, slug);
     assert.equal(library[component], entry.default, slug);
   }
+  const renderField = (component, props = {}) =>
+    renderToStaticMarkup(
+      createElement(library[component], { name: "field", ...props }),
+    ).replace(/<style>.*?<\/style>/gs, "");
+  const interval = renderField("RangeSlider", {
+    min: 0,
+    max: 5,
+    step: 0.5,
+    low: 2.1,
+    high: 10,
+  });
+  assert.equal(interval.match(/name="field"/g)?.length, 2);
+  assert.match(interval, /value="2"/);
+  assert.match(interval, /value="5"/);
+  assert.match(renderField("LatchCheckbox"), /type="checkbox"[^>]*checked=""/);
+  assert.match(
+    renderField("QuantityStepper", { max: 12, value: 99 }),
+    /aria-valuenow="12"/,
+  );
+  const options = ["One, two", "Three", "Three"];
+  assert.match(renderField("ReelSelect", { options }), /value="One, two"/);
+  const keys = renderField("SegmentKeys", { options, value: "Three" });
+  assert.equal(keys.match(/type="radio"/g)?.length, 2);
+  assert.equal(keys.match(/checked=""/g)?.length, 1);
+  console.log("Verified form markup and bounds in the packed controls.");
   const { capsuleDrum } = await import(new URL("lib/capsule-physics.js", root));
   const drum = capsuleDrum();
   const count = drum.balls.length;
@@ -226,6 +254,30 @@ console.log(
   "Verified keyboard layouts, editing, paint, prompt isolation and switch sounds.",
 );
 const type = catalog.find((item) => item.slug === "kinetic-type");
+for (const slug of ["segment-keys", "reel-select"]) {
+  const item = catalog.find((entry) => entry.slug === slug);
+  const field = item.controls.find((c) => c.key === "defaultValue");
+  const options = " small,medium, small , , Large ";
+  const config = parseConfig(item, { options, defaultValue: "Large" });
+  assert.deepEqual(selectionOptions(field, config), [
+    "small",
+    "medium",
+    "Large",
+  ]);
+  assert.equal(config.defaultValue, "Large");
+  assert.equal(
+    parseConfig(item, { ...config, options: "A,B" }).defaultValue,
+    "A",
+  );
+  assert.equal(parseConfig(item, { options: "" }).defaultValue, "");
+}
+const interval = catalog.find((i) => i.slug === "range-slider");
+assert.equal(
+  parseConfig(interval, { defaultLow: 90, defaultHigh: 20 }).defaultHigh,
+  90,
+);
+const latch = catalog.find((i) => i.slug === "latch-checkbox");
+assert.equal(parseConfig(latch, { indeterminate: true }).defaultChecked, false);
 const invalid = parseConfig(type, {
   text: "a".repeat(300),
   size: -50,
