@@ -149,6 +149,42 @@ try {
   assert.equal(tabs.match(/aria-selected="true"/g)?.length, 1);
   assert.equal(tabs.match(/role="tabpanel"/g)?.length, 2);
   assert.match(tabs, /First page.*Second page/);
+  const drawers = renderField("DrawerAccordion", {
+    value: "third",
+    children: ["Mail", "Notes", "Calendar"],
+  });
+  assert.equal(drawers.match(/role="region"/g)?.length, 3);
+  assert.equal(drawers.match(/aria-expanded="true"/g)?.length, 1);
+  assert.equal(drawers.match(/aria-hidden="false"/g)?.length, 1);
+  assert.match(drawers, /aria-hidden="false"[^>]*>.*Calendar/);
+  assert.doesNotMatch(
+    renderField("DrawerAccordion", { value: "none" }),
+    /aria-expanded="true"/,
+  );
+  const vault = renderField("VaultModal", { title: "Publish changes?" });
+  assert.match(vault, /aria-haspopup="dialog"/);
+  assert.match(vault, /<dialog .*aria-labelledby="[^"]+"/);
+  assert.match(vault, /Publish changes\?/);
+  assert.equal(vault.match(/type="button"/g)?.length, 3);
+  const tip = renderField("LabelTooltip", {
+    text: "Copy this page",
+    children: createElement(
+      "button",
+      { "aria-describedby": "details" },
+      "Copy",
+    ),
+  });
+  const tipId = tip.match(/aria-describedby="details ([^"]+)"/)?.[1];
+  assert.ok(tipId && tip.includes('id="' + tipId + '">Copy this page'));
+  assert.equal(tip.match(/<button/g)?.length, 1);
+  assert.match(renderField("PagerToast"), /role="status"/);
+  assert.doesNotMatch(
+    renderField("PagerToast", { showTrigger: false }),
+    /<button/,
+  );
+  console.log(
+    "Verified packed drawers, dialog, custom tooltip target and live region.",
+  );
   console.log("Verified form markup and bounds in the packed controls.");
   const { capsuleDrum } = await import(new URL("lib/capsule-physics.js", root));
   const drum = capsuleDrum();
@@ -333,6 +369,19 @@ assert.equal(
 );
 const latch = catalog.find((i) => i.slug === "latch-checkbox");
 assert.equal(parseConfig(latch, { indeterminate: true }).defaultChecked, false);
+for (const slug of ["vault-modal", "label-tooltip", "pager-toast"]) {
+  const item = catalog.find((i) => i.slug === slug);
+  const transient = {
+    open: true,
+    defaultOpen: true,
+    onConfirm: "event",
+    showTrigger: false,
+  };
+  assert.deepEqual(parseConfig(item, transient), item.defaults);
+}
+const pager = catalog.find((i) => i.slug === "pager-toast");
+assert.equal(parseConfig(pager, { duration: -1 }).duration, 0);
+assert.equal(parseConfig(pager, { duration: 120000 }).duration, 12000);
 const invalid = parseConfig(type, {
   text: "a".repeat(300),
   size: -50,
