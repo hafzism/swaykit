@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
 import { loadModule } from "./source.mjs";
-import { registryOrigin } from "./package.mjs";
+import { packageVersion, registryOrigin } from "./package.mjs";
 
 const hosts = {
   VERCEL_URL: "build.example.com",
@@ -39,7 +39,9 @@ const {
   featured,
 } = await loadModule("src/lib/catalog.ts");
 const metadata = JSON.parse(await readFile("public/npm/swaykit", "utf8"));
-const { version } = JSON.parse(await readFile("package.json", "utf8"));
+const version = packageVersion(
+  JSON.parse(await readFile("package.json", "utf8")),
+);
 assert.equal(metadata["dist-tags"].latest, version);
 const manifest = metadata.versions[version];
 const tarball = new URL(manifest.dist.tarball);
@@ -47,6 +49,18 @@ assert.equal(tarball.origin, new URL(registryOrigin()).origin);
 assert.equal(installCommand, "npm install swaykit");
 assert.equal(tarball.pathname, `/npm/swaykit-${version}.tgz`);
 const archive = await readFile("public" + tarball.pathname);
+const packed = JSON.parse(
+  execFileSync("tar", ["-xOzf", "-", "package/package.json"], {
+    input: archive,
+  }),
+);
+assert.equal(packed.name, "swaykit");
+assert.equal(packed.version, version);
+assert.ok(!packed.private && !packed.scripts);
+assert.equal(
+  packed.repository.url,
+  "git+https://github.com/hafzism/swaykit.git",
+);
 const declarations = execFileSync("tar", ["-xOzf", "-", "package/index.d.ts"], {
   input: archive,
   encoding: "utf8",

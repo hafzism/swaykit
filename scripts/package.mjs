@@ -6,6 +6,10 @@ import { join, dirname } from "node:path";
 import { gzipSync } from "node:zlib";
 import ts from "typescript";
 
+export function packageVersion(root) {
+  return process.env.SWAYKIT_PACKAGE_VERSION || root.version;
+}
+
 export function registryOrigin(env = process.env) {
   if (env.SWAYKIT_REGISTRY_ORIGIN) return env.SWAYKIT_REGISTRY_ORIGIN;
   // Generated deployment URLs can require sign-in, even in production.
@@ -85,7 +89,7 @@ export async function buildPackage(catalog) {
     }
     const manifest = {
       name: root.name,
-      version: root.version,
+      version: packageVersion(root),
       type: "module",
       sideEffects: false,
       description:
