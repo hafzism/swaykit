@@ -58,7 +58,13 @@ export default function Preview() {
       });
     };
     const key = (event: KeyboardEvent) => {
-      if (event.key === "Escape") send("exit");
+      // A native dialog handles Escape after the keydown bubbles to window.
+      if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !document.querySelector("dialog:modal")
+      )
+        send("exit");
     };
     window.addEventListener("message", listen);
     window.addEventListener("keydown", key);

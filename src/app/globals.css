@@ -1627,6 +1627,28 @@ article.specimen:focus-within .specimen-info svg {
     font-size: 11px;
   }
 }
+.specimen-stage:is(.drawer-accordion, .vault-modal, .label-tooltip, .pager-toast) {
+  min-height: 244px;
+}
+/* Keep the send key within reach in the short embedded playground. */
+@media (max-height: 420px) {
+  .preview-document > button[data-sk-pager] {
+    transition: transform 0.22s ease;
+  }
+  body:has([data-sk-page-slot="bottom"]) .preview-document > button[data-sk-pager] {
+    transform: translateY(-58px);
+  }
+  body:has([data-sk-page-slot="top"]) .preview-document > button[data-sk-pager] {
+    transform: translateY(54px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-document > button[data-sk-pager] {
+    transition: none;
+  }
+}
+.live-stage.drawer-accordion,
+.live-stage.label-tooltip,
 .live-stage.flip-date-picker,
 .live-stage.folio-tabs,
 .live-stage.latch-checkbox,
@@ -1635,6 +1657,7 @@ article.specimen:focus-within .specimen-info svg {
 .live-stage.rocker-switch {
   background: linear-gradient(148deg, #f2f1ec, #d9d9d4);
 }
+.live-stage.vault-modal,
 .live-stage.dial-time-picker,
 .live-stage.range-slider,
 .live-stage.segment-keys,
@@ -1642,6 +1665,7 @@ article.specimen:focus-within .specimen-info svg {
 .live-stage.analog-gauge {
   background: linear-gradient(135deg, #ededea, #d1d1cd);
 }
+.live-stage.pager-toast,
 .live-stage.tape-input,
 .live-stage.lens-search,
 .live-stage.reel-select,

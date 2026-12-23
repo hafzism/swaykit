@@ -8,6 +8,10 @@ import SlideSwitch from "@/registry/slide-switch";
 import FoilCard from "@/registry/foil-card";
 import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
+import DrawerAccordion from "@/registry/drawer-accordion";
+import VaultModal from "@/registry/vault-modal";
+import LabelTooltip from "@/registry/label-tooltip";
+import PagerToast from "@/registry/pager-toast";
 import TapeInput from "@/registry/tape-input";
 import LensSearch from "@/registry/lens-search";
 import FlipDatePicker from "@/registry/flip-date-picker";
@@ -154,6 +158,12 @@ export default function Renderer({
       return <PuzzleCube {...config} {...media} {...events} />;
     case "photo-gallery":
       return <PhotoGallery {...config} {...media} {...events} />;
+    case "vault-modal":
+      return <VaultModal {...config} />;
+    case "label-tooltip":
+      return <LabelTooltip {...config} key={String(config.text)} />;
+    case "pager-toast":
+      return <PagerToast {...config} />;
     // Live text belongs to the input. Only its presentation is copied or saved.
     case "tape-input":
       return <TapeInput {...config} key={String(config.type)} />;
@@ -188,12 +198,14 @@ export default function Renderer({
           onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
         />
       );
+    case "drawer-accordion":
     case "flip-date-picker":
     case "dial-time-picker":
     case "folio-tabs":
     case "reel-select":
     case "segment-keys": {
       const Input = {
+        "drawer-accordion": DrawerAccordion,
         "flip-date-picker": FlipDatePicker,
         "dial-time-picker": DialTimePicker,
         "folio-tabs": FolioTabs,
