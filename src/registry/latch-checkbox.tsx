@@ -26,7 +26,7 @@ export default function LatchCheckbox({
   defaultChecked = !indeterminate,
   onCheckedChange,
   name,
-  value,
+  value = "on",
   form,
   id,
   required,

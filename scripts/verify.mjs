@@ -111,7 +111,10 @@ try {
   assert.equal(interval.match(/name="field"/g)?.length, 2);
   assert.match(interval, /value="2"/);
   assert.match(interval, /value="5"/);
-  assert.match(renderField("LatchCheckbox"), /type="checkbox"[^>]*checked=""/);
+  const checkbox = renderField("LatchCheckbox");
+  assert.match(checkbox, /type="checkbox"[^>]*checked=""/);
+  assert.match(checkbox, /value="on"/);
+  assert.match(renderField("LatchCheckbox", { value: "yes" }), /value="yes"/);
   assert.match(
     renderField("QuantityStepper", { max: 12, value: 99 }),
     /aria-valuenow="12"/,
