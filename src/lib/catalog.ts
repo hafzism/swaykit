@@ -1,3 +1,5 @@
+import { choiceLabels } from "./choice-labels";
+
 export type Config = Record<string, string | number | boolean>;
 type ControlBase = { key: string; label: string };
 export type Control = ControlBase &
@@ -865,6 +867,236 @@ const entries: Item[] = [
     },
   },
   {
+    slug: "range-slider",
+    name: "Range Slider",
+    component: "RangeSlider",
+    category: "UI",
+    tags: [
+      "range",
+      "slider",
+      "price",
+      "filter",
+      "minimum",
+      "maximum",
+      "dual thumb",
+      "interval",
+      "form",
+    ],
+    hint: "Drag either grip · Slide the lit band to move both",
+    callback: "onRangeChange",
+    dependencies: [],
+    defaults: {
+      label: "Price",
+      unit: "$",
+      defaultLow: 22,
+      defaultHigh: 78,
+      finish: "silver",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 22),
+      text("unit", "Unit", 4),
+      range("defaultLow", "Lower value", 0, 100, 1, ""),
+      range("defaultHigh", "Upper value", 0, 100, 1, ""),
+      metal,
+      disabled,
+    ],
+    presets: {
+      Price: {},
+      Focus: {
+        label: "Focus",
+        unit: "cm",
+        defaultLow: 10,
+        defaultHigh: 46,
+        finish: "graphite",
+      },
+      Opacity: { label: "Opacity", unit: "%", defaultLow: 50, defaultHigh: 95 },
+    },
+  },
+  {
+    slug: "reel-select",
+    name: "Reel Select",
+    component: "ReelSelect",
+    category: "UI",
+    tags: [
+      "dropdown",
+      "drop down",
+      "select",
+      "options",
+      "menu",
+      "combobox",
+      "listbox",
+      "form",
+    ],
+    hint: "Tap to choose · Swipe the reel · Type to search",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Playback",
+      options: "Stereo, Mono, Spatial, Surround",
+      defaultValue: "Stereo",
+      finish: "graphite",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 22),
+      text("options", "Options, separated by commas", 160),
+      select("defaultValue", "Selection"),
+      metal,
+      disabled,
+    ],
+    presets: {
+      Audio: {},
+      Format: {
+        label: "Format",
+        options: "JPEG, PNG, WebP, TIFF, AVIF",
+        defaultValue: "WebP",
+        finish: "silver",
+      },
+      Delivery: {
+        label: "Delivery",
+        options: "Standard, Express, Pickup",
+        defaultValue: "Express",
+      },
+    },
+  },
+  {
+    slug: "latch-checkbox",
+    name: "Latch Checkbox",
+    component: "LatchCheckbox",
+    category: "UI",
+    tags: [
+      "checkbox",
+      "check box",
+      "checkmark",
+      "mixed",
+      "indeterminate",
+      "input",
+      "form",
+    ],
+    hint: "Press the lens or its label · Space toggles the check",
+    callback: "onCheckedChange",
+    dependencies: [],
+    defaults: {
+      label: "Auto save",
+      finish: "emerald",
+      defaultChecked: true,
+      indeterminate: false,
+      sound: true,
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 40),
+      select("finish", "Lens", "emerald", "amber", "ice"),
+      toggle("defaultChecked", "Checked"),
+      toggle("indeterminate", "Mixed"),
+      audio,
+      disabled,
+    ],
+    presets: {
+      Save: {},
+      Mixed: {
+        label: "Select all",
+        defaultChecked: false,
+        indeterminate: true,
+        finish: "amber",
+      },
+      Quiet: {
+        label: "Notify me",
+        defaultChecked: false,
+        finish: "ice",
+        sound: false,
+      },
+    },
+  },
+  {
+    slug: "quantity-stepper",
+    name: "Quantity Stepper",
+    component: "QuantityStepper",
+    category: "UI",
+    tags: [
+      "number",
+      "counter",
+      "plus",
+      "minus",
+      "cart",
+      "input",
+      "quantity",
+      "stepper",
+      "spinbutton",
+      "form",
+    ],
+    hint: "Hold − or + to repeat · Drag the digits up or down",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Quantity",
+      defaultValue: 3,
+      finish: "navy",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 30),
+      range("defaultValue", "Quantity", 0, 99, 1, ""),
+      select("finish", "Finish", "navy", "silver", "cherry"),
+      disabled,
+    ],
+    presets: {
+      Navy: {},
+      Silver: { finish: "silver", defaultValue: 12 },
+      Cherry: { finish: "cherry", defaultValue: 24 },
+    },
+  },
+  {
+    slug: "segment-keys",
+    name: "Segment Keys",
+    component: "SegmentKeys",
+    category: "UI",
+    tags: [
+      "radio",
+      "radio group",
+      "segmented control",
+      "button group",
+      "selection",
+      "tabs",
+      "form",
+    ],
+    hint: "Press a key · Use the arrows to change your selection",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "View",
+      options: "Day, Week, Month",
+      defaultValue: "Week",
+      finish: "porcelain",
+      sound: true,
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 30),
+      text("options", "Options, separated by commas", 52),
+      select("defaultValue", "Selection"),
+      select("finish", "Finish", "porcelain", "graphite", "ocean"),
+      audio,
+      disabled,
+    ],
+    presets: {
+      Calendar: {},
+      Size: {
+        label: "Size",
+        options: "S, M, L, XL",
+        defaultValue: "M",
+        finish: "graphite",
+      },
+      Billing: {
+        label: "Billing",
+        options: "Monthly, Yearly",
+        defaultValue: "Yearly",
+        finish: "ocean",
+      },
+    },
+  },
+  {
     slug: "keycap-button",
     name: "Keycap Button",
     component: "KeycapButton",
@@ -1328,6 +1560,17 @@ export const sections = [
   { category: "UI", name: "UI Components", path: "/ui/" },
 ] as const;
 export const featured = catalog.filter((item) => item.category === "3D");
+
+// A selector with no fixed list follows the labels in the options field.
+export function selectionOptions(
+  field: Extract<Control, { type: "select" }>,
+  config: Config,
+) {
+  return field.options.length
+    ? field.options
+    : choiceLabels(String(config.options ?? ""));
+}
+
 export function parseConfig(item: Item, input: unknown): Config {
   const config = { ...item.defaults };
   if (!input || typeof input !== "object") return config;
@@ -1338,12 +1581,16 @@ export function parseConfig(item: Item, input: unknown): Config {
     if (type === "toggle" && typeof value === "boolean") config[key] = value;
     if (type === "text" && typeof value === "string")
       config[key] = value.slice(0, control.length);
-    if (
-      type === "select" &&
-      typeof value === "string" &&
-      control.options.includes(value)
-    )
-      config[key] = value;
+    if (type === "select") {
+      const options = selectionOptions(control, config);
+      if (typeof value === "string" && options.includes(value))
+        config[key] = value;
+      else if (
+        !control.options.length &&
+        !options.includes(String(config[key]))
+      )
+        config[key] = options[0] ?? "";
+    }
     if (
       type === "range" &&
       typeof value === "number" &&
@@ -1358,6 +1605,10 @@ export function parseConfig(item: Item, input: unknown): Config {
       );
     }
   }
+  if (item.slug === "range-slider" && config.defaultLow > config.defaultHigh)
+    config.defaultHigh = config.defaultLow;
+  if (item.slug === "latch-checkbox" && config.indeterminate)
+    config.defaultChecked = false;
   if (
     item.slug === "mechanical-keyboard" &&
     typeof values.paint === "string" &&

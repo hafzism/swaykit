@@ -8,7 +8,11 @@ import SlideSwitch from "@/registry/slide-switch";
 import FoilCard from "@/registry/foil-card";
 import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
-
+import RangeSlider from "@/registry/range-slider";
+import ReelSelect from "@/registry/reel-select";
+import LatchCheckbox from "@/registry/latch-checkbox";
+import QuantityStepper from "@/registry/quantity-stepper";
+import SegmentKeys from "@/registry/segment-keys";
 import KeycapButton from "@/registry/keycap-button";
 import RotaryDial from "@/registry/rotary-dial";
 import RockerSwitch from "@/registry/rocker-switch";
@@ -145,6 +149,46 @@ export default function Renderer({
       return <PuzzleCube {...config} {...media} {...events} />;
     case "photo-gallery":
       return <PhotoGallery {...config} {...media} {...events} />;
+    case "range-slider":
+      return (
+        <RangeSlider
+          {...config}
+          low={Number(config.defaultLow)}
+          high={Number(config.defaultHigh)}
+          onRangeChange={(defaultLow, defaultHigh) =>
+            events.onChange?.({ defaultLow, defaultHigh })
+          }
+        />
+      );
+    case "latch-checkbox":
+      return (
+        <LatchCheckbox
+          {...config}
+          checked={Boolean(config.defaultChecked)}
+          onCheckedChange={(defaultChecked) =>
+            events.onChange?.({ defaultChecked, indeterminate: false })
+          }
+        />
+      );
+    case "quantity-stepper":
+      return (
+        <QuantityStepper
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "reel-select":
+    case "segment-keys": {
+      const Input = item.slug === "reel-select" ? ReelSelect : SegmentKeys;
+      return (
+        <Input
+          {...config}
+          value={String(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    }
     case "keycap-button":
       return <KeycapButton {...config} />;
     case "rotary-dial":

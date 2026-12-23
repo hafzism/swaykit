@@ -1,5 +1,11 @@
 import { MediaFields } from "./Media";
-import type { Item, Config, Control } from "@/lib/catalog";
+import {
+  parseConfig,
+  selectionOptions,
+  type Item,
+  type Config,
+  type Control,
+} from "@/lib/catalog";
 import { Pause, Play, RotateCcw, Waves } from "lucide-react";
 
 export function Controls({
@@ -17,8 +23,14 @@ export function Controls({
   playing: boolean;
   command: (action: string) => void;
 }) {
-  const update = (key: string, value: Config[string]) =>
-    change({ ...config, [key]: value });
+  function update(key: string, value: Config[string]) {
+    const next = { ...config, [key]: value };
+    if (item.slug === "range-slider" && key === "defaultHigh")
+      next.defaultLow = Math.min(Number(value), Number(config.defaultLow));
+    if (item.slug === "latch-checkbox" && key === "defaultChecked")
+      next.indeterminate = false;
+    change(item.category === "UI" ? parseConfig(item, next) : next);
+  }
   const flip = (key: string, i: number) => {
     const bits = String(config[key]);
     update(
@@ -67,9 +79,11 @@ export function Controls({
             value={String(config[key])}
             onChange={(e) => update(key, e.target.value)}
           >
-            {field.options.map((value) => (
+            {selectionOptions(field, config).map((value) => (
               <option key={value} value={value}>
-                {value[0].toUpperCase() + value.slice(1)}
+                {field.options.length
+                  ? value[0].toUpperCase() + value.slice(1)
+                  : value}
               </option>
             ))}
           </select>

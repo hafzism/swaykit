@@ -3,7 +3,7 @@ import path from "node:path";
 import ts from "typescript";
 
 export async function loadModule(file) {
-  const { outputText } = ts.transpileModule(await readFile(file, "utf8"), {
+  const { outputText } = ts.transpileModule(await inlineSource(file), {
     compilerOptions: {
       module: ts.ModuleKind.ESNext,
       target: ts.ScriptTarget.ES2020,
@@ -16,7 +16,10 @@ export async function loadModule(file) {
 
 // Follow local source imports in dependency order. The exported TSX has no site imports.
 export async function standalone(slug) {
-  const entry = "src/registry/" + slug + ".tsx";
+  return inlineSource("src/registry/" + slug + ".tsx", true);
+}
+
+async function inlineSource(entry, client = false) {
   const visited = new Set(),
     imports = new Set(),
     bodies = [];
@@ -38,6 +41,11 @@ export async function standalone(slug) {
       ) {
         start = statement.end;
       } else if (ts.isImportDeclaration(statement)) {
+        // Runtime checks only need values. Standalone TSX also needs the types.
+        if (!client && statement.importClause?.isTypeOnly) {
+          start = statement.end;
+          continue;
+        }
         const name = statement.moduleSpecifier.text;
         if (!name.startsWith(".")) imports.add(statement.getText(tree));
         else {
@@ -54,7 +62,7 @@ export async function standalone(slug) {
   }
   await include(entry);
   return [
-    '"use client";',
+    ...(client ? ['"use client";'] : []),
     [...imports].join("\n"),
     "",
     bodies.join("\n\n"),
