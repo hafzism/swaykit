@@ -99,9 +99,20 @@ export function Controls({
             aria-label={label}
             type="range"
             value={Number(config[key])}
-            min={field.min}
+            min={
+              key === "size" &&
+              (item.slug === "turbine-spinner" ||
+                item.slug === "hourglass-loader") &&
+              config.interactive
+                ? 44
+                : field.min
+            }
             max={field.max}
-            step={field.step}
+            step={
+              key === "defaultValue" && item.slug === "marquee-rating"
+                ? Number(config.step)
+                : field.step
+            }
             onChange={(e) => update(key, Number(e.target.value))}
           />
         )}

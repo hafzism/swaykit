@@ -870,6 +870,225 @@ const entries: Item[] = [
     },
   },
   {
+    slug: "cell-progress",
+    name: "Cell Progress",
+    component: "CellProgress",
+    category: "UI",
+    tags: [
+      "progress bar",
+      "progressbar",
+      "loading",
+      "battery",
+      "energy",
+      "charge",
+      "level",
+      "meter",
+      "percentage",
+      "status",
+      "indicator",
+    ],
+    hint: "Drag the glass or hold the bolt · Tap at full to reset",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Charge",
+      defaultValue: 68,
+      finish: "lime",
+      showValue: true,
+      interactive: true,
+    },
+    controls: [
+      range("defaultValue", "Progress"),
+      select("finish", "Liquid", "lime", "aqua", "ember"),
+      toggle("showValue", "Percentage"),
+      toggle("interactive", "Interactive"),
+      text("label", "Accessible name", 40),
+    ],
+    presets: {
+      Charge: {},
+      Upload: { finish: "aqua", defaultValue: 42, label: "Upload" },
+      Reserve: { finish: "ember", defaultValue: 19, label: "Remaining power" },
+    },
+  },
+  {
+    slug: "hourglass-loader",
+    name: "Hourglass Loader",
+    component: "HourglassLoader",
+    category: "UI",
+    tags: [
+      "loading",
+      "loader",
+      "hourglass",
+      "timer",
+      "waiting",
+      "sand",
+      "indeterminate",
+      "spinner",
+      "status",
+      "indicator",
+      "loop",
+    ],
+    hint: "Tap to flip · Hold to pause the sand",
+    callback: "onFlip",
+    dependencies: [],
+    defaults: {
+      label: "Loading",
+      duration: 6000,
+      size: 172,
+      finish: "bronze",
+      running: true,
+      interactive: true,
+    },
+    controls: [
+      select("finish", "Frame", "bronze", "graphite", "silver"),
+      range("duration", "Drain time", 1500, 30000, 500, "ms"),
+      range("size", "Height", 24, 240, 2, "px"),
+      toggle("running", "Running"),
+      toggle("interactive", "Interactive"),
+      text("label", "Accessible name", 40),
+    ],
+    presets: {
+      Bronze: {},
+      Quick: { finish: "graphite", duration: 2500, size: 144 },
+      Silver: { finish: "silver", duration: 12000, size: 184 },
+    },
+  },
+  {
+    slug: "marquee-rating",
+    name: "Marquee Rating",
+    component: "MarqueeRating",
+    category: "UI",
+    tags: [
+      "rating",
+      "star rating",
+      "rating stars",
+      "review",
+      "half stars",
+      "score",
+      "feedback",
+      "stars",
+      "form",
+    ],
+    hint: "Tap or drag across the stars · Use the arrow keys to adjust",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Rating",
+      defaultValue: 3.5,
+      step: 0.5,
+      finish: "midnight",
+      readOnly: false,
+      disabled: false,
+    },
+    controls: [
+      range("defaultValue", "Rating", 0, 5, 0.5, " / 5"),
+      range("step", "Star increment", 0.5, 1, 0.5, ""),
+      select("finish", "Frame", "midnight", "porcelain", "cranberry"),
+      text("label", "Accessible name", 40),
+      toggle("readOnly", "Read only"),
+      disabled,
+    ],
+    presets: {
+      Cinema: {},
+      Review: { finish: "porcelain", step: 1, defaultValue: 4 },
+      Encore: { finish: "cranberry", defaultValue: 5 },
+    },
+  },
+  {
+    slug: "turbine-spinner",
+    name: "Turbine Spinner",
+    component: "TurbineSpinner",
+    category: "UI",
+    tags: [
+      "loading",
+      "loader",
+      "spin",
+      "spinner",
+      "turbine",
+      "fan",
+      "rotor",
+      "indeterminate",
+      "indicator",
+      "loop",
+      "status",
+    ],
+    hint: "Tap to stop or start · Hold to brake · Flick the rim",
+    callback: "onRunningChange",
+    dependencies: [],
+    defaults: {
+      label: "Loading",
+      defaultRunning: true,
+      speed: 48,
+      size: 166,
+      finish: "titanium",
+      interactive: true,
+    },
+    controls: [
+      select("finish", "Rotor", "titanium", "copper", "carbon"),
+      range("speed", "Speed", 10, 120, 1, " rpm"),
+      range("size", "Diameter", 24, 220, 2, "px"),
+      toggle("defaultRunning", "Running"),
+      toggle("interactive", "Interactive"),
+      text("label", "Accessible name", 40),
+    ],
+    presets: {
+      Titanium: {},
+      Copper: { finish: "copper", speed: 22, size: 182 },
+      Carbon: { finish: "carbon", speed: 90, size: 150 },
+    },
+  },
+  {
+    slug: "transit-steps",
+    name: "Transit Steps",
+    component: "TransitSteps",
+    category: "UI",
+    tags: [
+      "steps",
+      "stepper",
+      "train",
+      "form",
+      "progress",
+      "progress tracker",
+      "milestones",
+      "wizard",
+      "multi step",
+      "navigation",
+      "checkout",
+    ],
+    hint: "Drag the train or press a station · Arrows change steps",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Checkout",
+      options: "Cart, Details, Pay, Done",
+      defaultValue: "Details",
+      finish: "express",
+      disabled: false,
+    },
+    controls: [
+      text("options", "Steps, separated by commas", 120),
+      select("defaultValue", "Current step"),
+      select("finish", "Train", "express", "coast", "forest"),
+      text("label", "Accessible name", 40),
+      disabled,
+    ],
+    presets: {
+      Express: {},
+      Travel: {
+        label: "Booking",
+        options: "Route, Seats, Pay",
+        defaultValue: "Route",
+        finish: "coast",
+      },
+      Studio: {
+        label: "Project",
+        options: "Brief, Draft, Edit, Final",
+        defaultValue: "Edit",
+        finish: "forest",
+      },
+    },
+  },
+  {
     slug: "drawer-accordion",
     name: "Drawer Accordion",
     component: "DrawerAccordion",
@@ -2068,6 +2287,13 @@ export function parseConfig(item: Item, input: unknown): Config {
       );
     }
   }
+  if (item.slug === "marquee-rating" && config.step === 1)
+    config.defaultValue = Math.round(Number(config.defaultValue));
+  if (
+    (item.slug === "turbine-spinner" || item.slug === "hourglass-loader") &&
+    config.interactive
+  )
+    config.size = Math.max(44, Number(config.size));
   if (item.slug === "range-slider" && config.defaultLow > config.defaultHigh)
     config.defaultHigh = config.defaultLow;
   if (item.slug === "latch-checkbox" && config.indeterminate)
@@ -2117,10 +2343,24 @@ export function installPrompt(item: Item, config: Config, media?: MediaValues) {
       JSON.stringify(assets) +
       "."
     : "";
-  const callback = item.callback
-    ? ` Connect ${item.callback} to the app's action.`
-    : "";
+  const props = parseConfig(item, config);
+  const callback =
+    item.callback &&
+    props.interactive !== false &&
+    !props.disabled &&
+    !props.readOnly
+      ? ` Connect ${item.callback} to the app's action.`
+      : "";
   const guidance: Record<string, string> = {
+    "cell-progress":
+      " For live progress pass value as a percentage and set interactive to false.",
+    "hourglass-loader":
+      " Render during a pending operation. Use interactive={false} for a passive loading indicator.",
+    "turbine-spinner":
+      " Render during a pending operation. Use interactive={false} for a passive spinner.",
+    "transit-steps":
+      " Pass the active step label as value and connect it to the matching content.",
+    "marquee-rating": " Use name to include the score in form submissions.",
     "folio-tabs":
       " Supply one child panel per tab, in the same order as the labels.",
     "label-tooltip":
@@ -2128,7 +2368,7 @@ export function installPrompt(item: Item, config: Config, media?: MediaValues) {
     "pager-toast":
       " For app events, set showTrigger to false and control open with onOpenChange. Set duration to 0 for persistent notices.",
   };
-  return `Add ${item.name} to my React app. Run \`${installCommand}\`, then import ${item.component} from "swaykit/${item.slug}". Use the installed component with these props: ${JSON.stringify(parseConfig(item, config))}. Keep it responsive and preserve touch and keyboard interaction.${callback}${guidance[item.slug] ?? ""}${hint}`;
+  return `Add ${item.name} to my React app. Run \`${installCommand}\`, then import ${item.component} from "swaykit/${item.slug}". Use the installed component with these props: ${JSON.stringify(props)}. Keep it responsive and preserve touch and keyboard interaction.${callback}${guidance[item.slug] ?? ""}${hint}`;
 }
 export function usageCode(
   item: Item,

@@ -8,6 +8,11 @@ import SlideSwitch from "@/registry/slide-switch";
 import FoilCard from "@/registry/foil-card";
 import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
+import CellProgress from "@/registry/cell-progress";
+import MarqueeRating from "@/registry/marquee-rating";
+import HourglassLoader from "@/registry/hourglass-loader";
+import TurbineSpinner from "@/registry/turbine-spinner";
+import TransitSteps from "@/registry/transit-steps";
 import DrawerAccordion from "@/registry/drawer-accordion";
 import VaultModal from "@/registry/vault-modal";
 import LabelTooltip from "@/registry/label-tooltip";
@@ -158,6 +163,18 @@ export default function Renderer({
       return <PuzzleCube {...config} {...media} {...events} />;
     case "photo-gallery":
       return <PhotoGallery {...config} {...media} {...events} />;
+    case "hourglass-loader":
+      return <HourglassLoader {...config} />;
+    case "turbine-spinner":
+      return (
+        <TurbineSpinner
+          {...config}
+          running={Boolean(config.defaultRunning)}
+          onRunningChange={(defaultRunning) =>
+            events.onChange?.({ defaultRunning })
+          }
+        />
+      );
     case "vault-modal":
       return <VaultModal {...config} />;
     case "label-tooltip":
@@ -190,14 +207,23 @@ export default function Renderer({
           }
         />
       );
-    case "quantity-stepper":
+    case "cell-progress":
+    case "marquee-rating":
+    case "quantity-stepper": {
+      const Input = {
+        "cell-progress": CellProgress,
+        "marquee-rating": MarqueeRating,
+        "quantity-stepper": QuantityStepper,
+      }[item.slug];
       return (
-        <QuantityStepper
+        <Input
           {...config}
           value={Number(config.defaultValue)}
           onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
         />
       );
+    }
+    case "transit-steps":
     case "drawer-accordion":
     case "flip-date-picker":
     case "dial-time-picker":
@@ -205,6 +231,7 @@ export default function Renderer({
     case "reel-select":
     case "segment-keys": {
       const Input = {
+        "transit-steps": TransitSteps,
         "drawer-accordion": DrawerAccordion,
         "flip-date-picker": FlipDatePicker,
         "dial-time-picker": DialTimePicker,

@@ -1647,6 +1647,11 @@ article.specimen:focus-within .specimen-info svg {
     transition: none;
   }
 }
+.specimen-stage:is(.cell-progress, .marquee-rating, .hourglass-loader, .turbine-spinner, .transit-steps) {
+  min-height: 224px;
+}
+.live-stage.hourglass-loader,
+.live-stage.transit-steps,
 .live-stage.drawer-accordion,
 .live-stage.label-tooltip,
 .live-stage.flip-date-picker,
@@ -1657,6 +1662,8 @@ article.specimen:focus-within .specimen-info svg {
 .live-stage.rocker-switch {
   background: linear-gradient(148deg, #f2f1ec, #d9d9d4);
 }
+.live-stage.cell-progress,
+.live-stage.turbine-spinner,
 .live-stage.vault-modal,
 .live-stage.dial-time-picker,
 .live-stage.range-slider,
@@ -1665,6 +1672,7 @@ article.specimen:focus-within .specimen-info svg {
 .live-stage.analog-gauge {
   background: linear-gradient(135deg, #ededea, #d1d1cd);
 }
+.live-stage.marquee-rating,
 .live-stage.pager-toast,
 .live-stage.tape-input,
 .live-stage.lens-search,
