@@ -65,7 +65,14 @@ export function Controls({
             </output>
           )}
         </span>
-        {field.type === "text" ? (
+        {field.type === "date" || field.type === "time" ? (
+          <input
+            aria-label={label}
+            type={field.type}
+            value={String(config[key])}
+            onChange={(e) => update(key, e.target.value)}
+          />
+        ) : field.type === "text" ? (
           <input
             aria-label={label}
             type="text"

@@ -1,3 +1,4 @@
+import { isCalendarDate } from "./calendar-date";
 import { choiceLabels } from "./choice-labels";
 
 export type Config = Record<string, string | number | boolean>;
@@ -7,6 +8,8 @@ export type Control = ControlBase &
     | { type: "range"; min: number; max: number; step: number; unit: string }
     | { type: "select"; options: string[] }
     | { type: "toggle" }
+    | { type: "date" }
+    | { type: "time" }
     | { type: "text"; length: number }
   );
 export type MediaInput = {
@@ -867,6 +870,229 @@ const entries: Item[] = [
     },
   },
   {
+    slug: "flip-date-picker",
+    name: "Flip Date Picker",
+    component: "FlipDatePicker",
+    category: "UI",
+    tags: [
+      "date picker",
+      "calendar",
+      "day",
+      "month",
+      "year",
+      "datepicker",
+      "input",
+      "form",
+      "schedule",
+    ],
+    hint: "Swipe to change days · Tap the date for the calendar",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Date",
+      defaultValue: "2026-12-23",
+      finish: "scarlet",
+      weekStart: "monday",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 28),
+      { key: "defaultValue", type: "date", label: "Date" },
+      select("finish", "Cover", "scarlet", "ink", "pine"),
+      select("weekStart", "First day", "monday", "sunday"),
+      disabled,
+    ],
+    presets: {
+      Scarlet: {},
+      "Leap day": {
+        finish: "ink",
+        weekStart: "sunday",
+        defaultValue: "2028-02-29",
+      },
+      Pine: { finish: "pine", defaultValue: "2027-04-16" },
+    },
+  },
+  {
+    slug: "lens-search",
+    name: "Lens Search",
+    component: "LensSearch",
+    category: "UI",
+    tags: [
+      "search bar",
+      "search input",
+      "searchbox",
+      "suggestions",
+      "autocomplete",
+      "combobox",
+      "typeahead",
+      "form",
+    ],
+    hint: "Type to filter · Tap a result or press Enter",
+    callback: "onSearch",
+    dependencies: [],
+    defaults: {
+      label: "Search",
+      placeholder: "Search components",
+      suggestions:
+        "Range Slider, Reel Select, Latch Checkbox, Solar Orrery, Instant Camera",
+      finish: "graphite",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 28),
+      text("placeholder", "Placeholder", 40),
+      text("suggestions", "Suggestions, separated by commas", 240),
+      metal,
+      disabled,
+    ],
+    presets: {
+      Library: {},
+      Cities: {
+        label: "Destination",
+        placeholder: "Find a city",
+        suggestions: "London, Lisbon, Seoul, Tokyo, Mumbai, Copenhagen",
+        finish: "silver",
+      },
+      Music: {
+        label: "Genre",
+        placeholder: "Search genres",
+        suggestions: "Ambient, Electronic, Folk, House, Jazz, Pop, Soul",
+      },
+    },
+  },
+  {
+    slug: "folio-tabs",
+    name: "Folio Tabs",
+    component: "FolioTabs",
+    category: "UI",
+    tags: [
+      "tabs",
+      "navigation",
+      "tab list",
+      "swipe",
+      "folder",
+      "panel",
+      "paper",
+    ],
+    hint: "Tap a tab or swipe the paper · Arrows switch tabs",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Workspace",
+      options: "Notes, Tasks, Files",
+      defaultValue: "Notes",
+      finish: "manila",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 28),
+      text("options", "Tabs, separated by commas", 96),
+      select("defaultValue", "Open tab"),
+      select("finish", "Folder", "manila", "sage", "slate"),
+      disabled,
+    ],
+    presets: {
+      Manila: {},
+      Checklist: { finish: "sage", defaultValue: "Tasks" },
+      Archive: { finish: "slate", defaultValue: "Files" },
+    },
+  },
+  {
+    slug: "tape-input",
+    name: "Tape Input",
+    component: "TapeInput",
+    category: "UI",
+    tags: [
+      "text input",
+      "text field",
+      "textbox",
+      "email",
+      "single line",
+      "input",
+      "form",
+      "label",
+      "type",
+    ],
+    hint: "Type on the tape · Tap the orange key to clear",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Project name",
+      placeholder: "Untitled",
+      type: "text",
+      maxLength: 32,
+      finish: "ivory",
+      sound: false,
+      disabled: false,
+    },
+    controls: [
+      text("label", "Label", 30),
+      text("placeholder", "Placeholder", 48),
+      select("type", "Input type", "text", "email", "tel", "url"),
+      range("maxLength", "Character limit", 1, 120, 1, ""),
+      select("finish", "Finish", "ivory", "cobalt", "charcoal"),
+      audio,
+      disabled,
+    ],
+    presets: {
+      Project: {},
+      Email: {
+        label: "Email",
+        placeholder: "you@example.com",
+        type: "email",
+        maxLength: 100,
+        finish: "cobalt",
+      },
+      Website: {
+        label: "Website",
+        placeholder: "https://",
+        type: "url",
+        maxLength: 120,
+        finish: "charcoal",
+        sound: true,
+      },
+    },
+  },
+  {
+    slug: "dial-time-picker",
+    name: "Dial Time Picker",
+    component: "DialTimePicker",
+    category: "UI",
+    tags: [
+      "time picker",
+      "clock",
+      "hours",
+      "minutes",
+      "timer",
+      "timepicker",
+      "schedule",
+      "alarm",
+      "watch",
+      "input",
+      "form",
+    ],
+    hint: "Drag a hand · Hold an arrow to repeat",
+    callback: "onValueChange",
+    dependencies: [],
+    defaults: {
+      label: "Time",
+      defaultValue: "10:08",
+      finish: "steel",
+      disabled: false,
+    },
+    controls: [
+      text("label", "Accessible name", 28),
+      { type: "time", key: "defaultValue", label: "Time" },
+      select("finish", "Case", "steel", "midnight", "sand"),
+      disabled,
+    ],
+    presets: {
+      Steel: {},
+      Midnight: { defaultValue: "23:55", finish: "midnight" },
+      Sand: { defaultValue: "07:15", finish: "sand" },
+    },
+  },
+  {
     slug: "range-slider",
     name: "Range Slider",
     component: "RangeSlider",
@@ -1581,6 +1807,14 @@ export function parseConfig(item: Item, input: unknown): Config {
     if (type === "toggle" && typeof value === "boolean") config[key] = value;
     if (type === "text" && typeof value === "string")
       config[key] = value.slice(0, control.length);
+    if (type === "date" && (value === "" || isCalendarDate(value)))
+      config[key] = value;
+    if (
+      type === "time" &&
+      typeof value === "string" &&
+      /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+    )
+      config[key] = value;
     if (type === "select") {
       const options = selectionOptions(control, config);
       if (typeof value === "string" && options.includes(value))
@@ -1657,7 +1891,11 @@ export function installPrompt(item: Item, config: Config, media?: MediaValues) {
   const callback = item.callback
     ? ` Connect ${item.callback} to the app's action.`
     : "";
-  return `Add ${item.name} to my React app. Run \`${installCommand}\`, then import ${item.component} from "swaykit/${item.slug}". Use the installed component with these props: ${JSON.stringify(parseConfig(item, config))}. Keep it responsive and preserve touch and keyboard interaction.${callback}${hint}`;
+  const panels =
+    item.slug === "folio-tabs"
+      ? " Supply one child panel per tab, in the same order as the labels."
+      : "";
+  return `Add ${item.name} to my React app. Run \`${installCommand}\`, then import ${item.component} from "swaykit/${item.slug}". Use the installed component with these props: ${JSON.stringify(parseConfig(item, config))}. Keep it responsive and preserve touch and keyboard interaction.${callback}${panels}${hint}`;
 }
 export function usageCode(
   item: Item,

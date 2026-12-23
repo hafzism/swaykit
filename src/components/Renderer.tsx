@@ -8,6 +8,11 @@ import SlideSwitch from "@/registry/slide-switch";
 import FoilCard from "@/registry/foil-card";
 import RailSlider from "@/registry/rail-slider";
 import HoldButton from "@/registry/hold-button";
+import TapeInput from "@/registry/tape-input";
+import LensSearch from "@/registry/lens-search";
+import FlipDatePicker from "@/registry/flip-date-picker";
+import DialTimePicker from "@/registry/dial-time-picker";
+import FolioTabs from "@/registry/folio-tabs";
 import RangeSlider from "@/registry/range-slider";
 import ReelSelect from "@/registry/reel-select";
 import LatchCheckbox from "@/registry/latch-checkbox";
@@ -149,6 +154,11 @@ export default function Renderer({
       return <PuzzleCube {...config} {...media} {...events} />;
     case "photo-gallery":
       return <PhotoGallery {...config} {...media} {...events} />;
+    // Live text belongs to the input. Only its presentation is copied or saved.
+    case "tape-input":
+      return <TapeInput {...config} key={String(config.type)} />;
+    case "lens-search":
+      return <LensSearch {...config} key={String(config.suggestions)} />;
     case "range-slider":
       return (
         <RangeSlider
@@ -178,9 +188,18 @@ export default function Renderer({
           onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
         />
       );
+    case "flip-date-picker":
+    case "dial-time-picker":
+    case "folio-tabs":
     case "reel-select":
     case "segment-keys": {
-      const Input = item.slug === "reel-select" ? ReelSelect : SegmentKeys;
+      const Input = {
+        "flip-date-picker": FlipDatePicker,
+        "dial-time-picker": DialTimePicker,
+        "folio-tabs": FolioTabs,
+        "reel-select": ReelSelect,
+        "segment-keys": SegmentKeys,
+      }[item.slug];
       return (
         <Input
           {...config}

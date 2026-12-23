@@ -370,7 +370,7 @@ p {
   font-size: 9px;
   color: var(--muted);
 }
-.control-field input[type="text"],
+.control-field input:is([type="text"], [type="date"], [type="time"]),
 .control-field select {
   width: 100%;
   min-height: 39px;
@@ -748,7 +748,7 @@ p {
 .control-row {
   font-size: 11px;
 }
-.control-field input[type="text"],
+.control-field input:is([type="text"], [type="date"], [type="time"]),
 .control-field select {
   font-size: 12px;
 }
@@ -1014,7 +1014,7 @@ p {
   margin: 0;
   display: block;
 }
-.control-field input[type="text"],
+.control-field input:is([type="text"], [type="date"], [type="time"]),
 .control-field select {
   font-size: 14px;
 }
@@ -1443,7 +1443,7 @@ p {
   .control-field input[type="range"] {
     height: 30px;
   }
-  .control-field input[type="text"],
+  .control-field input:is([type="text"], [type="date"], [type="time"]),
   .control-field select {
     font-size: 16px;
   }
@@ -1627,18 +1627,23 @@ article.specimen:focus-within .specimen-info svg {
     font-size: 11px;
   }
 }
+.live-stage.flip-date-picker,
+.live-stage.folio-tabs,
 .live-stage.latch-checkbox,
 .live-stage.quantity-stepper,
 .live-stage.keycap-button,
 .live-stage.rocker-switch {
   background: linear-gradient(148deg, #f2f1ec, #d9d9d4);
 }
+.live-stage.dial-time-picker,
 .live-stage.range-slider,
 .live-stage.segment-keys,
 .live-stage.rotary-dial,
 .live-stage.analog-gauge {
   background: linear-gradient(135deg, #ededea, #d1d1cd);
 }
+.live-stage.tape-input,
+.live-stage.lens-search,
 .live-stage.reel-select,
 .live-stage.credit-card,
 .live-stage.combination-input {
@@ -1807,7 +1812,7 @@ article.specimen:focus-within .specimen-info svg {
 .bare-icon:hover {
   background: #1111;
 }
-.control-panel .control-field input[type="text"],
+.control-panel .control-field input:is([type="text"], [type="date"], [type="time"]),
 .control-panel select {
   border-radius: 7px;
   min-height: 44px;
