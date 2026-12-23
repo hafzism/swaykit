@@ -35,6 +35,11 @@ Interactive React components you can play with, customise and take into your own
 
 | Component | Try it |
 | --- | --- |
+| [Flip Date Picker](src/registry/flip-date-picker.tsx) | Swipe through days or tap the calendar to pick a date. |
+| [Lens Search](src/registry/lens-search.tsx) | Type to filter suggestions, then tap a match or press Enter. |
+| [Folio Tabs](src/registry/folio-tabs.tsx) | Swipe the paper or use the arrow keys to switch folders. |
+| [Tape Input](src/registry/tape-input.tsx) | Type to advance the ruler. Press the orange key to clear the field. |
+| [Dial Time Picker](src/registry/dial-time-picker.tsx) | Drag a clock hand or hold an arrow to advance the time. |
 | [Range Slider](src/registry/range-slider.tsx) | Drag either grip or slide the illuminated interval as a pair. |
 | [Reel Select](src/registry/reel-select.tsx) | Swipe through choices, tap to open the dropdown or type to search. |
 | [Latch Checkbox](src/registry/latch-checkbox.tsx) | Press a backlit checkbox with checked, unchecked and mixed states. |
@@ -78,6 +83,33 @@ export default function Filters() {
 ```
 
 For controlled use, pair `value` with `onValueChange`, `checked` with `onCheckedChange`, or `low` and `high` with `onRangeChange(low, high)`. In the playground, separate choices with commas. In code, use an array when a label contains a comma.
+
+### Inputs and tabs
+
+`TapeInput` accepts native text input props. `LensSearch` filters the suggestions you supply. Pass `onSearch(query)` to handle a selection or submission. Without a handler, it submits its enclosing form. Text and queries typed in a preview stay out of shared settings, presets and copied examples.
+
+`FlipDatePicker` uses `YYYY-MM-DD` for values and optional `min` and `max` bounds. It starts on the local date unless you pass a value. Use `defaultValue=""` to start empty. `DialTimePicker` uses 24-hour `HH:mm` values.
+
+Pass one child per folder to `FolioTabs`. Switching folders preserves each panel's state.
+
+```tsx
+import { DialTimePicker, FlipDatePicker, FolioTabs, TapeInput } from "swaykit";
+
+export function Appointment() {
+  return (
+    <form>
+      <FolioTabs label="Appointment" options={["Details", "Schedule"]}>
+        <TapeInput name="title" label="Title" maxLength={48} />
+        <div>
+          <FlipDatePicker name="date" />
+          <DialTimePicker name="time" defaultValue="09:30" />
+        </div>
+      </FolioTabs>
+      <button type="submit">Save</button>
+    </form>
+  );
+}
+```
 
 ### Scene and presets
 

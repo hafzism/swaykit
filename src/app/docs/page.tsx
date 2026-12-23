@@ -45,6 +45,19 @@ export default function Page() {
                 a link with your settings.
               </p>
               <p>
+                Swipe a <Link href="/components/folio-tabs/">folder</Link> or a{" "}
+                <Link href="/components/flip-date-picker/">calendar</Link>. Drag
+                the{" "}
+                <Link href="/components/dial-time-picker/">clock hands</Link> or
+                hold an arrow to set the time.
+              </p>
+              <p>
+                Text you type into the{" "}
+                <Link href="/components/tape-input/">tape input</Link> or{" "}
+                <Link href="/components/lens-search/">search bar</Link> stays
+                out of saved presets, shared links and copied examples.
+              </p>
+              <p>
                 Drag the lit band on the{" "}
                 <Link href="/components/range-slider/">range slider</Link> to
                 move both grips. Swipe the{" "}
