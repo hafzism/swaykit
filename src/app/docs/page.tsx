@@ -45,6 +45,16 @@ export default function Page() {
                 a link with your settings.
               </p>
               <p>
+                Hold the <Link href="/components/cell-progress/">bolt</Link> to
+                charge, flip the{" "}
+                <Link href="/components/hourglass-loader/">hourglass</Link> or
+                flick the{" "}
+                <Link href="/components/turbine-spinner/">turbine</Link>. Slide
+                across the <Link href="/components/marquee-rating/">stars</Link>{" "}
+                to rate or drag the{" "}
+                <Link href="/components/transit-steps/">train</Link> to a step.
+              </p>
+              <p>
                 Pull a <Link href="/components/drawer-accordion/">drawer</Link>,
                 turn the{" "}
                 <Link href="/components/vault-modal/">vault wheel</Link> or tap

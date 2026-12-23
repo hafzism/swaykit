@@ -35,6 +35,11 @@ Interactive React components you can play with, customise and take into your own
 
 | Component | Try it |
 | --- | --- |
+| [Cell Progress](src/registry/cell-progress.tsx) | Drag the liquid or hold the bolt to charge. Tap at 100% to reset. |
+| [Hourglass Loader](src/registry/hourglass-loader.tsx) | Tap to flip the hourglass. Hold to stop the sand. |
+| [Marquee Rating](src/registry/marquee-rating.tsx) | Slide across the stars or use the arrow keys to rate in half steps. |
+| [Turbine Spinner](src/registry/turbine-spinner.tsx) | Flick the blades, hold to brake or tap to start and stop. |
+| [Transit Steps](src/registry/transit-steps.tsx) | Drag the train or choose a station to switch steps. |
 | [Drawer Accordion](src/registry/drawer-accordion.tsx) | Tap a drawer or pull its handle down to reveal a note. Push up to close. |
 | [Vault Modal](src/registry/vault-modal.tsx) | Turn the wheel clockwise or tap the door to open a confirmation dialog. |
 | [Label Tooltip](src/registry/label-tooltip.tsx) | Hover, focus or tap a key to reveal an embossed label. |
@@ -63,6 +68,28 @@ Interactive React components you can play with, customise and take into your own
 | [Kinetic Type](src/registry/kinetic-type.tsx) | Customise a character reveal. |
 
 Choose a component name to open its playground. Customise it, preview different screen sizes, save a preset or share settings by URL. WebGL 2 powers the 3D elements. Audio starts on playback.
+
+### Progress and ratings
+
+Pass a percentage to `CellProgress` to display live progress. For tasks with no known end time, show an hourglass or turbine while the task is pending. Set `interactive={false}` to keep the animation running without a button.
+
+```tsx
+import { CellProgress, HourglassLoader, TurbineSpinner } from "swaykit";
+
+export function Upload({ percent }: { percent?: number }) {
+  return percent === undefined ? (
+    <HourglassLoader label="Preparing upload" interactive={false} />
+  ) : (
+    <CellProgress label="Upload" value={percent} />
+  );
+}
+
+export function Saving() {
+  return <TurbineSpinner label="Saving" size={32} interactive={false} />;
+}
+```
+
+Use `<MarqueeRating name="rating" defaultValue={0} step={0.5} />` in a form. Set `step={1}` for whole stars. To control a rating or a `TransitSteps` selection, pass `value` and `onValueChange`. The rating returns a number from 0 to 5 and the train returns the selected label from `options`.
 
 ### Form controls
 
