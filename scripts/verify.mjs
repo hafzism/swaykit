@@ -101,6 +101,31 @@ try {
     renderToStaticMarkup(
       createElement(library[component], { name: "field", ...props }),
     ).replace(/<style>.*?<\/style>/gs, "");
+  const charge = renderField("CellProgress", { label: "Upload", value: 130 });
+  assert.match(charge, /role="progressbar"/);
+  assert.match(charge, /aria-label="Upload"/);
+  assert.match(charge, /aria-valuenow="100"/);
+  assert.doesNotMatch(charge, /<button/);
+  assert.match(renderField("CellProgress"), /<button/);
+  for (const component of ["HourglassLoader", "TurbineSpinner"]) {
+    const passive = renderField(component, {
+      interactive: false,
+      label: "Saving",
+    });
+    assert.match(passive, /role="status"/);
+    assert.match(passive, /aria-label="Saving"/);
+    assert.doesNotMatch(passive, /<button/);
+    assert.match(renderField(component), /<button/);
+  }
+  const stars = renderField("MarqueeRating", { defaultValue: 2.5 });
+  assert.match(stars, /type="range"/);
+  assert.match(stars, /name="field"/);
+  assert.match(stars, /step="0.5"/);
+  assert.match(stars, /aria-valuetext="2.5 out of 5 stars"/);
+  assert.match(
+    renderField("MarqueeRating", { value: 2.5, step: 1 }),
+    /value="3"/,
+  );
   const interval = renderField("RangeSlider", {
     min: 0,
     max: 5,
@@ -120,6 +145,10 @@ try {
     /aria-valuenow="12"/,
   );
   const options = ["One, two", "Three", "Three"];
+  const steps = renderField("TransitSteps", { options, value: "Three" });
+  assert.equal(steps.match(/<button/g)?.length, 2);
+  assert.equal(steps.match(/aria-current="step"/g)?.length, 1);
+  assert.match(steps, /One, two.*aria-current="step".*Three/);
   assert.match(renderField("ReelSelect", { options }), /value="One, two"/);
   const keys = renderField("SegmentKeys", { options, value: "Three" });
   assert.equal(keys.match(/type="radio"/g)?.length, 2);
@@ -345,7 +374,12 @@ for (const slug of ["tape-input", "lens-search"]) {
   for (const format of [installPrompt, usageCode, playgroundPath])
     assert.ok(!format(item, draft).includes("private"));
 }
-for (const slug of ["segment-keys", "reel-select", "folio-tabs"]) {
+for (const slug of [
+  "segment-keys",
+  "reel-select",
+  "folio-tabs",
+  "transit-steps",
+]) {
   const item = catalog.find((entry) => entry.slug === slug);
   const field = item.controls.find((c) => c.key === "defaultValue");
   const options = " small,medium, small , , Large ";
@@ -361,6 +395,24 @@ for (const slug of ["segment-keys", "reel-select", "folio-tabs"]) {
     "A",
   );
   assert.equal(parseConfig(item, { options: "" }).defaultValue, "");
+}
+const cell = catalog.find((i) => i.slug === "cell-progress");
+assert.equal(parseConfig(cell, { defaultValue: -1 }).defaultValue, 0);
+assert.equal(parseConfig(cell, { defaultValue: 101 }).defaultValue, 100);
+assert.doesNotMatch(
+  installPrompt(cell, { interactive: false }),
+  /onValueChange/,
+);
+const rating = catalog.find((i) => i.slug === "marquee-rating");
+assert.equal(
+  parseConfig(rating, { defaultValue: 2.5, step: 1 }).defaultValue,
+  3,
+);
+assert.equal(parseConfig(rating, { defaultValue: 6 }).defaultValue, 5);
+for (const slug of ["hourglass-loader", "turbine-spinner"]) {
+  const item = catalog.find((i) => i.slug === slug);
+  assert.equal(parseConfig(item, { size: 24 }).size, 44);
+  assert.equal(parseConfig(item, { size: 12, interactive: false }).size, 24);
 }
 const interval = catalog.find((i) => i.slug === "range-slider");
 assert.equal(
