@@ -124,6 +124,31 @@ try {
   const keys = renderField("SegmentKeys", { options, value: "Three" });
   assert.equal(keys.match(/type="radio"/g)?.length, 2);
   assert.equal(keys.match(/checked=""/g)?.length, 1);
+  const text = renderField("TapeInput", { type: "email", maxLength: 42 });
+  assert.match(text, /<input[^>]*name="field"/);
+  assert.match(text, /type="email"/);
+  assert.match(text, /maxlength="42"/i);
+  const search = renderField("LensSearch", { value: "Cairo", disabled: true });
+  assert.match(search, /<input[^>]*disabled/);
+  assert.match(search, /role="combobox"/);
+  assert.match(search, /value="Cairo"/);
+  const date = renderField("FlipDatePicker", {
+    value: "2028-03-01",
+    max: "2028-02-29",
+  });
+  assert.match(date, /name="field"[^>]*value="2028-02-29"/);
+  const clock = renderField("DialTimePicker", { value: "00:05" });
+  assert.match(clock, /name="field"[^>]*value="00:05"/);
+  assert.equal(clock.match(/role="spinbutton"/g)?.length, 2);
+  const tabs = renderField("FolioTabs", {
+    options,
+    value: "Three",
+    children: ["First page", "Second page"],
+  });
+  assert.equal(tabs.match(/role="tab"/g)?.length, 2);
+  assert.equal(tabs.match(/aria-selected="true"/g)?.length, 1);
+  assert.equal(tabs.match(/role="tabpanel"/g)?.length, 2);
+  assert.match(tabs, /First page.*Second page/);
   console.log("Verified form markup and bounds in the packed controls.");
   const { capsuleDrum } = await import(new URL("lib/capsule-physics.js", root));
   const drum = capsuleDrum();
@@ -257,7 +282,34 @@ console.log(
   "Verified keyboard layouts, editing, paint, prompt isolation and switch sounds.",
 );
 const type = catalog.find((item) => item.slug === "kinetic-type");
-for (const slug of ["segment-keys", "reel-select"]) {
+const { moveCalendarDate } = await loadModule("src/lib/calendar-date.ts");
+assert.equal(moveCalendarDate("2028-01-31", 0, 1), "2028-02-29");
+assert.equal(moveCalendarDate("2028-02-29", 0, 12), "2029-02-28");
+assert.equal(moveCalendarDate("2026-12-31", 1), "2027-01-01");
+assert.equal(moveCalendarDate("2026-03-08", 1), "2026-03-09");
+assert.equal(moveCalendarDate("0001-01-01", -1), "0001-01-01");
+assert.equal(moveCalendarDate("9999-12-31", 1), "9999-12-31");
+for (const [slug, valid, invalid] of [
+  ["flip-date-picker", ["", "2028-02-29"], ["2027-02-29", "0000-01-01"]],
+  ["dial-time-picker", ["00:00", "23:59"], ["24:00", "12:60", "7:08"]],
+]) {
+  const item = catalog.find((entry) => entry.slug === slug);
+  for (const defaultValue of valid)
+    assert.equal(
+      parseConfig(item, { defaultValue }).defaultValue,
+      defaultValue,
+    );
+  for (const defaultValue of invalid)
+    assert.deepEqual(parseConfig(item, { defaultValue }), item.defaults);
+}
+for (const slug of ["tape-input", "lens-search"]) {
+  const item = catalog.find((entry) => entry.slug === slug);
+  const draft = { value: "private", query: "private", defaultValue: "private" };
+  assert.deepEqual(parseConfig(item, draft), item.defaults);
+  for (const format of [installPrompt, usageCode, playgroundPath])
+    assert.ok(!format(item, draft).includes("private"));
+}
+for (const slug of ["segment-keys", "reel-select", "folio-tabs"]) {
   const item = catalog.find((entry) => entry.slug === slug);
   const field = item.controls.find((c) => c.key === "defaultValue");
   const options = " small,medium, small , , Large ";
