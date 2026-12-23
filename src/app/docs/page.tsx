@@ -45,8 +45,11 @@ export default function Page() {
                 a link with your settings.
               </p>
               <p>
-                Try dragging the switch or tilting the card. Hold the lock with
-                a finger, Space or Enter. Release early to cancel.
+                Drag the lit band on the{" "}
+                <Link href="/components/range-slider/">range slider</Link> to
+                move both grips. Swipe the{" "}
+                <Link href="/components/reel-select/">reel</Link> to change
+                options, or tap it to open the list.
               </p>
               <p>
                 On the{" "}
@@ -116,8 +119,10 @@ export default function Example() {
   );
 }`}</pre>
               <p style={{ marginTop: 16 }}>
-                3D elements need WebGL 2 and a container with width. The
-                buttons, switch, slider and card only need React.
+                3D elements need WebGL 2 and a container with width. The form
+                controls use React and CSS. Pass a <code>name</code> to include
+                a field in a form. Read both range values with{" "}
+                <code>formData.getAll("price")</code>.
               </p>
             </section>
             <section>

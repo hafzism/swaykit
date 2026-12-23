@@ -35,6 +35,11 @@ Interactive React components you can play with, customise and take into your own
 
 | Component | Try it |
 | --- | --- |
+| [Range Slider](src/registry/range-slider.tsx) | Drag either grip or slide the illuminated interval as a pair. |
+| [Reel Select](src/registry/reel-select.tsx) | Swipe through choices, tap to open the dropdown or type to search. |
+| [Latch Checkbox](src/registry/latch-checkbox.tsx) | Press a backlit checkbox with checked, unchecked and mixed states. |
+| [Quantity Stepper](src/registry/quantity-stepper.tsx) | Hold either button to repeat or drag the digits up and down. |
+| [Segment Keys](src/registry/segment-keys.tsx) | Select a mechanical radio key by touch or with the arrow keys. |
 | [Keycap Button](src/registry/keycap-button.tsx) | Press a sculpted key with a configurable shortcut and switch sound. |
 | [Rotary Dial](src/registry/rotary-dial.tsx) | Tap the scale, turn the knob or use arrow keys. |
 | [Rocker Switch](src/registry/rocker-switch.tsx) | Rock a backlit lens on and off. |
@@ -49,6 +54,30 @@ Interactive React components you can play with, customise and take into your own
 | [Kinetic Type](src/registry/kinetic-type.tsx) | Customise a character reveal. |
 
 Choose a component name to open its playground. Customise it, preview different screen sizes, save a preset or share settings by URL. WebGL 2 powers the 3D elements. Audio starts on playback.
+
+### Form controls
+
+Give each field a `name` to include it in a form. Read a range with `formData.getAll("price")` to get both bounds in order. The checkbox follows native form behaviour and only submits when checked.
+
+```tsx
+import { LatchCheckbox, QuantityStepper, RangeSlider, ReelSelect, SegmentKeys } from "swaykit";
+
+export default function Filters() {
+  return (
+    <form>
+      <RangeSlider name="price" max={500} step={5} defaultLow={50} defaultHigh={250} />
+      <ReelSelect name="sort" label="Sort" options={["Recent", "Price", "Rating"]} />
+      <LatchCheckbox name="stock" label="In stock" />
+      <QuantityStepper name="quantity" min={1} max={20} defaultValue={1} />
+      <SegmentKeys name="size" label="Size" options="S, M, L" defaultValue="M" />
+      <button type="reset">Reset</button>
+      <button type="submit">Apply</button>
+    </form>
+  );
+}
+```
+
+For controlled use, pair `value` with `onValueChange`, `checked` with `onCheckedChange`, or `low` and `high` with `onRangeChange(low, high)`. In the playground, separate choices with commas. In code, use an array when a label contains a comma.
 
 ### Scene and presets
 
