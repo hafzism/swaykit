@@ -2156,3 +2156,41 @@ article.specimen:focus-within .specimen-info svg {
     padding-inline: 10px;
   }
 }
+
+/* Keep the model and its controls together on a phone turned sideways. */
+@media (orientation: landscape) and (max-height: 560px) {
+  :root:has(.showcase:is(#solar-orrery, #capsule-machine, #receipt-printer)) {
+    --bar: 52px;
+  }
+  .showcase:where(#solar-orrery, #capsule-machine, #receipt-printer) {
+    min-height: 252px;
+
+    .studio-foot {
+      height: 62px;
+    }
+    .studio-panel {
+      bottom: 60px;
+      max-height: calc(100% - 64px);
+    }
+    .backtype {
+      top: 0;
+      font-size: min(32vw, 53svh);
+    }
+    @media (min-width: 540px) {
+      .studio-stage {
+        padding-bottom: 0;
+      }
+      .studio-stage > [data-instrument],
+      .studio-poster {
+        max-height: 100%;
+      }
+      .hint {
+        position: static;
+        transform: none;
+        max-width: 36%;
+        font-size: 11px;
+        text-align: center;
+      }
+    }
+  }
+}
