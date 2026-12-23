@@ -35,6 +35,10 @@ Interactive React components you can play with, customise and take into your own
 
 | Component | Try it |
 | --- | --- |
+| [Drawer Accordion](src/registry/drawer-accordion.tsx) | Tap a drawer or pull its handle down to reveal a note. Push up to close. |
+| [Vault Modal](src/registry/vault-modal.tsx) | Turn the wheel clockwise or tap the door to open a confirmation dialog. |
+| [Label Tooltip](src/registry/label-tooltip.tsx) | Hover, focus or tap a key to reveal an embossed label. |
+| [Pager Toast](src/registry/pager-toast.tsx) | Send a notification, hold it to pause or swipe it away. |
 | [Flip Date Picker](src/registry/flip-date-picker.tsx) | Swipe through days or tap the calendar to pick a date. |
 | [Lens Search](src/registry/lens-search.tsx) | Type to filter suggestions, then tap a match or press Enter. |
 | [Folio Tabs](src/registry/folio-tabs.tsx) | Swipe the paper or use the arrow keys to switch folders. |
@@ -107,6 +111,48 @@ export function Appointment() {
       </FolioTabs>
       <button type="submit">Save</button>
     </form>
+  );
+}
+```
+
+### Disclosure and feedback
+
+`DrawerAccordion` takes three heading and content pairs. You can also pass three child panels. Their state persists when closed. Use `value` and `onValueChange` with `"first"`, `"second"`, `"third"` or `"none"` to manage the open drawer.
+
+`VaultModal` opens a native confirmation dialog. Pass `onConfirm` for the action and use children to replace the message. `LabelTooltip` accepts a single focusable child. Without a child, it displays the three demo keys.
+
+Use `PagerToast` with `showTrigger={false}` to send feedback from your own controls. Set `duration={0}` to keep a notice visible until dismissed. An optional `onAction` adds a button with a custom `actionLabel`.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { LabelTooltip, PagerToast } from "swaykit";
+
+export function CopyLink() {
+  const [notice, setNotice] = useState("");
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setNotice("Link copied");
+    } catch {
+      setNotice("Couldn't copy link");
+    }
+  }
+
+  return (
+    <>
+      <LabelTooltip text="Copy this page's URL">
+        <button type="button" onClick={copy}>Copy link</button>
+      </LabelTooltip>
+      <PagerToast
+        showTrigger={false}
+        open={Boolean(notice)}
+        message={notice}
+        onOpenChange={(open) => { if (!open) setNotice(""); }}
+      />
+    </>
   );
 }
 ```

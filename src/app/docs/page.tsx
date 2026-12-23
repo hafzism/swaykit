@@ -45,6 +45,15 @@ export default function Page() {
                 a link with your settings.
               </p>
               <p>
+                Pull a <Link href="/components/drawer-accordion/">drawer</Link>,
+                turn the{" "}
+                <Link href="/components/vault-modal/">vault wheel</Link> or tap
+                a <Link href="/components/label-tooltip/">label key</Link>. Hold
+                a{" "}
+                <Link href="/components/pager-toast/">pager notification</Link>{" "}
+                to pause it. Swipe sideways to dismiss it.
+              </p>
+              <p>
                 Swipe a <Link href="/components/folio-tabs/">folder</Link> or a{" "}
                 <Link href="/components/flip-date-picker/">calendar</Link>. Drag
                 the{" "}
