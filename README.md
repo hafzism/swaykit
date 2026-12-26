@@ -1,10 +1,12 @@
 # SwayKit
 
-**200 interactive React components** · [74 3D elements](#3d-elements) · [126 UI components](#ui-components) · [616 presets](#scene-and-presets)
+**300 interactive React components** · [112 3D elements](#3d-elements) · [188 UI components](#ui-components) · [916 presets](#scene-and-presets)
 
 [Live showcase](https://swaykit.vercel.app/) · [Playground](https://swaykit.vercel.app/components/pipe-chart/) · [Docs](https://swaykit.vercel.app/docs/) · [Run locally](#getting-started) · [Deploy](#deploy-to-vercel)
 
 On the showcase, press **Cmd/Ctrl + K** or **/** to search both collections. Use the arrow keys and Enter to open a playground. Try a gesture, tune the controls, preview a phone layout and copy the result. You can try your own images, video and audio [without uploading them](#local-media).
+
+Browse [new 3D models](https://swaykit.vercel.app/components/?show=new) or [new UI controls](https://swaykit.vercel.app/ui/?show=new). **Filters** combines categories and narrows them by feature. Choose **List** to scan names and descriptions. The URL preserves search, sort, layout and filters. **Saved** uses presets stored in this browser.
 
 > **In development** — New components and playground updates are on the way.
 
@@ -47,6 +49,46 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 
 | Component | Try it |
 | --- | --- |
+| [Iris Lens](src/registry/iris-lens.tsx) | Adjust the iris with the outer ring and press the glass to fire the shutter. |
+| [Slide Viewer](src/registry/slide-viewer.tsx) | Swipe the reel to change slides and tap the lamp to dim the image. |
+| [Kaleidoscope](src/registry/kaleidoscope.tsx) | Turn the rim and tap the glass to change the number of reflections. |
+| [Theatre Light](src/registry/theatre-light.tsx) | Spread the barn doors and tap the lens to swap colour gels. |
+| [Photo Enlarger](src/registry/photo-enlarger.tsx) | Raise the head to enlarge a print and tap the paper to invert it. |
+| [Typewriter](src/registry/typewriter.tsx) | Type with the keys, tap the paper to change ink and tap the return lever. |
+| [Letterpress](src/registry/letterpress.tsx) | Tap the card to select a plate and pull the handle to print. |
+| [Pattern Roller](src/registry/pattern-roller.tsx) | Drag the roller over the sheet and tap the paper to adjust the repeat. |
+| [Screen Print](src/registry/screen-print.tsx) | Choose a stencil and pull the squeegee down to transfer the ink. |
+| [Ticket Punch](src/registry/ticket-punch.tsx) | Slide the ticket to a number and press the handle to punch it. |
+| [Pottery Wheel](src/registry/pottery-wheel.tsx) | Shape the neck and belly of the vase, then flick the platter to spin it. |
+| [Table Loom](src/registry/table-loom.tsx) | Pass the shuttle across the warp and tap the fabric to switch weaves. |
+| [Thread Winder](src/registry/thread-winder.tsx) | Hold the handle to wind yarn and tap the other spool to rewind. |
+| [Paper Fan](src/registry/paper-fan.tsx) | Pull the ribs apart to unfold the fan and tap its pivot to change the print. |
+| [Cam Bird](src/registry/cam-bird.tsx) | Turn the crank to flap the wings or tap the bird to start the motor. |
+| [Abacus](src/registry/abacus.tsx) | Slide the beads to change each digit and tap the display to clear it. |
+| [Nixie Clock](src/registry/nixie-clock.tsx) | Swipe each pair of tubes to set the time and tap the base to pause. |
+| [Lift Gate](src/registry/lift-gate.tsx) | Choose a floor and tap the cabin to open or close its doors. |
+| [Oil Lantern](src/registry/oil-lantern.tsx) | Light the lantern with a tap and adjust the flame with the wick wheel. |
+| [Zoetrope](src/registry/zoetrope.tsx) | Spin the drum to animate the ball and tap the base to brake. |
+| [Harbor Tug](src/registry/harbor-tug.tsx) | Steer through the swell and tap the hull to cruise. |
+| [Cable Tram](src/registry/cable-tram.tsx) | Slide the cabin along its cable, swing it and open the doors. |
+| [Steam Locomotive](src/registry/steam-locomotive.tsx) | Start the wheels and drag to control speed and steam. |
+| [Rally Truck](src/registry/rally-truck.tsx) | Steer the truck and adjust the suspension as it drives. |
+| [Rescue Helicopter](src/registry/rescue-helicopter.tsx) | Start both rotors, then drag to bank and climb. |
+| [Orbital Satellite](src/registry/orbital-satellite.tsx) | Aim the antenna and fold the solar panels for storage. |
+| [Launch Tower](src/registry/launch-tower.tsx) | Move the service arm aside, ignite the engine and slide up to launch. |
+| [Lunar Rover](src/registry/lunar-rover.tsx) | Turn the cameras, raise the sample arm and tap to scan. |
+| [Jet Turbofan](src/registry/jet-turbofan.tsx) | Start the fan, adjust thrust and slide up to expose the turbine. |
+| [Flight Horizon](src/registry/flight-horizon.tsx) | Drag the sky to change pitch and roll. Tap the housing to level out. |
+| [Tower Crane](src/registry/tower-crane.tsx) | Hoist a crate, move it along the boom and tap to release. |
+| [Tracked Excavator](src/registry/tracked-excavator.tsx) | Extend the arm and curl the bucket to dig. |
+| [Cement Mixer](src/registry/cement-mixer.tsx) | Spin the drum and adjust the angle of the delivery chute. |
+| [Scissor Lift](src/registry/scissor-lift.tsx) | Raise the platform, slide out the deck and unlatch the gate. |
+| [Quarry Hauler](src/registry/quarry-hauler.tsx) | Tip the bed and tap to dump or refill the load. |
+| [Drawbridge](src/registry/drawbridge.tsx) | Raise the spans, guide the boat between the piers and change the signals. |
+| [Rail Crossing](src/registry/rail-crossing.tsx) | Slide the train across the road and raise the barrier after it passes. |
+| [Floodgate](src/registry/floodgate.tsx) | Raise the sluice, vary the inflow and tap to start the pump. |
+| [Coastal Beacon](src/registry/coastal-beacon.tsx) | Aim the lantern, extend the beam and tap to sweep the coast. |
+| [Wind Farm](src/registry/wind-farm.tsx) | Turn the turbines, increase the wind and tap to brake. |
 | [Drill Press](src/registry/drill-press.tsx) | Lower the bit with the lever. Slide the block to drill again. |
 | [Sewing Machine](src/registry/sewing-machine.tsx) | Hold to stitch or turn the handwheel. Tap the reel to change thread. |
 | [Hydraulic Press](src/registry/hydraulic-press.tsx) | Hold the crossbar to squeeze a sample. Tap to swap shapes. |
@@ -71,8 +113,6 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 | [Hoop Shot](src/registry/hoop-shot.tsx) | Aim, hold to build power and release to shoot. |
 | [Table Football](src/registry/table-football.tsx) | Slide a red row into position and release to kick. |
 | [Dart Flight](src/registry/dart-flight.tsx) | Drag the sight and release to throw three darts per turn. |
-| [Goal Keeper](src/registry/goal-keeper.tsx) | Move the gloves across the goal to save five penalties. |
-| [Race Circuit](src/registry/race-circuit.tsx) | Hold to accelerate and ease off in the bends over three laps. |
 | [Marble Jump](src/registry/marble-jump.tsx) | Jump a marble over its neighbour into an empty hole. |
 | [Four Line](src/registry/four-line.tsx) | Take turns dropping counters to make a line of four. |
 | [Tile Slide](src/registry/tile-slide.tsx) | Slide numbered tiles into the gap to put them in order. |
@@ -128,13 +168,84 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 
 | Component | Try it |
 | --- | --- |
+| [Boarding Pass](src/registry/boarding-pass.tsx) | Turn the ticket over to inspect the gate and boarding details. |
+| [Rail Map](src/registry/rail-map.tsx) | Tap a station to plan a stop and see the journey time. |
+| [Baggage Scale](src/registry/baggage-scale.tsx) | Move the weight to check the allowance and excess. |
+| [Passport Book](src/registry/passport-book.tsx) | Stamp each destination independently and tap again to clear. |
+| [Flight Path](src/registry/flight-path.tsx) | Scrub the trip to preview distance and progress along a curved route. |
+| [Hotel Nights](src/registry/hotel-nights.tsx) | Change the number of nights to price a stay. |
+| [Map Pin](src/registry/map-pin.tsx) | Drag the pin or use arrow keys to mark coordinates on a plan. |
+| [Parking Meter](src/registry/parking-meter.tsx) | Set parking time in quarters of an hour and read the tariff. |
+| [Coffee Dose](src/registry/coffee-dose.tsx) | Set the coffee dose and read the water weight for the brew ratio. |
+| [Pizza Builder](src/registry/pizza-builder.tsx) | Select toppings to build a custom pizza and return a topping mask. |
+| [Scoop Stack](src/registry/scoop-stack.tsx) | Build a cone one scoop at a time and remove the last scoop. |
+| [Serving Card](src/registry/serving-card.tsx) | Scale recipe amounts together by adjusting the serving count. |
+| [Spice Scale](src/registry/spice-scale.tsx) | Choose heat from mild to fiery or use the arrow keys. |
+| [Measuring Jug](src/registry/measuring-jug.tsx) | Set a liquid volume and read its equivalent in US cups. |
+| [Toast Dial](src/registry/toast-dial.tsx) | Drag the slider to preview how dark the toast will be. |
+| [Hob Selector](src/registry/hob-selector.tsx) | Toggle the four cooking zones independently. |
+| [Coin Jar](src/registry/coin-jar.tsx) | Add or remove coins to change a savings goal. |
+| [Spending Limit](src/registry/spending-limit.tsx) | Set a spending cap and see remaining funds or overspend. |
+| [Payment Fan](src/registry/payment-fan.tsx) | Switch between payment methods in a fanned wallet. |
+| [Expense Split](src/registry/expense-split.tsx) | Choose who shares the bill and see how spare cents are assigned. |
+| [Envelope Budget](src/registry/envelope-budget.tsx) | Allocate funds between two paper envelopes. |
+| [Order Book](src/registry/order-book.tsx) | Select a price level to return a bid or ask from a sample order book. |
+| [Roundup Switch](src/registry/roundup-switch.tsx) | Pick a rounding increment and preview the spare change. |
+| [Cash Counter](src/registry/cash-counter.tsx) | Set a cash amount and count notes by denomination. |
+| [Contact Sheet](src/registry/contact-sheet.tsx) | Flag frames independently for a photo shortlist. |
+| [Print Turner](src/registry/print-turner.tsx) | Rotate the photo in quarter turns for portrait or landscape. |
+| [Vignette Mask](src/registry/vignette-mask.tsx) | Drag the lens control to darken the edges without changing the source. |
+| [Gradient Map](src/registry/gradient-map.tsx) | Map shadow and highlight colours onto the image. |
+| [Crop Guide](src/registry/crop-guide.tsx) | Switch the crop overlay between square, portrait and wide formats. |
+| [Blind Reveal](src/registry/blind-reveal.tsx) | Slide the blind up to reveal a photo. |
+| [Frame Shop](src/registry/frame-shop.tsx) | Preview a print in different frame materials. |
+| [Exposure Blend](src/registry/exposure-blend.tsx) | Blend two photos and return their opacity mix. |
+| [Task Pad](src/registry/task-pad.tsx) | Tick a task or clear all ticks with the clip. |
+| [Sprint Board](src/registry/sprint-board.tsx) | Select a task and change its stage with the arrow keys or buttons. |
+| [Workload Bars](src/registry/workload-bars.tsx) | Choose a category then adjust its hours against a weekly limit. |
+| [Week Planner](src/registry/week-planner.tsx) | Toggle morning and afternoon availability for each weekday. |
+| [Overlap Clock](src/registry/overlap-clock.tsx) | Scrub across a day to compare working hours at three offsets. |
+| [Repeat Rule](src/registry/repeat-rule.tsx) | Set a repeat interval or turn the schedule off. |
+| [Quadrant Board](src/registry/quadrant-board.tsx) | Drag the pin or use the arrow keys to score effort and impact. |
+| [Version Tape](src/registry/version-tape.tsx) | Scrub the history then apply a revision to the active slot. |
+| [JSON Inspector](src/registry/json-inspector.tsx) | Open objects and pick a value to export its JSON Pointer. |
+| [Easing Curve](src/registry/easing-curve.tsx) | Pull the control points or focus a handle and press arrow keys. |
+| [Grid Template](src/registry/grid-template.tsx) | Set the column count, gap and number of preview tiles. |
+| [Viewport Ruler](src/registry/viewport-ruler.tsx) | Drag the ruler or jump to a device width. |
+| [Box Model](src/registry/box-model.tsx) | Select a box layer and set its pixel thickness. |
+| [Flex Align](src/registry/flex-align.tsx) | Choose a position on the pad to align the objects. |
+| [Step Motion](src/registry/step-motion.tsx) | Set discrete motion steps then test the transition. |
+| [Request Builder](src/registry/request-builder.tsx) | Build a local request preview by editing the method and path. |
+| [Font Cabinet](src/registry/font-cabinet.tsx) | Pull out a type sample to select its font family. |
+| [Type Scale](src/registry/type-scale.tsx) | Select a type size and tune the ratio between the steps. |
+| [Tracking Proof](src/registry/tracking-proof.tsx) | Slide the track to adjust spacing or press a fine adjustment key. |
+| [Case Converter](src/registry/case-converter.tsx) | Enter text and press a key to transform its capitalization. |
+| [Find Replace](src/registry/find-replace.tsx) | Find exact matches, then replace one or all at once. |
+| [Markup Bar](src/registry/markup-bar.tsx) | Select text then wrap or unwrap it with Markdown syntax. |
+| [Text Layout](src/registry/text-layout.tsx) | Choose paragraph alignment and tune the line height. |
+| [Reading Meter](src/registry/reading-meter.tsx) | Paste your draft and set the reading speed to estimate its duration. |
+| [Column Picker](src/registry/column-picker.tsx) | Toggle columns and preview the resulting table. |
+| [Row Selector](src/registry/row-selector.tsx) | Select individual rows or toggle the whole list at once. |
+| [Rule Filter](src/registry/rule-filter.tsx) | Set a comparison and drag the threshold through your values. |
+| [Sort Chain](src/registry/sort-chain.tsx) | Promote a field and switch between ascending and descending order. |
+| [Density Switch](src/registry/density-switch.tsx) | Choose a row height and preview how many records fit. |
+| [Access Grid](src/registry/access-grid.tsx) | Set independent permissions for each role in the grid. |
+| [CSV Preview](src/registry/csv-preview.tsx) | Paste delimited text and choose the separator to preview rows. |
+| [Cell Editor](src/registry/cell-editor.tsx) | Open a cell to edit, press Enter to save or Escape to cancel. |
+| [Interval Coach](src/registry/interval-coach.tsx) | Start a work and rest cycle, pause it or skip to the next phase. |
+| [Plate Loader](src/registry/plate-loader.tsx) | Tap to add matching plate pairs or remove the most recent pair. |
+| [Pace Split](src/registry/pace-split.tsx) | Pick a race distance and set a pace in seconds per kilometre. |
+| [Rep Counter](src/registry/rep-counter.tsx) | Tap the plunger to count a rep or hold it to repeat. |
+| [Route Incline](src/registry/route-incline.tsx) | Adjust horizontal distance and elevation to estimate the average grade. |
+| [Lap Board](src/registry/lap-board.tsx) | Tap the track to add a lap or step back to correct the distance. |
+| [Court Score](src/registry/court-score.tsx) | Tap either score to award a point, then undo the last point or reset. |
+| [Trail Goal](src/registry/trail-goal.tsx) | Set a daily step count and watch your position climb the trail. |
 | [Path Crumbs](src/registry/path-crumbs.tsx) | Jump to a parent folder in the current path. |
 | [File Tree](src/registry/file-tree.tsx) | Expand folders to find and select a file. |
 | [Command Palette](src/registry/command-palette.tsx) | Search for an action and press Enter to run it. |
 | [Split Pane](src/registry/split-pane.tsx) | Resize the panes with the handle or arrow keys. |
 | [Speed Dial](src/registry/speed-dial.tsx) | Tap the plus key and choose a shortcut. |
 | [Tab Shelf](src/registry/tab-shelf.tsx) | Switch tabs, close one and restore the last closed tab. |
-| [Sort Header](src/registry/sort-header.tsx) | Pick a column and tap again to reverse the sort order. |
 | [List Transfer](src/registry/list-transfer.tsx) | Tap an item to send it to the opposite list. |
 | [Signature Slip](src/registry/signature-slip.tsx) | Sign on the paper or type a name. Undo individual strokes. |
 | [Phone Line](src/registry/phone-line.tsx) | Choose a dialling code and enter a local number. |
@@ -142,16 +253,11 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 | [Choice Stamps](src/registry/choice-stamps.tsx) | Stamp one or more interests and tap again to deselect. |
 | [Seat Map](src/registry/seat-map.tsx) | Choose an available seat facing the screen. |
 | [Shortcut Recorder](src/registry/shortcut-recorder.tsx) | Record a key combination or tap the modifiers on a phone. |
-| [Token Mask](src/registry/token-mask.tsx) | Hold the eye to reveal a sample token. Release to mask it. |
-| [Priority Stack](src/registry/priority-stack.tsx) | Press a stepped key to set the priority. |
 | [Date Span](src/registry/date-span.tsx) | Pick arrival and departure dates to count nights. |
 | [Weekday Strip](src/registry/weekday-strip.tsx) | Select individual days or the whole working week. |
 | [Duration Drum](src/registry/duration-drum.tsx) | Step through hours, minutes and seconds on three counters. |
 | [Slot Picker](src/registry/slot-picker.tsx) | Choose an appointment from the open time slots. |
-| [Birthday Card](src/registry/birthday-card.tsx) | Set a birth date and see the day adjust for shorter months. |
-| [Month Carousel](src/registry/month-carousel.tsx) | Step through months across the end of the year. |
 | [Focus Clock](src/registry/focus-clock.tsx) | Start a timed session, pause it or reset the dial. |
-| [Time Offset](src/registry/time-offset.tsx) | Shift a time by a fixed number of hours and check the day. |
 | [Hue Field](src/registry/hue-field.tsx) | Slide to pick a hue and drag to set saturation and brightness. |
 | [Gradient Card](src/registry/gradient-card.tsx) | Choose two colours and rotate the gradient. |
 | [Ink Mixer](src/registry/ink-mixer.tsx) | Adjust the four CMYK ink levels to mix a print colour. |
@@ -163,10 +269,7 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 | [Fraction Wheel](src/registry/fraction-wheel.tsx) | Select a slice and change the number of equal parts. |
 | [Scale Ruler](src/registry/scale-ruler.tsx) | Slide along a scale drawing to read the length in metres. |
 | [Tip Split](src/registry/tip-split.tsx) | Set a tip and divide the bill between guests. |
-| [Exchange Board](src/registry/exchange-board.tsx) | Enter your own exchange rate and reverse the conversion. |
-| [Byte Counter](src/registry/byte-counter.tsx) | Compare a file size in decimal and binary units. |
 | [Aspect Lock](src/registry/aspect-lock.tsx) | Lock the proportions, resize and rotate the canvas. |
-| [Percent Finder](src/registry/percent-finder.tsx) | Calculate a share, increase or decrease by percentage. |
 | [Angle Square](src/registry/angle-square.tsx) | Drag along the arc to read an angle in degrees or radians. |
 | [Hour Matrix](src/registry/hour-matrix.tsx) | Slide over the two rows to inspect intensity by hour. |
 | [Price Trace](src/registry/price-trace.tsx) | Scrub the line to compare a price with the opening value. |
@@ -174,7 +277,6 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 | [Waterfall Flow](src/registry/waterfall-flow.tsx) | Follow each gain or loss through the running total. |
 | [Speed Bins](src/registry/speed-bins.tsx) | Scrub the histogram to count samples in each speed range. |
 | [Scatter Plane](src/registry/scatter-plane.tsx) | Point to a dot to read its coordinates. |
-| [Slope Comparison](src/registry/slope-comparison.tsx) | Trace a line to compare the before and after values. |
 | [Age Pyramid](src/registry/age-pyramid.tsx) | Drag up or down to compare groups by age band. |
 | [Cart Receipt](src/registry/cart-receipt.tsx) | Change the quantity and send the subtotal to checkout. |
 | [Loyalty Book](src/registry/loyalty-book.tsx) | Collect a stamp or undo the last punch. |
@@ -443,6 +545,14 @@ npm run build
 ```
 
 The build generates the registry assets and exports the site to `out/`. Fonts and production artwork are stored locally. The site runs as static files without a server, database, or runtime API keys.
+
+## Compatibility
+
+The gallery lists 300 active components. Twelve earlier demos are retired from discovery. Their npm exports, saved presets, registry entries and direct URLs still work.
+
+`goal-keeper`, `race-circuit`, `token-mask`, `priority-stack`, `birthday-card`, `month-carousel`, `time-offset`, `exchange-board`, `byte-counter`, `percent-finder`, `slope-comparison`, `sort-header`.
+
+CSV Preview shows up to 100 rows and 30 columns. Request Builder previews the request locally. Use sample data in shared settings. Payment Fan and Order Book are interface controls. Your application supplies payment processing and market data.
 
 ## Package releases
 
