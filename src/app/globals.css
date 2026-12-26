@@ -133,7 +133,8 @@ p {
 }
 .page-heading h1 {
   font-size: clamp(48px, 7vw, 100px);
-  letter-spacing: -0.07em;
+  letter-spacing: -0.06em;
+  word-spacing: 0.04em;
   font-weight: 550;
   line-height: 1.05;
   margin: 26px 0 20px;
@@ -864,23 +865,6 @@ p {
 [data-instrument] canvas:focus:not(:focus-visible) {
   outline: none;
 }
-.backtype {
-  font-size: min(32vw, 53svh);
-  letter-spacing: -0.092em;
-  font-weight: 680;
-  line-height: 1;
-  text-transform: uppercase;
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-52%);
-  color: #dcded8;
-  user-select: none;
-  pointer-events: none;
-}
-.studio-stage:has(.render-loader) .backtype {
-  opacity: 0.7;
-}
 .render-loader {
   width: 14px;
   height: 14px;
@@ -914,7 +898,6 @@ p {
 }
 .instrument-switch,
 .studio-buttons,
-.hint,
 .studio-foot button,
 .get-code,
 .transport-buttons button {
@@ -953,19 +936,6 @@ p {
 }
 .instrument-switch {
   gap: 18px;
-}
-.instrument-switch .mono {
-  font-size: 12px;
-}
-.instrument-switch .mono span {
-  color: var(--muted);
-}
-.hint {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: #51534e;
 }
 .get-code {
   background: #171815;
@@ -1074,7 +1044,8 @@ p {
 .library-heading :is(h1, h2) {
   margin-right: auto;
   font-size: clamp(36px, 4vw, 68px);
-  letter-spacing: -0.075em;
+  letter-spacing: -0.056em;
+  word-spacing: 0.04em;
   font-weight: 540;
 }
 .library-heading sup {
@@ -1212,9 +1183,6 @@ p {
   font-weight: 600;
 }
 @media (max-width: 940px) {
-  .hint {
-    left: 45%;
-  }
   .specimen-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1246,11 +1214,6 @@ p {
   .studio-foot {
     height: 84px;
   }
-  .hint {
-    top: -48px;
-    left: 50%;
-    white-space: nowrap;
-  }
   .studio-foot .edit span {
     display: none;
   }
@@ -1264,18 +1227,10 @@ p {
   .studio-buttons {
     gap: 5px;
   }
-  .instrument-switch .mono {
-    font-size: 10px;
-    white-space: nowrap;
-  }
   .studio-foot .get-code {
     font-size: 12px;
     padding: 0 14px;
     gap: 6px;
-  }
-  .backtype {
-    font-size: 34vw;
-    top: 13%;
   }
   .catalog-layout {
     padding: 40px var(--edge) 64px;
@@ -1307,14 +1262,8 @@ p {
   .showcase {
     max-height: calc(142vw + 124px);
   }
-  .backtype {
-    top: 6%;
-  }
 }
 @media (max-width: 390px) {
-  .instrument-switch .mono {
-    display: none;
-  }
   .site-header nav {
     gap: 12px;
     font-size: 11px;
@@ -1524,23 +1473,19 @@ article.specimen:focus-within .specimen-info svg {
   font-size: inherit;
   min-height: 36px;
 }
-.docs-nav > div {
-  display: flex;
-  flex-direction: column;
-}
-.docs-nav strong {
-  color: var(--ink);
+.docs-nav details { width: 100%; border-bottom: 1px solid var(--line); }
+.docs-nav summary { cursor: pointer; font-weight: 650; font-size: 14px; padding: 14px 0; }
+.docs-nav summary small { margin-left: 5px; font: 11px var(--mono); color: var(--muted); }
+.docs-nav details div { display: flex; flex-direction: column; max-height: 55svh; overflow: auto; }
+.docs-nav a { display: block; padding: 12px 6px; }
+.docs-nav strong, .docs-nav a:hover { color: var(--ink); }
+.docs-nav a:hover { background: #1111; }
+@media (min-width: 761px) {
+  .docs-nav { max-height: calc(100svh - 50px); overflow: auto; }
 }
 @media (max-width: 760px) {
-  .docs-nav > div {
-    flex-direction: row;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .docs-nav a {
-    padding: 5px 0;
-    font-size: 12px;
-  }
+  .docs-nav { gap: 0; }
+  .docs-nav details div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .studio-stage > [data-sk-keys] {
   position: absolute;
@@ -1567,8 +1512,7 @@ article.specimen:focus-within .specimen-info svg {
 @media (max-width: 760px) {
   .studio-stage > [data-sk-keys] {
     width: 100%;
-    height: calc(100% - 94px);
-    bottom: 30px;
+    height: 100%;
   }
   .preview-column:has(iframe[title="Keyboard live preview"]) .preview-canvas {
     min-height: 310px;
@@ -1583,9 +1527,6 @@ article.specimen:focus-within .specimen-info svg {
   margin: auto;
   width: 100%;
   height: 97%;
-}
-.studio-stage:has([data-sk-keys="midnight"]) .backtype {
-  color: #dcd7e7;
 }
 .specimen-stage.mechanical-keyboard {
   background: #c7b9e3;
@@ -1616,15 +1557,11 @@ article.specimen:focus-within .specimen-info svg {
 }
 @media (max-width: 760px) {
   .studio-stage > [data-sk-camera] {
-    height: calc(100% - 72px);
-    bottom: 42px;
+    height: 100%;
   }
   .preview-column:has(iframe[title="Instant Camera live preview"])
     .preview-canvas {
     min-height: 370px;
-  }
-  .hint {
-    font-size: 11px;
   }
 }
 .specimen-stage:is(.drawer-accordion, .vault-modal, .label-tooltip, .pager-toast) {
@@ -2034,10 +1971,6 @@ article.specimen:focus-within .specimen-info svg {
     box-shadow: 0 10px 60px #1112;
     max-width: 100%;
   }
-  .hint {
-    max-width: 38%;
-    text-align: center;
-  }
 }
 @media (max-width: 760px) {
   .site-header .saved-link {
@@ -2051,25 +1984,7 @@ article.specimen:focus-within .specimen-info svg {
   .site-header nav {
     gap: clamp(9px, 2.8vw, 16px);
   }
-  .hint {
-    max-width: 94%;
-    white-space: normal;
-    width: max-content;
-    line-height: 1.45;
-    top: -42px;
-  }
   .studio-stage > :is([data-sk-cube], [data-sk-gallery]) {
-    max-height: calc(100% - 72px);
-    bottom: 42px;
-  }
-  .studio-stage > [data-instrument],
-  .studio-poster {
-    max-height: calc(100% - 42px);
-  }
-  .studio-stage:has(.studio-poster) {
-    padding-bottom: 42px;
-  }
-  .preview-document .studio-poster {
     max-height: 100%;
   }
   .preview-canvas:has(iframe[title*="live preview"]) {
@@ -2196,43 +2111,5 @@ article.specimen:focus-within .specimen-info svg {
   }
   .studio-foot .get-code {
     padding-inline: 10px;
-  }
-}
-
-/* Keep the model and its controls together on a phone turned sideways. */
-@media (orientation: landscape) and (max-height: 560px) {
-  :root:has(.showcase:is(#solar-orrery, #capsule-machine, #receipt-printer)) {
-    --bar: 52px;
-  }
-  .showcase:where(#solar-orrery, #capsule-machine, #receipt-printer) {
-    min-height: 252px;
-
-    .studio-foot {
-      height: 62px;
-    }
-    .studio-panel {
-      bottom: 60px;
-      max-height: calc(100% - 64px);
-    }
-    .backtype {
-      top: 0;
-      font-size: min(32vw, 53svh);
-    }
-    @media (min-width: 540px) {
-      .studio-stage {
-        padding-bottom: 0;
-      }
-      .studio-stage > [data-instrument],
-      .studio-poster {
-        max-height: 100%;
-      }
-      .hint {
-        position: static;
-        transform: none;
-        max-width: 36%;
-        font-size: 11px;
-        text-align: center;
-      }
-    }
   }
 }

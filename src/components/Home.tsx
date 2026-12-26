@@ -7,18 +7,68 @@ import {
   ArrowUpRight,
   SlidersHorizontal,
   X,
-  Hand,
+  Check,
+  Copy,
   ChevronDown,
   Play,
   Pause,
 } from "lucide-react";
 import { Header, Footer } from "./Shell";
-import { featured, playgroundPath, type Config } from "@/lib/catalog";
+import {
+  featured as all,
+  playgroundPath,
+  installCommand,
+  type Config,
+} from "@/lib/catalog";
 import { useMedia } from "./Media";
 import { Controls } from "./Controls";
 import Renderer from "./Renderer";
 import { Collection } from "./Catalog";
 
+const order = [
+  "capsule-machine",
+  "film-slate",
+  "mechanical-keyboard",
+  "kitchen-timer",
+  "crt-television",
+  "air-hockey",
+  "instant-camera",
+  "newton-cradle",
+  "solar-orrery",
+  "drafting-compass",
+  "roll-alley",
+];
+const featured = [...all].sort(
+  (a, b) =>
+    (order.indexOf(a.slug) === -1 ? order.length : order.indexOf(a.slug)) -
+    (order.indexOf(b.slug) === -1 ? order.length : order.indexOf(b.slug)),
+);
+function Install() {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const t = setTimeout(() => setMessage(""), 2200);
+    return () => clearTimeout(t);
+  }, [message]);
+  return (
+    <button
+      className="studio-install"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(installCommand);
+          setMessage("Copied");
+        } catch {
+          setMessage("Select to copy");
+        }
+      }}
+      aria-label="Copy npm install swaykit"
+    >
+      <span>{installCommand}</span>
+      {message === "Copied" ? <Check size={15} /> : <Copy size={14} />}
+      <small aria-live="polite">{message}</small>
+    </button>
+  );
+}
 export default function Home() {
   const [index, setIndex] = useState(0),
     [settings, setSettings] = useState(() => featured.map((i) => i.defaults)),
@@ -30,20 +80,19 @@ export default function Home() {
   const item = featured[index],
     config = settings[index];
   const media = useMedia(item);
-  const titles: Record<string, string> = {
-    "solar-orrery": "Orbit",
-    "capsule-machine": "Pop",
-    "receipt-printer": "Print",
-    "instant-camera": "Snap",
-    "mechanical-keyboard": "Keys",
-    "retro-handheld": "Play",
-    "claw-machine": "Claw",
-    "desktop-fan": "Fan",
-    "mechanical-safe": "Safe",
-    "puzzle-cube": "Cube",
-    "photo-gallery": "Film",
-    "crt-television": "Tune",
-  };
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const reel = strip.current;
+    if (!reel) return;
+    const target = reel.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (target)
+      reel.scrollTo({
+        left: target.offsetLeft - (reel.clientWidth - target.clientWidth) / 2,
+        behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }, [index]);
   const change = (v: Config) =>
     setSettings((prev) =>
       prev.map((current, i) => (i === index ? v : current)),
@@ -52,13 +101,25 @@ export default function Home() {
     setPlaying(false);
     setAction(undefined);
     setControls(false);
-    setIndex((index + direction + featured.length) % featured.length);
+    const next = (index + direction + featured.length) % featured.length;
+    setIndex(next);
+    window.history.replaceState(null, "", "#" + featured[next].slug);
   }
   useEffect(() => {
-    const target = featured.findIndex(
-      (entry) => "#" + entry.slug === location.hash,
-    );
-    if (target >= 0) setIndex(target);
+    function sync() {
+      const target = featured.findIndex(
+        (entry) => "#" + entry.slug === location.hash,
+      );
+      if (target >= 0) {
+        setIndex(target);
+        setControls(false);
+        setPlaying(false);
+        setAction(undefined);
+      }
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, []);
   useEffect(() => {
     if (!controls) return;
@@ -77,13 +138,23 @@ export default function Home() {
       <main id="main">
         <section
           id={item.slug}
-          className="showcase"
+          className="showcase edition"
           aria-label="Featured 3D components"
         >
+          <h1 className="imprint">
+            <span>swaykit</span>
+          </h1>
+          {item.slug === "capsule-machine" && (
+            <div className="studio-intro">
+              <div>
+                Interactive React
+                <br />
+                components.
+              </div>
+              <Install />
+            </div>
+          )}
           <div className="studio-stage" key={item.slug + resetCount}>
-            <h1 className="backtype" aria-live="polite">
-              {titles[item.slug] ?? item.name}
-            </h1>
             <img
               alt=""
               className="studio-poster"
@@ -103,18 +174,12 @@ export default function Home() {
             />
           </div>
           <div className="studio-foot">
-            <div className="instrument-switch">
-              <button
-                aria-label="Previous component"
-                onClick={() => select(-1)}
-              >
-                <ArrowLeft size={18} />
-              </button>
+            <div className="now-playing" aria-live="polite">
               <label className="studio-picker">
-                <span className="mono">
-                  {String(index + 1).padStart(2, "0")}{" "}
-                  <span>/ {String(featured.length).padStart(2, "0")}</span>
+                <span className="track-count">
+                  {String(index + 1).padStart(2, "0")} / {featured.length}
                 </span>
+                <strong>{item.name}</strong>
                 <ChevronDown size={14} aria-hidden="true" />
                 <select
                   aria-label="Choose featured element"
@@ -128,14 +193,63 @@ export default function Home() {
                   ))}
                 </select>
               </label>
+              <span className="studio-gesture">{item.hint}</span>
+            </div>
+            <div className="instrument-switch">
+              <button
+                aria-label="Previous component"
+                onClick={() => select(-1)}
+              >
+                <ArrowLeft size={18} />
+              </button>
+              <div
+                className="model-reel"
+                ref={strip}
+                role="group"
+                aria-label="Featured elements"
+                onKeyDown={(e) => {
+                  const next =
+                    e.key === "Home"
+                      ? 0
+                      : e.key === "End"
+                        ? featured.length - 1
+                        : e.key === "ArrowLeft"
+                          ? (index + featured.length - 1) % featured.length
+                          : e.key === "ArrowRight"
+                            ? (index + 1) % featured.length
+                            : null;
+                  if (next === null || e.altKey || e.ctrlKey || e.metaKey)
+                    return;
+                  e.preventDefault();
+                  select(next - index);
+                  e.currentTarget
+                    .querySelectorAll("button")
+                    [next].focus({ preventScroll: true });
+                }}
+              >
+                {featured.map((entry, i) => (
+                  <button
+                    key={entry.slug}
+                    title={entry.name}
+                    aria-label={"Show " + entry.name}
+                    aria-pressed={index === i}
+                    tabIndex={index === i ? 0 : -1}
+                    onClick={() => select(i - index)}
+                  >
+                    <img
+                      src={"/models/" + entry.slug + ".webp"}
+                      alt=""
+                      width="54"
+                      height="44"
+                      loading={i < 4 ? "eager" : "lazy"}
+                    />
+                  </button>
+                ))}
+              </div>
               <button aria-label="Next component" onClick={() => select(1)}>
                 <ArrowRight size={18} />
               </button>
             </div>
-            <span className="hint">
-              <Hand size={15} strokeWidth={1.5} />
-              {item.hint}
-            </span>
             <div className="studio-buttons">
               {item.action === "play" && (
                 <button

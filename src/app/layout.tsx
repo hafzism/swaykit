@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
+import "./showroom.css";
 export const metadata: Metadata = {
   title: "SwayKit — Interactive React components",
   description:

@@ -1,3 +1,4 @@
+import Finder from "./Finder";
 import Link from "next/link";
 import { ArrowUpRight, Bookmark } from "lucide-react";
 import { sections, type Item } from "@/lib/catalog";
@@ -49,9 +50,12 @@ export function Header({ current }: { current?: Item["category"] }) {
           <span>Saved</span>
         </Link>
       </nav>
-      <a href="https://github.com/hafzism/swaykit" className="github">
-        GitHub <ArrowUpRight size={15} />
-      </a>
+      <div className="site-tools">
+        <Finder />
+        <a href="https://github.com/hafzism/swaykit" className="github">
+          GitHub <ArrowUpRight size={15} />
+        </a>
+      </div>
     </header>
   );
 }
