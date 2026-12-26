@@ -7,6 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
+import { verifyKit } from "./verify-kit.mjs";
 import { verifyFields } from "./verify-fields.mjs";
 import { verifyTray } from "./verify-games.mjs";
 import "./verify-studio.mjs";
@@ -105,6 +106,14 @@ try {
       createElement(library[component], { name: "field", ...props }),
     ).replace(/<style>.*?<\/style>/gs, "");
   verifyFields(renderField);
+  verifyKit(renderField);
+  assert.match(
+    renderField("CartReceipt", { unitPrice: 4, quantity: 3 }),
+    /12\.00/,
+  );
+  assert.match(renderField("GiftWrap", { open: true }), /aria-expanded="true"/);
+  assert.match(renderField("BallotBox", { value: 1 }), /aria-pressed="true"/);
+  assert.doesNotMatch(renderField("CouponTear"), /STUDIO20/);
   verifyTray(await import(new URL("lib/tray-physics.js", root)));
   assert.match(
     renderField("TicketPager", { pages: 3, value: 10 }),
@@ -519,7 +528,28 @@ assert.equal(
   parseConfig(pagerItem, { pages: 2, defaultValue: 40 }).defaultValue,
   2,
 );
+const parsed = (slug, props) =>
+  parseConfig(
+    catalog.find((i) => i.slug === slug),
+    props,
+  );
+for (const slug of ["clip-trimmer", "vinyl-loop"])
+  assert.equal(parsed(slug, { from: 97, to: 1 }).to, 98);
+assert.equal(
+  parsed("product-swatch", { options: "A,, B", defaultValue: 3 }).defaultValue,
+  1,
+);
+assert.equal(
+  parsed("loyalty-book", { defaultValue: 12, goal: 8 }).defaultValue,
+  8,
+);
 for (const slug of [
+  "phone-line",
+  "domain-mail",
+  "signature-slip",
+  "post-box",
+  "token-mask",
+  "command-palette",
   "iris-password",
   "relay-code",
   "memo-pad",
