@@ -7,6 +7,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
+import { verifyFields } from "./verify-fields.mjs";
+import { verifyTray } from "./verify-games.mjs";
+import "./verify-studio.mjs";
 import { loadModule } from "./source.mjs";
 import { packageVersion, registryOrigin } from "./package.mjs";
 
@@ -101,6 +104,43 @@ try {
     renderToStaticMarkup(
       createElement(library[component], { name: "field", ...props }),
     ).replace(/<style>.*?<\/style>/gs, "");
+  verifyFields(renderField);
+  verifyTray(await import(new URL("lib/tray-physics.js", root)));
+  assert.match(
+    renderField("TicketPager", { pages: 3, value: 10 }),
+    /<b>03<\/b>/,
+  );
+  assert.match(renderField("ServiceBell", { disabled: true }), /disabled=""/);
+  assert.match(
+    renderField("RibbonSave", { saved: true }),
+    /aria-pressed="true"/,
+  );
+  assert.match(
+    renderField("MagneticDock", { value: "Photos" }),
+    /aria-label="Photos" aria-current="page"/,
+  );
+  assert.match(
+    renderField("DepartureBoard", { options: ["Old", "New"], value: "New" }),
+    /Departures, New/,
+  );
+  assert.match(renderField("CopyStamp"), /npm install swaykit/);
+  assert.match(renderField("ScratchTicket"), /Scratch or reveal/);
+  assert.equal(
+    renderField("QueueList", { options: ["One", "Two", "Two"] }).match(
+      /<li[ >]/g,
+    )?.length,
+    2,
+  );
+  assert.match(
+    renderField("FilmStrip", { images: ["a.png", "b.png"], value: 8 }),
+    /02 \/ 02/,
+  );
+  assert.match(renderField("PhotoLoupe", { zoom: 16 }), /6×/);
+  assert.match(renderField("DarkroomPrint", { value: -4 }), /-2.0 EV/);
+  assert.match(
+    renderField("SplitPrint", { vertical: true, value: 800 }),
+    /aria-orientation="vertical".*value="100"/,
+  );
   const charge = renderField("CellProgress", { label: "Upload", value: 130 });
   assert.match(charge, /role="progressbar"/);
   assert.match(charge, /aria-label="Upload"/);
@@ -461,6 +501,45 @@ assert.deepEqual(
   catalog.map((item) => item.slug),
 );
 assert.equal(new Set(catalog.map((item) => item.slug)).size, catalog.length);
+const { groups, matches } = await loadModule("src/lib/collections.ts");
+for (const [category, filters] of Object.entries(groups)) {
+  const assigned = new Set(
+    Object.values(filters).flatMap((labels) => labels.split(" ")),
+  );
+  assert.deepEqual(
+    assigned,
+    new Set(catalog.filter((i) => i.category === category).map((i) => i.slug)),
+    category,
+  );
+}
+for (const i of catalog)
+  assert.ok(matches(i, i.name) && matches(i, i.slug), i.name);
+const pagerItem = catalog.find((i) => i.slug === "ticket-pager");
+assert.equal(
+  parseConfig(pagerItem, { pages: 2, defaultValue: 40 }).defaultValue,
+  2,
+);
+for (const slug of [
+  "iris-password",
+  "relay-code",
+  "memo-pad",
+  "tag-rack",
+  "inbox-drop",
+  "rotary-telephone",
+  "label-maker",
+]) {
+  const item = catalog.find((i) => i.slug === slug);
+  const draft = {
+    query: "private-test",
+    value: "private-test",
+    files: "private-test",
+    password: "private-test",
+    digitsTyped: "private-test",
+    typed: "private-test",
+  };
+  for (const format of [installPrompt, usageCode, playgroundPath])
+    assert.ok(!format(item, draft).includes("private-test"));
+}
 const { scrambleTurns, undoTurns } = await loadModule("src/lib/cube-turns.ts");
 const scramble = scrambleTurns(50);
 const { Vector3 } = await import("three");
