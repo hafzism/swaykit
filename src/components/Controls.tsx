@@ -1,6 +1,8 @@
 import { MediaFields, useMedia } from "./Media";
 import {
   parseConfig,
+  maxSelection,
+  hasTrimRange,
   selectionOptions,
   type Item,
   type Config,
@@ -101,18 +103,22 @@ export function Controls({
             type="range"
             value={Number(config[key])}
             min={
-              key === "size" &&
-              (item.slug === "turbine-spinner" ||
-                item.slug === "hourglass-loader") &&
-              config.interactive
-                ? 44
-                : field.min
+              hasTrimRange(item.slug) && key === "to"
+                ? Number(config.from) + 1
+                : key === "size" &&
+                    (item.slug === "turbine-spinner" ||
+                      item.slug === "hourglass-loader") &&
+                    config.interactive
+                  ? 44
+                  : field.min
             }
             max={
-              item.slug === "ticket-pager" && key === "defaultValue"
-                ? Number(config.pages)
-                : item.slug === "film-strip" && key === "defaultValue"
-                  ? (media.images?.length || 3) - 1
+              hasTrimRange(item.slug) && key === "from"
+                ? Number(config.to) - 1
+                : key === "defaultValue"
+                  ? item.slug === "film-strip"
+                    ? (media.images?.length || 3) - 1
+                    : (maxSelection(item.slug, config) ?? field.max)
                   : field.max
             }
             step={

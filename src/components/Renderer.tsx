@@ -220,6 +220,214 @@ const LabelMaker = dynamic(() => import("@/registry/label-maker"), {
   ssr: false,
   loading,
 });
+const TenPin = dynamic(() => import("@/registry/ten-pin"), {
+  ssr: false,
+  loading,
+});
+const PuttCourse = dynamic(() => import("@/registry/putt-course"), {
+  ssr: false,
+  loading,
+});
+const HoopShot = dynamic(() => import("@/registry/hoop-shot"), {
+  ssr: false,
+  loading,
+});
+const TableFootball = dynamic(() => import("@/registry/table-football"), {
+  ssr: false,
+  loading,
+});
+const DartFlight = dynamic(() => import("@/registry/dart-flight"), {
+  ssr: false,
+  loading,
+});
+const GoalKeeper = dynamic(() => import("@/registry/goal-keeper"), {
+  ssr: false,
+  loading,
+});
+const MarbleJump = dynamic(() => import("@/registry/marble-jump"), {
+  ssr: false,
+  loading,
+});
+const FourLine = dynamic(() => import("@/registry/four-line"), {
+  ssr: false,
+  loading,
+});
+const TileSlide = dynamic(() => import("@/registry/tile-slide"), {
+  ssr: false,
+  loading,
+});
+const MemoryLights = dynamic(() => import("@/registry/memory-lights"), {
+  ssr: false,
+  loading,
+});
+const PairMatch = dynamic(() => import("@/registry/pair-match"), {
+  ssr: false,
+  loading,
+});
+const PegCode = dynamic(() => import("@/registry/peg-code"), {
+  ssr: false,
+  loading,
+});
+const DominoRun = dynamic(() => import("@/registry/domino-run"), {
+  ssr: false,
+  loading,
+});
+const SpinTop = dynamic(() => import("@/registry/spin-top"), {
+  ssr: false,
+  loading,
+});
+const BalanceBeam = dynamic(() => import("@/registry/balance-beam"), {
+  ssr: false,
+  loading,
+});
+const RaceCircuit = dynamic(() => import("@/registry/race-circuit"), {
+  ssr: false,
+  loading,
+});
+const MagnetFishing = dynamic(() => import("@/registry/magnet-fishing"), {
+  ssr: false,
+  loading,
+});
+const GearTrain = dynamic(() => import("@/registry/gear-train"), {
+  ssr: false,
+  loading,
+});
+const DrillPress = dynamic(() => import("@/registry/drill-press"), {
+  ssr: false,
+  loading,
+});
+const SewingMachine = dynamic(() => import("@/registry/sewing-machine"), {
+  ssr: false,
+  loading,
+});
+const HydraulicPress = dynamic(() => import("@/registry/hydraulic-press"), {
+  ssr: false,
+  loading,
+});
+const TapeMeasure = dynamic(() => import("@/registry/tape-measure"), {
+  ssr: false,
+  loading,
+});
+const PistonEngine = dynamic(() => import("@/registry/piston-engine"), {
+  ssr: false,
+  loading,
+});
+const BenchVise = dynamic(() => import("@/registry/bench-vise"), {
+  ssr: false,
+  loading,
+});
+const LabMicroscope = dynamic(() => import("@/registry/lab-microscope"), {
+  ssr: false,
+  loading,
+});
+const PrismOptics = dynamic(() => import("@/registry/prism-optics"), {
+  ssr: false,
+  loading,
+});
+const BeamBalance = dynamic(() => import("@/registry/beam-balance"), {
+  ssr: false,
+  loading,
+});
+const Observatory = dynamic(() => import("@/registry/observatory"), {
+  ssr: false,
+  loading,
+});
+const WaveScope = dynamic(() => import("@/registry/wave-scope"), {
+  ssr: false,
+  loading,
+});
+const WindTunnel = dynamic(() => import("@/registry/wind-tunnel"), {
+  ssr: false,
+  loading,
+});
+const BrassMetronome = dynamic(() => import("@/registry/brass-metronome"), {
+  ssr: false,
+  loading,
+});
+const RotaryRadio = dynamic(() => import("@/registry/rotary-radio"), {
+  ssr: false,
+  loading,
+});
+const FilmProjector = dynamic(() => import("@/registry/film-projector"), {
+  ssr: false,
+  loading,
+});
+const MorseKey = dynamic(() => import("@/registry/morse-key"), {
+  ssr: false,
+  loading,
+});
+const RubberStamp = dynamic(() => import("@/registry/rubber-stamp"), {
+  ssr: false,
+  loading,
+});
+const NumberPadlock = dynamic(() => import("@/registry/number-padlock"), {
+  ssr: false,
+  loading,
+});
+const CartReceipt = dynamic(() => import("@/registry/cart-receipt"));
+const LoyaltyBook = dynamic(() => import("@/registry/loyalty-book"));
+const CouponTear = dynamic(() => import("@/registry/coupon-tear"));
+const PricePlan = dynamic(() => import("@/registry/price-plan"));
+const ProductSwatch = dynamic(() => import("@/registry/product-swatch"));
+const ParcelRoute = dynamic(() => import("@/registry/parcel-route"));
+const GiftWrap = dynamic(() => import("@/registry/gift-wrap"));
+const ShippingMeter = dynamic(() => import("@/registry/shipping-meter"));
+const PostBox = dynamic(() => import("@/registry/post-box"));
+const ReactionTray = dynamic(() => import("@/registry/reaction-tray"));
+const BallotBox = dynamic(() => import("@/registry/ballot-box"));
+const MessageDrawer = dynamic(() => import("@/registry/message-drawer"));
+const ClipTrimmer = dynamic(() => import("@/registry/clip-trimmer"));
+const WavePlayer = dynamic(() => import("@/registry/wave-player"));
+const VinylLoop = dynamic(() => import("@/registry/vinyl-loop"));
+const CaptionCard = dynamic(() => import("@/registry/caption-card"));
+const SignatureSlip = dynamic(() => import("@/registry/signature-slip"));
+const PhoneLine = dynamic(() => import("@/registry/phone-line"));
+const DomainMail = dynamic(() => import("@/registry/domain-mail"));
+const ChoiceStamps = dynamic(() => import("@/registry/choice-stamps"));
+const SeatMap = dynamic(() => import("@/registry/seat-map"));
+const ShortcutRecorder = dynamic(() => import("@/registry/shortcut-recorder"));
+const TokenMask = dynamic(() => import("@/registry/token-mask"));
+const PriorityStack = dynamic(() => import("@/registry/priority-stack"));
+const HueField = dynamic(() => import("@/registry/hue-field"));
+const GradientCard = dynamic(() => import("@/registry/gradient-card"));
+const InkMixer = dynamic(() => import("@/registry/ink-mixer"));
+const ContrastTest = dynamic(() => import("@/registry/contrast-test"));
+const FocalPoint = dynamic(() => import("@/registry/focal-point"));
+const CornerRadius = dynamic(() => import("@/registry/corner-radius"));
+const ShadowBox = dynamic(() => import("@/registry/shadow-box"));
+const PixelTile = dynamic(() => import("@/registry/pixel-tile"));
+const DateSpan = dynamic(() => import("@/registry/date-span"));
+const WeekdayStrip = dynamic(() => import("@/registry/weekday-strip"));
+const DurationDrum = dynamic(() => import("@/registry/duration-drum"));
+const SlotPicker = dynamic(() => import("@/registry/slot-picker"));
+const BirthdayCard = dynamic(() => import("@/registry/birthday-card"));
+const MonthCarousel = dynamic(() => import("@/registry/month-carousel"));
+const FocusClock = dynamic(() => import("@/registry/focus-clock"));
+const TimeOffset = dynamic(() => import("@/registry/time-offset"));
+const FractionWheel = dynamic(() => import("@/registry/fraction-wheel"));
+const ScaleRuler = dynamic(() => import("@/registry/scale-ruler"));
+const TipSplit = dynamic(() => import("@/registry/tip-split"));
+const ExchangeBoard = dynamic(() => import("@/registry/exchange-board"));
+const ByteCounter = dynamic(() => import("@/registry/byte-counter"));
+const AspectLock = dynamic(() => import("@/registry/aspect-lock"));
+const PercentFinder = dynamic(() => import("@/registry/percent-finder"));
+const AngleSquare = dynamic(() => import("@/registry/angle-square"));
+const HourMatrix = dynamic(() => import("@/registry/hour-matrix"));
+const PriceTrace = dynamic(() => import("@/registry/price-trace"));
+const StackBars = dynamic(() => import("@/registry/stack-bars"));
+const WaterfallFlow = dynamic(() => import("@/registry/waterfall-flow"));
+const SpeedBins = dynamic(() => import("@/registry/speed-bins"));
+const ScatterPlane = dynamic(() => import("@/registry/scatter-plane"));
+const SlopeComparison = dynamic(() => import("@/registry/slope-comparison"));
+const AgePyramid = dynamic(() => import("@/registry/age-pyramid"));
+const PathCrumbs = dynamic(() => import("@/registry/path-crumbs"));
+const FileTree = dynamic(() => import("@/registry/file-tree"));
+const CommandPalette = dynamic(() => import("@/registry/command-palette"));
+const SplitPane = dynamic(() => import("@/registry/split-pane"));
+const SpeedDial = dynamic(() => import("@/registry/speed-dial"));
+const TabShelf = dynamic(() => import("@/registry/tab-shelf"));
+const SortHeader = dynamic(() => import("@/registry/sort-header"));
+const ListTransfer = dynamic(() => import("@/registry/list-transfer"));
 export default function Renderer({
   media = {},
   onCameraFile,
@@ -242,6 +450,415 @@ export default function Renderer({
       : undefined,
   };
   switch (item.slug) {
+    case "ten-pin":
+      return <TenPin {...config} {...events} />;
+    case "putt-course":
+      return <PuttCourse {...config} {...events} />;
+    case "hoop-shot":
+      return <HoopShot {...config} {...events} />;
+    case "table-football":
+      return <TableFootball {...config} {...events} />;
+    case "dart-flight":
+      return <DartFlight {...config} {...events} />;
+    case "goal-keeper":
+      return <GoalKeeper {...config} {...events} />;
+    case "marble-jump":
+      return <MarbleJump {...config} {...events} />;
+    case "four-line":
+      return <FourLine {...config} {...events} />;
+    case "tile-slide":
+      return <TileSlide {...config} {...events} />;
+    case "memory-lights":
+      return <MemoryLights {...config} {...events} />;
+    case "pair-match":
+      return <PairMatch {...config} {...events} />;
+    case "peg-code":
+      return <PegCode {...config} {...events} />;
+    case "domino-run":
+      return <DominoRun {...config} {...events} />;
+    case "spin-top":
+      return <SpinTop {...config} {...events} />;
+    case "balance-beam":
+      return <BalanceBeam {...config} {...events} />;
+    case "race-circuit":
+      return <RaceCircuit {...config} {...events} />;
+    case "magnet-fishing":
+      return <MagnetFishing {...config} {...events} />;
+    case "gear-train":
+      return <GearTrain {...config} {...events} />;
+
+    case "drill-press":
+      return <DrillPress {...config} {...events} />;
+    case "sewing-machine":
+      return <SewingMachine {...config} {...events} />;
+    case "hydraulic-press":
+      return <HydraulicPress {...config} {...events} />;
+    case "tape-measure":
+      return <TapeMeasure {...config} {...events} />;
+    case "piston-engine":
+      return <PistonEngine {...config} {...events} />;
+    case "bench-vise":
+      return <BenchVise {...config} {...events} />;
+    case "lab-microscope":
+      return <LabMicroscope {...config} {...events} />;
+    case "prism-optics":
+      return <PrismOptics {...config} {...events} />;
+    case "beam-balance":
+      return <BeamBalance {...config} {...events} />;
+    case "observatory":
+      return <Observatory {...config} {...events} />;
+    case "wave-scope":
+      return <WaveScope {...config} {...events} />;
+    case "wind-tunnel":
+      return <WindTunnel {...config} {...events} />;
+    case "brass-metronome":
+      return <BrassMetronome {...config} {...events} />;
+    case "rotary-radio":
+      return <RotaryRadio {...config} {...events} />;
+    case "film-projector":
+      return <FilmProjector {...config} {...events} />;
+    case "morse-key":
+      return <MorseKey {...config} {...events} />;
+    case "rubber-stamp":
+      return <RubberStamp {...config} {...events} />;
+    case "number-padlock":
+      return <NumberPadlock {...config} {...events} />;
+
+    case "cart-receipt":
+      return (
+        <CartReceipt
+          {...config}
+          quantity={Number(config.defaultQuantity)}
+          onQuantityChange={(defaultQuantity) =>
+            events.onChange?.({ defaultQuantity })
+          }
+        />
+      );
+    case "loyalty-book":
+      return (
+        <LoyaltyBook
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "coupon-tear":
+      return <CouponTear {...config} key={JSON.stringify(config)} />;
+    case "price-plan":
+      return (
+        <PricePlan
+          {...config}
+          yearly={Boolean(config.annual)}
+          onPeriodChange={(annual) => events.onChange?.({ annual })}
+        />
+      );
+    case "product-swatch":
+      return (
+        <ProductSwatch
+          {...config}
+          images={media.images}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "parcel-route":
+      return (
+        <ParcelRoute
+          {...config}
+          key={JSON.stringify([config.current, config.options])}
+        />
+      );
+    case "gift-wrap":
+      return (
+        <GiftWrap
+          {...config}
+          open={Boolean(config.defaultOpen)}
+          onOpenChange={(defaultOpen) => events.onChange?.({ defaultOpen })}
+        />
+      );
+    case "shipping-meter":
+      return (
+        <ShippingMeter
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "post-box":
+      return <PostBox {...config} key={JSON.stringify(config)} />;
+    case "reaction-tray":
+      return (
+        <ReactionTray
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "ballot-box":
+      return <BallotBox {...config} key={JSON.stringify(config)} />;
+    case "message-drawer":
+      return <MessageDrawer {...config} key={JSON.stringify(config)} />;
+    case "clip-trimmer":
+      return (
+        <ClipTrimmer
+          {...config}
+          videoSrc={media.videoSrc}
+          range={[Number(config.from), Number(config.to)]}
+          onRangeChange={(from, to) => events.onChange?.({ from, to })}
+        />
+      );
+    case "wave-player":
+      return (
+        <WavePlayer
+          {...config}
+          audioSrc={media.audioSrc}
+          key={JSON.stringify(config)}
+        />
+      );
+    case "vinyl-loop":
+      return (
+        <VinylLoop
+          {...config}
+          audioSrc={media.audioSrc}
+          range={[Number(config.from), Number(config.to)]}
+          onRangeChange={(from, to) => events.onChange?.({ from, to })}
+        />
+      );
+    case "caption-card":
+      return (
+        <CaptionCard
+          {...config}
+          imageSrc={media.imageSrc}
+          position={[Number(config.x), Number(config.y)]}
+          onPositionChange={(x, y) => events.onChange?.({ x, y })}
+        />
+      );
+
+    case "signature-slip":
+      return (
+        <SignatureSlip key={JSON.stringify([config.weight])} {...config} />
+      );
+    case "phone-line":
+      return <PhoneLine key={JSON.stringify([config.prefixes])} {...config} />;
+    case "domain-mail":
+      return <DomainMail key={JSON.stringify([config.domains])} {...config} />;
+    case "choice-stamps":
+      return (
+        <ChoiceStamps key={JSON.stringify([config.options])} {...config} />
+      );
+    case "seat-map":
+      return <SeatMap key={JSON.stringify([config.reserved])} {...config} />;
+    case "shortcut-recorder":
+      return (
+        <ShortcutRecorder
+          key={JSON.stringify([config.defaultValue])}
+          {...config}
+        />
+      );
+    case "token-mask":
+      return <TokenMask {...config} />;
+    case "priority-stack":
+      return (
+        <PriorityStack
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+          {...config}
+        />
+      );
+    case "hue-field":
+      return <HueField key={JSON.stringify([config.initialHue])} {...config} />;
+    case "gradient-card":
+      return (
+        <GradientCard
+          key={JSON.stringify([config.first, config.last])}
+          {...config}
+        />
+      );
+    case "ink-mixer":
+      return <InkMixer key={JSON.stringify([config.cyan])} {...config} />;
+    case "contrast-test":
+      return <ContrastTest key={JSON.stringify([config.sample])} {...config} />;
+    case "focal-point":
+      return (
+        <FocalPoint
+          key={JSON.stringify([config.scene])}
+          {...config}
+          imageSrc={media.imageSrc}
+        />
+      );
+    case "corner-radius":
+      return <CornerRadius key={JSON.stringify([config.radius])} {...config} />;
+    case "shadow-box":
+      return <ShadowBox key={JSON.stringify([config.sample])} {...config} />;
+    case "pixel-tile":
+      return <PixelTile key={JSON.stringify([config.pattern])} {...config} />;
+    case "date-span":
+      return (
+        <DateSpan
+          key={JSON.stringify([config.start, config.end])}
+          {...config}
+        />
+      );
+    case "weekday-strip":
+      return <WeekdayStrip key={JSON.stringify([config.monday])} {...config} />;
+    case "duration-drum":
+      return (
+        <DurationDrum
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+          {...config}
+        />
+      );
+    case "slot-picker":
+      return (
+        <SlotPicker
+          key={JSON.stringify([config.hour, config.interval, config.blocked])}
+          {...config}
+        />
+      );
+    case "birthday-card":
+      return <BirthdayCard key={JSON.stringify([config.latest])} {...config} />;
+    case "month-carousel":
+      return (
+        <MonthCarousel
+          key={JSON.stringify([config.defaultValue])}
+          {...config}
+        />
+      );
+    case "focus-clock":
+      return <FocusClock key={JSON.stringify([config.minutes])} {...config} />;
+    case "time-offset":
+      return <TimeOffset key={JSON.stringify([config.hours])} {...config} />;
+    case "fraction-wheel":
+      return (
+        <FractionWheel key={JSON.stringify([config.slices])} {...config} />
+      );
+    case "scale-ruler":
+      return (
+        <ScaleRuler
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+          {...config}
+        />
+      );
+    case "tip-split":
+      return (
+        <TipSplit
+          key={JSON.stringify([config.tip, config.symbol])}
+          {...config}
+        />
+      );
+    case "exchange-board":
+      return (
+        <ExchangeBoard
+          key={JSON.stringify([config.first, config.second])}
+          {...config}
+        />
+      );
+    case "byte-counter":
+      return (
+        <ByteCounter key={JSON.stringify([config.binaryUnits])} {...config} />
+      );
+    case "aspect-lock":
+      return (
+        <AspectLock
+          key={JSON.stringify([config.widthPx, config.heightPx])}
+          {...config}
+        />
+      );
+    case "percent-finder":
+      return <PercentFinder key={JSON.stringify([config.rate])} {...config} />;
+    case "angle-square":
+      return (
+        <AngleSquare
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+          {...config}
+        />
+      );
+
+    case "hour-matrix":
+      return <HourMatrix {...config} />;
+    case "price-trace":
+      return <PriceTrace {...config} />;
+    case "stack-bars":
+      return <StackBars {...config} />;
+    case "waterfall-flow":
+      return <WaterfallFlow {...config} />;
+    case "speed-bins":
+      return <SpeedBins {...config} />;
+    case "scatter-plane":
+      return <ScatterPlane {...config} />;
+    case "slope-comparison":
+      return <SlopeComparison {...config} />;
+    case "age-pyramid":
+      return <AgePyramid {...config} />;
+
+    case "path-crumbs":
+      return (
+        <PathCrumbs
+          {...config}
+          value={String(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "file-tree":
+      return (
+        <FileTree
+          {...config}
+          key={JSON.stringify([config.options, config.expanded])}
+        />
+      );
+    case "command-palette":
+      return <CommandPalette {...config} key={String(config.options)} />;
+    case "split-pane":
+      return (
+        <SplitPane
+          {...config}
+          value={Number(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "speed-dial":
+      return (
+        <SpeedDial
+          {...config}
+          key={JSON.stringify([config.options, config.defaultOpen])}
+        />
+      );
+    case "tab-shelf":
+      return (
+        <TabShelf
+          {...config}
+          key={String(config.options)}
+          value={String(config.defaultValue)}
+          onValueChange={(defaultValue) => events.onChange?.({ defaultValue })}
+        />
+      );
+    case "sort-header":
+      return (
+        <SortHeader
+          {...config}
+          value={{
+            column: String(config.defaultColumn),
+            direction: config.descending ? "descending" : "ascending",
+          }}
+          onSort={(sort) =>
+            events.onChange?.({
+              defaultColumn: sort.column,
+              descending: sort.direction === "descending",
+            })
+          }
+        />
+      );
+    case "list-transfer":
+      return (
+        <ListTransfer
+          {...config}
+          key={JSON.stringify([config.options, config.defaultValue])}
+        />
+      );
+
     case "film-slate":
       return <FilmSlate {...config} {...events} />;
     case "kitchen-timer":

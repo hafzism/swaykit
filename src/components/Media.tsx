@@ -118,6 +118,7 @@ function MediaField({
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const multiple = kind === "images";
+  const maxImages = item.slug === "product-swatch" ? 4 : 6;
   const Icon = kind === "audio" ? Music2 : kind === "video" ? Video : ImagePlus;
   const request = useRef(0);
   const latest = useRef(change);
@@ -135,9 +136,9 @@ function MediaField({
     const list = Array.from(input);
     if (item.slug === "split-print" && list.length !== 2)
       return setError("Choose two images to compare.");
-    if (list.length > (multiple ? 6 : 1))
+    if (list.length > (multiple ? maxImages : 1))
       return setError(
-        multiple ? "Choose up to six images." : "Choose one file.",
+        multiple ? `Choose up to ${maxImages} images.` : "Choose one file.",
       );
     const id = ++request.current;
     setError("");
@@ -195,7 +196,7 @@ function MediaField({
               : item.slug === "split-print"
                 ? "Add 2"
                 : multiple
-                  ? "Add 1–6"
+                  ? `Add 1–${maxImages}`
                   : "Add"}
         </span>
       </label>
