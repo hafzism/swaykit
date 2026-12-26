@@ -1,20 +1,24 @@
 import { readFile } from "node:fs/promises";
 import { notFound } from "next/navigation";
-import { catalog } from "@/lib/catalog";
+import { catalog, library } from "@/lib/catalog";
 import Playground from "@/components/Playground";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return catalog.map(({ slug }) => ({ slug }));
+  return library.map(({ slug }) => ({ slug }));
 }
 async function getItem({ params }: Props) {
   const { slug } = await params;
-  return catalog.find((item) => item.slug === slug) ?? notFound();
+  return library.find((item) => item.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
   const item = await getItem(props);
-  return { title: item.name + " Playground — SwayKit", description: item.hint };
+  return {
+    robots: catalog.includes(item) ? undefined : { index: false },
+    title: item.name + " Playground — SwayKit",
+    description: item.hint,
+  };
 }
 export default async function Page(props: Props) {
   const item = await getItem(props);

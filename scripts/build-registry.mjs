@@ -2,11 +2,11 @@ import { buildPackage } from "./package.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { loadModule, standalone } from "./source.mjs";
 
-const { catalog } = await loadModule("src/lib/catalog.ts");
-const dependencies = await buildPackage(catalog);
+const { library } = await loadModule("src/lib/catalog.ts");
+const dependencies = await buildPackage(library);
 await mkdir("public/r", { recursive: true });
 await mkdir("public/source", { recursive: true });
-for (const item of catalog) {
+for (const item of library) {
   const source = await standalone(item.slug);
   const file = item.component + ".tsx";
   const registry = {

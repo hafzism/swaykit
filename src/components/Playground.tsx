@@ -266,6 +266,9 @@ export default function Playground({
                   router.push("/components/" + e.target.value + "/")
                 }
               >
+                {!catalog.some((c) => c.slug === item.slug) && (
+                  <option value={item.slug}>{item.name}</option>
+                )}
                 {sections.map((section) => (
                   <optgroup key={section.category} label={section.name}>
                     {catalog

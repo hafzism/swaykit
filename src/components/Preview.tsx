@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import {
-  catalog,
+  library,
   parseConfig,
   type Item,
   type Config,
@@ -34,7 +34,7 @@ export default function Preview() {
         return;
       }
       if (data?.type !== "swaykit:config") return;
-      const item = catalog.find((i) => i.slug === data.slug);
+      const item = library.find((i) => i.slug === data.slug);
       if (!item) return;
       // A reset remounts the scene. Never replay the previous transport command.
       setAction(undefined);

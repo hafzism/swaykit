@@ -1,4 +1,4 @@
-import { catalog, parseConfig, type Config, type Item } from "./catalog";
+import { library, parseConfig, type Config, type Item } from "./catalog";
 type Saved = {
   id: string;
   name: string;
@@ -11,7 +11,7 @@ export function savedItems(): Saved[] {
   const records: unknown = JSON.parse(localStorage.getItem(store) ?? "[]");
   if (!Array.isArray(records)) return [];
   return records.flatMap((row) => {
-    const item = catalog.find((i) => i.slug === row?.slug);
+    const item = library.find((i) => i.slug === row?.slug);
     if (
       !item ||
       typeof row?.id !== "string" ||

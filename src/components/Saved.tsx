@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Bookmark, X, Trash2 } from "lucide-react";
-import { catalog, playgroundPath, type Config, type Item } from "@/lib/catalog";
+import { library, playgroundPath, type Config, type Item } from "@/lib/catalog";
 import { removeItem, saveItem, savedItems } from "@/lib/saved";
 import { Specimen } from "./Catalog";
 
@@ -164,7 +164,7 @@ export function SavedCollection() {
       )}
       <div className="specimen-grid">
         {rows.map((record) => {
-          const item = catalog.find((i) => i.slug === record.slug)!;
+          const item = library.find((i) => i.slug === record.slug)!;
           return (
             <div key={record.id} className="saved-item">
               <Specimen

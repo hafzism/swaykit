@@ -118,7 +118,10 @@ function MediaField({
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const multiple = kind === "images";
-  const maxImages = item.slug === "product-swatch" ? 4 : 6;
+  const maxImages = ["product-swatch", "contact-sheet"].includes(item.slug)
+    ? 4
+    : 6;
+  const pair = ["split-print", "exposure-blend"].includes(item.slug);
   const Icon = kind === "audio" ? Music2 : kind === "video" ? Video : ImagePlus;
   const request = useRef(0);
   const latest = useRef(change);
@@ -134,8 +137,12 @@ function MediaField({
   async function choose(input: FileList | null) {
     if (!input?.length || busy) return;
     const list = Array.from(input);
-    if (item.slug === "split-print" && list.length !== 2)
-      return setError("Choose two images to compare.");
+    if (pair && list.length !== 2)
+      return setError(
+        item.slug === "exposure-blend"
+          ? "Choose two images to blend."
+          : "Choose two images to compare.",
+      );
     if (list.length > (multiple ? maxImages : 1))
       return setError(
         multiple ? `Choose up to ${maxImages} images.` : "Choose one file.",
@@ -193,7 +200,7 @@ function MediaField({
             ? "Opening…"
             : files.length
               ? "Replace"
-              : item.slug === "split-print"
+              : pair
                 ? "Add 2"
                 : multiple
                   ? `Add 1–${maxImages}`
