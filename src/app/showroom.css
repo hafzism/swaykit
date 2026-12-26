@@ -581,3 +581,95 @@
   min-height: 248px;
   background: linear-gradient(142deg, #efefeb, #d7d7d2);
 }
+
+.specimen-stage:is(
+  .cart-receipt,
+  .loyalty-book,
+  .coupon-tear,
+  .price-plan,
+  .product-swatch,
+  .parcel-route,
+  .gift-wrap,
+  .shipping-meter,
+  .post-box,
+  .reaction-tray,
+  .ballot-box,
+  .message-drawer,
+  .clip-trimmer,
+  .wave-player,
+  .vinyl-loop,
+  .caption-card
+) {
+  min-height: 266px;
+  padding-inline: 6%;
+  background: linear-gradient(142deg, #efefeb, #d7d7d2);
+}
+
+.specimen-stage:is(
+  .signature-slip,
+  .phone-line,
+  .domain-mail,
+  .choice-stamps,
+  .seat-map,
+  .shortcut-recorder,
+  .token-mask,
+  .priority-stack,
+  .hue-field,
+  .gradient-card,
+  .ink-mixer,
+  .contrast-test,
+  .focal-point,
+  .corner-radius,
+  .shadow-box,
+  .pixel-tile,
+  .date-span,
+  .weekday-strip,
+  .duration-drum,
+  .slot-picker,
+  .birthday-card,
+  .month-carousel,
+  .focus-clock,
+  .time-offset,
+  .fraction-wheel,
+  .scale-ruler,
+  .tip-split,
+  .exchange-board,
+  .byte-counter,
+  .aspect-lock,
+  .percent-finder,
+  .angle-square
+) {
+  min-height: 266px;
+  padding-inline: 6%;
+  background: linear-gradient(142deg, #efefeb, #d7d7d2);
+}
+
+.specimen-stage:is(
+  .hour-matrix,
+  .price-trace,
+  .stack-bars,
+  .waterfall-flow,
+  .speed-bins,
+  .scatter-plane,
+  .slope-comparison,
+  .age-pyramid
+) {
+  min-height: 266px;
+  padding-inline: 6%;
+  background: linear-gradient(142deg, #efefeb, #d7d7d2);
+}
+
+.specimen-stage:is(
+  .path-crumbs,
+  .file-tree,
+  .command-palette,
+  .split-pane,
+  .speed-dial,
+  .tab-shelf,
+  .sort-header,
+  .list-transfer
+) {
+  min-height: 266px;
+  padding-inline: 6%;
+  background: linear-gradient(142deg, #efefeb, #d7d7d2);
+}

@@ -28,13 +28,18 @@ import { Collection } from "./Catalog";
 const order = [
   "capsule-machine",
   "film-slate",
+  "lab-microscope",
   "mechanical-keyboard",
+  "ten-pin",
   "kitchen-timer",
   "crt-television",
+  "sewing-machine",
   "air-hockey",
   "instant-camera",
   "newton-cradle",
+  "magnet-fishing",
   "solar-orrery",
+  "wind-tunnel",
   "drafting-compass",
   "roll-alley",
 ];
