@@ -1,6 +1,6 @@
 # SwayKit
 
-**100 interactive React components** · [38 3D elements](#3d-elements) · [62 UI components](#ui-components)
+**200 interactive React components** · [74 3D elements](#3d-elements) · [126 UI components](#ui-components) · [616 presets](#scene-and-presets)
 
 [Live showcase](https://swaykit.vercel.app/) · [Playground](https://swaykit.vercel.app/components/pipe-chart/) · [Docs](https://swaykit.vercel.app/docs/) · [Run locally](#getting-started) · [Deploy](#deploy-to-vercel)
 
@@ -47,6 +47,42 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 
 | Component | Try it |
 | --- | --- |
+| [Drill Press](src/registry/drill-press.tsx) | Lower the bit with the lever. Slide the block to drill again. |
+| [Sewing Machine](src/registry/sewing-machine.tsx) | Hold to stitch or turn the handwheel. Tap the reel to change thread. |
+| [Hydraulic Press](src/registry/hydraulic-press.tsx) | Hold the crossbar to squeeze a sample. Tap to swap shapes. |
+| [Bench Vise](src/registry/bench-vise.tsx) | Turn the handle to close the jaws and tap the base to swivel. |
+| [Tape Measure](src/registry/tape-measure.tsx) | Pull the hook, lock the tape and tap the case to rewind. |
+| [Piston Engine](src/registry/piston-engine.tsx) | Spin the flywheel and let the pistons coast to a stop. |
+| [Gear Train](src/registry/gear-train.tsx) | Spin a wheel and tap the clutch to disengage the gold gear. |
+| [Lab Microscope](src/registry/lab-microscope.tsx) | Dial in the focus, then tap the slide to swap specimens. |
+| [Prism Optics](src/registry/prism-optics.tsx) | Move the prism through the beam to spread the spectrum. |
+| [Beam Balance](src/registry/beam-balance.tsx) | Tap a pan to add a weight or swipe down to remove one. |
+| [Observatory](src/registry/observatory.tsx) | Aim the telescope and tap the eyepiece to zoom. |
+| [Wave Scope](src/registry/wave-scope.tsx) | Drag to reshape the trace and tap the screen to freeze it. |
+| [Wind Tunnel](src/registry/wind-tunnel.tsx) | Turn on the fan and tilt the wing to redirect the airflow. |
+| [Brass Metronome](src/registry/brass-metronome.tsx) | Slide the weight to set the tempo. Tap to start or pause. |
+| [Rotary Radio](src/registry/rotary-radio.tsx) | Tune by hand or choose a preset and extend the aerial. |
+| [Film Projector](src/registry/film-projector.tsx) | Turn the reels and tap to roll the film. |
+| [Morse Key](src/registry/morse-key.tsx) | Tap for a dot or hold for a dash. Pause between letters. |
+| [Rubber Stamp](src/registry/rubber-stamp.tsx) | Move the handle to stamp a print. Tap the paper to clear it. |
+| [Number Padlock](src/registry/number-padlock.tsx) | Match the digits on the brass plate and pull the shackle. |
+| [Ten Pin](src/registry/ten-pin.tsx) | Slide to aim and release to bowl. Clear the rack in two rolls. |
+| [Putt Course](src/registry/putt-course.tsx) | Pull back from the ball to bank a putt off the rails. |
+| [Hoop Shot](src/registry/hoop-shot.tsx) | Aim, hold to build power and release to shoot. |
+| [Table Football](src/registry/table-football.tsx) | Slide a red row into position and release to kick. |
+| [Dart Flight](src/registry/dart-flight.tsx) | Drag the sight and release to throw three darts per turn. |
+| [Goal Keeper](src/registry/goal-keeper.tsx) | Move the gloves across the goal to save five penalties. |
+| [Race Circuit](src/registry/race-circuit.tsx) | Hold to accelerate and ease off in the bends over three laps. |
+| [Marble Jump](src/registry/marble-jump.tsx) | Jump a marble over its neighbour into an empty hole. |
+| [Four Line](src/registry/four-line.tsx) | Take turns dropping counters to make a line of four. |
+| [Tile Slide](src/registry/tile-slide.tsx) | Slide numbered tiles into the gap to put them in order. |
+| [Memory Lights](src/registry/memory-lights.tsx) | Watch the pads light up and repeat the sequence. |
+| [Pair Match](src/registry/pair-match.tsx) | Flip two tiles at a time to find eight pairs. |
+| [Peg Code](src/registry/peg-code.tsx) | Guess the colour sequence using the gold and white clues. |
+| [Domino Run](src/registry/domino-run.tsx) | Tip a domino to start a cascade. Tap the tray to rebuild. |
+| [Spin Top](src/registry/spin-top.tsx) | Flick the striped top and hold it to brake. |
+| [Balance Beam](src/registry/balance-beam.tsx) | Tilt the bar to keep the ball between the stops. |
+| [Magnet Fishing](src/registry/magnet-fishing.tsx) | Lower the magnet onto a fish and lift to reel it in. |
 | [Film Slate](src/registry/film-slate.tsx) | Lift the clapper and release it to mark a take. |
 | [Kitchen Timer](src/registry/kitchen-timer.tsx) | Wind the dial, press the centre to pause and tap the top to reset. |
 | [Drafting Compass](src/registry/drafting-compass.tsx) | Spin the compass to draw, then tap the paper to start again. |
@@ -92,6 +128,70 @@ npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
 
 | Component | Try it |
 | --- | --- |
+| [Path Crumbs](src/registry/path-crumbs.tsx) | Jump to a parent folder in the current path. |
+| [File Tree](src/registry/file-tree.tsx) | Expand folders to find and select a file. |
+| [Command Palette](src/registry/command-palette.tsx) | Search for an action and press Enter to run it. |
+| [Split Pane](src/registry/split-pane.tsx) | Resize the panes with the handle or arrow keys. |
+| [Speed Dial](src/registry/speed-dial.tsx) | Tap the plus key and choose a shortcut. |
+| [Tab Shelf](src/registry/tab-shelf.tsx) | Switch tabs, close one and restore the last closed tab. |
+| [Sort Header](src/registry/sort-header.tsx) | Pick a column and tap again to reverse the sort order. |
+| [List Transfer](src/registry/list-transfer.tsx) | Tap an item to send it to the opposite list. |
+| [Signature Slip](src/registry/signature-slip.tsx) | Sign on the paper or type a name. Undo individual strokes. |
+| [Phone Line](src/registry/phone-line.tsx) | Choose a dialling code and enter a local number. |
+| [Domain Mail](src/registry/domain-mail.tsx) | Type a username and complete the address with a suggested domain. |
+| [Choice Stamps](src/registry/choice-stamps.tsx) | Stamp one or more interests and tap again to deselect. |
+| [Seat Map](src/registry/seat-map.tsx) | Choose an available seat facing the screen. |
+| [Shortcut Recorder](src/registry/shortcut-recorder.tsx) | Record a key combination or tap the modifiers on a phone. |
+| [Token Mask](src/registry/token-mask.tsx) | Hold the eye to reveal a sample token. Release to mask it. |
+| [Priority Stack](src/registry/priority-stack.tsx) | Press a stepped key to set the priority. |
+| [Date Span](src/registry/date-span.tsx) | Pick arrival and departure dates to count nights. |
+| [Weekday Strip](src/registry/weekday-strip.tsx) | Select individual days or the whole working week. |
+| [Duration Drum](src/registry/duration-drum.tsx) | Step through hours, minutes and seconds on three counters. |
+| [Slot Picker](src/registry/slot-picker.tsx) | Choose an appointment from the open time slots. |
+| [Birthday Card](src/registry/birthday-card.tsx) | Set a birth date and see the day adjust for shorter months. |
+| [Month Carousel](src/registry/month-carousel.tsx) | Step through months across the end of the year. |
+| [Focus Clock](src/registry/focus-clock.tsx) | Start a timed session, pause it or reset the dial. |
+| [Time Offset](src/registry/time-offset.tsx) | Shift a time by a fixed number of hours and check the day. |
+| [Hue Field](src/registry/hue-field.tsx) | Slide to pick a hue and drag to set saturation and brightness. |
+| [Gradient Card](src/registry/gradient-card.tsx) | Choose two colours and rotate the gradient. |
+| [Ink Mixer](src/registry/ink-mixer.tsx) | Adjust the four CMYK ink levels to mix a print colour. |
+| [Contrast Test](src/registry/contrast-test.tsx) | Compare the contrast ratio of two colours. |
+| [Focal Point](src/registry/focal-point.tsx) | Drag the target to mark the subject in your photo. |
+| [Corner Radius](src/registry/corner-radius.tsx) | Shape each corner separately or link all four. |
+| [Shadow Box](src/registry/shadow-box.tsx) | Move the light and soften the edge of the shadow. |
+| [Pixel Tile](src/registry/pixel-tile.tsx) | Paint, erase or invert pixels on an eight-by-eight grid. |
+| [Fraction Wheel](src/registry/fraction-wheel.tsx) | Select a slice and change the number of equal parts. |
+| [Scale Ruler](src/registry/scale-ruler.tsx) | Slide along a scale drawing to read the length in metres. |
+| [Tip Split](src/registry/tip-split.tsx) | Set a tip and divide the bill between guests. |
+| [Exchange Board](src/registry/exchange-board.tsx) | Enter your own exchange rate and reverse the conversion. |
+| [Byte Counter](src/registry/byte-counter.tsx) | Compare a file size in decimal and binary units. |
+| [Aspect Lock](src/registry/aspect-lock.tsx) | Lock the proportions, resize and rotate the canvas. |
+| [Percent Finder](src/registry/percent-finder.tsx) | Calculate a share, increase or decrease by percentage. |
+| [Angle Square](src/registry/angle-square.tsx) | Drag along the arc to read an angle in degrees or radians. |
+| [Hour Matrix](src/registry/hour-matrix.tsx) | Slide over the two rows to inspect intensity by hour. |
+| [Price Trace](src/registry/price-trace.tsx) | Scrub the line to compare a price with the opening value. |
+| [Stack Bars](src/registry/stack-bars.tsx) | Select a column to see both values and their sum. |
+| [Waterfall Flow](src/registry/waterfall-flow.tsx) | Follow each gain or loss through the running total. |
+| [Speed Bins](src/registry/speed-bins.tsx) | Scrub the histogram to count samples in each speed range. |
+| [Scatter Plane](src/registry/scatter-plane.tsx) | Point to a dot to read its coordinates. |
+| [Slope Comparison](src/registry/slope-comparison.tsx) | Trace a line to compare the before and after values. |
+| [Age Pyramid](src/registry/age-pyramid.tsx) | Drag up or down to compare groups by age band. |
+| [Cart Receipt](src/registry/cart-receipt.tsx) | Change the quantity and send the subtotal to checkout. |
+| [Loyalty Book](src/registry/loyalty-book.tsx) | Collect a stamp or undo the last punch. |
+| [Coupon Tear](src/registry/coupon-tear.tsx) | Tear off the perforated stub to reveal an offer code. |
+| [Price Plan](src/registry/price-plan.tsx) | Switch billing periods to compare totals and savings. |
+| [Product Swatch](src/registry/product-swatch.tsx) | Choose a finish to update the product preview. |
+| [Parcel Route](src/registry/parcel-route.tsx) | Inspect each stop along the delivery route. |
+| [Gift Wrap](src/registry/gift-wrap.tsx) | Open the parcel to read the card and retie the ribbon. |
+| [Shipping Meter](src/registry/shipping-meter.tsx) | Adjust the basket total to see how close you are to free shipping. |
+| [Post Box](src/registry/post-box.tsx) | Write a note and send it with the arrow or Ctrl + Enter. |
+| [Reaction Tray](src/registry/reaction-tray.tsx) | Choose a reaction and tap again to remove it. |
+| [Ballot Box](src/registry/ballot-box.tsx) | Vote to see the results or retract your vote to choose again. |
+| [Message Drawer](src/registry/message-drawer.tsx) | Slide the envelope left to reveal the archive action. |
+| [Clip Trimmer](src/registry/clip-trimmer.tsx) | Mark the start and end of a video clip, then play the selection. |
+| [Wave Player](src/registry/wave-player.tsx) | Play your recording and scrub through its waveform. |
+| [Vinyl Loop](src/registry/vinyl-loop.tsx) | Choose a passage of a recording to play on repeat. |
+| [Caption Card](src/registry/caption-card.tsx) | Drag a caption over your photo or nudge it with the arrow keys. |
 | [Pigment Deck](src/registry/pigment-deck.tsx) | Pick a swatch or tap the colour chip to mix your own. |
 | [Axis Pad](src/registry/axis-pad.tsx) | Drag the joystick to set two coordinates. Press the target to centre it. |
 | [Inbox Drop](src/registry/inbox-drop.tsx) | Drop files on the folder or tap it to browse. |
@@ -286,10 +386,12 @@ Use **Save** to add named presets to a collection in this browser. The last save
 
 Pick or drop files in **Controls**. SwayKit previews them in the current tab without uploading them.
 
-- **Images** — Compare two photos in Split Print or browse up to six in Film Strip and Photo Gallery. Try one image in Photo Loupe, Darkroom Print or Instant Camera. You can also customise the printer, TV, pass, capsule machine, claw machine, safe and both cards. Each image can be up to 16 MB and 48 megapixels.
-- **Audio and video** — Load a track into Loop or play a video on CRT Television's second channel. Each file can be up to 100 MB. Playback depends on browser codec support.
+- **Images** — Compare two photos in Split Print or browse up to six in Film Strip and Photo Gallery. Pair photos with finishes in Product Swatch, mark a subject in Focal Point or add text in Caption Card. Other image previews include Photo Loupe, Darkroom Print and Instant Camera. Each image can be up to 16 MB and 48 megapixels.
+- **Audio and video** — Load a track into Wave Player, Vinyl Loop or Loop. Select part of a video in Clip Trimmer or play it on CRT Television’s second channel. Each file can be up to 100 MB. Playback depends on browser codec support.
 
-Reset or reload to release the files. Presets and share links include the settings you enter in Controls, so keep personal information out of labels, notes and sample values. Copied examples use replaceable asset paths. Use same-origin assets or enable cross-origin access for canvas textures.
+Reset or reload to release the files. Local files stay out of presets, links and prompts. Use sample data in **Controls** because shared settings and prompts can include your labels, notes and default values.
+
+Copied examples use placeholder paths. For canvas textures, replace them with same-origin assets or enable cross-origin access.
 
 ```tsx
 import PhotoGallery from "swaykit/photo-gallery";
