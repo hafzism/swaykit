@@ -483,8 +483,8 @@
   }
   .edition {
     --model-top: 5px;
-    --dock: 74px;
-    min-height: 316px;
+    --dock: clamp(60px, 19svh, 74px);
+    min-height: 260px;
   }
   .edition .studio-intro,
   .studio-gesture {
