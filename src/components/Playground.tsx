@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   SlidersHorizontal,
@@ -58,7 +58,7 @@ export default function Playground({
   const [replay, setReplay] = useState(0),
     [playing, setPlaying] = useState(false);
 
-  const [config, setConfig] = useState<Config>({ ...defaults }),
+  const [settings, setConfig] = useState<Config>({ ...defaults }),
     [tab, setTab] = useState<Tab>("Usage"),
     [theme, setTheme] = useState("light"),
     [device, setDevice] = useState("desktop"),
@@ -66,6 +66,15 @@ export default function Playground({
     [notice, setNotice] = useState(""),
     [copied, setCopied] = useState(false),
     [saved, setSaved] = useState(false);
+  // A saved strip can refer to local frames that aren't present after a reload.
+  const lastFrame = (media.values.images?.length || 3) - 1;
+  const config = useMemo(
+    () =>
+      item.slug === "film-strip" && Number(settings.defaultValue) > lastFrame
+        ? { ...settings, defaultValue: lastFrame }
+        : settings,
+    [settings, item.slug, lastFrame],
+  );
   const frame = useRef<HTMLIFrameElement>(null),
     shell = useRef<HTMLDivElement>(null),
     noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);

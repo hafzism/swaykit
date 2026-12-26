@@ -133,6 +133,8 @@ function MediaField({
   async function choose(input: FileList | null) {
     if (!input?.length || busy) return;
     const list = Array.from(input);
+    if (item.slug === "split-print" && list.length !== 2)
+      return setError("Choose two images to compare.");
     if (list.length > (multiple ? 6 : 1))
       return setError(
         multiple ? "Choose up to six images." : "Choose one file.",
@@ -153,6 +155,7 @@ function MediaField({
       if (item.slug === "credit-card" || item.slug === "foil-card")
         patch.defaultFlipped = false;
       if (item.slug === "swing-pass") patch.back = false;
+      if (item.slug === "film-strip") patch.defaultValue = 0;
       if (item.slug === "loop-deck") patch.sound = true;
       if (Object.keys(patch).length) latest.current(patch);
     } catch (e) {
@@ -189,9 +192,11 @@ function MediaField({
             ? "Opening…"
             : files.length
               ? "Replace"
-              : multiple
-                ? "Add 1–6"
-                : "Add"}
+              : item.slug === "split-print"
+                ? "Add 2"
+                : multiple
+                  ? "Add 1–6"
+                  : "Add"}
         </span>
       </label>
       {!!files.length && (
@@ -207,6 +212,8 @@ function MediaField({
             aria-label={"Remove " + label}
             onClick={() => {
               replace(key, []);
+              if (item.slug === "film-strip")
+                latest.current({ defaultValue: 0 });
               setError("");
             }}
           >

@@ -1,4 +1,4 @@
-import { MediaFields } from "./Media";
+import { MediaFields, useMedia } from "./Media";
 import {
   parseConfig,
   selectionOptions,
@@ -23,6 +23,7 @@ export function Controls({
   playing: boolean;
   command: (action: string) => void;
 }) {
+  const { values: media } = useMedia(item);
   function update(key: string, value: Config[string]) {
     const next = { ...config, [key]: value };
     if (item.slug === "range-slider" && key === "defaultHigh")
@@ -107,7 +108,13 @@ export function Controls({
                 ? 44
                 : field.min
             }
-            max={field.max}
+            max={
+              item.slug === "ticket-pager" && key === "defaultValue"
+                ? Number(config.pages)
+                : item.slug === "film-strip" && key === "defaultValue"
+                  ? (media.images?.length || 3) - 1
+                  : field.max
+            }
             step={
               key === "defaultValue" && item.slug === "marquee-rating"
                 ? Number(config.step)
@@ -193,7 +200,9 @@ export function Controls({
           ) : item.action === "swing" ? (
             <button onClick={() => command("swing")}>Swing</button>
           ) : item.action === "restart" ? (
-            <button onClick={() => command("restart")}>Restart maze</button>
+            <button onClick={() => command("restart")}>
+              {item.slug === "tilt-maze" ? "Restart maze" : "Restart"}
+            </button>
           ) : null}
           {item.slug === "loop-deck" && (
             <button onClick={() => command("cue")}>Cue</button>
