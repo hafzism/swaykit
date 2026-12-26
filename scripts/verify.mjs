@@ -37,6 +37,7 @@ assert.equal(registryOrigin({}), "http://localhost:3001");
 
 const {
   catalog,
+  library,
   mediaExamples,
   parseConfig,
   usageCode,
@@ -75,7 +76,7 @@ const declarations = execFileSync("tar", ["-xOzf", "-", "package/index.d.ts"], {
 });
 assert.equal(
   declarations,
-  catalog
+  library
     .map(
       ({ component, slug }) =>
         `export { default as ${component} } from "./registry/${slug}.js";\n`,
@@ -93,20 +94,41 @@ const unpacked = await mkdtemp("./.verify-package-");
 try {
   execFileSync("tar", ["-xzf", "-", "-C", unpacked], { input: archive });
   const root = pathToFileURL(unpacked + "/package/");
-  const library = await import(new URL(packed.exports["."].default, root));
-  for (const { slug, component } of catalog) {
+  const installed = await import(new URL(packed.exports["."].default, root));
+  for (const { slug, component } of library) {
     const entry = await import(
       new URL(packed.exports["./" + slug].default, root)
     );
     assert.ok(entry.default, slug);
-    assert.equal(library[component], entry.default, slug);
+    assert.equal(installed[component], entry.default, slug);
   }
   const renderField = (component, props = {}) =>
     renderToStaticMarkup(
-      createElement(library[component], { name: "field", ...props }),
+      createElement(installed[component], { name: "field", ...props }),
     ).replace(/<style>.*?<\/style>/gs, "");
   verifyFields(renderField);
   verifyKit(renderField);
+  assert.match(
+    renderField("BoardingPass", { value: 1 }),
+    /aria-pressed="true"/,
+  );
+  assert.match(renderField("CoffeeDose", { value: 15, ratio: 14 }), /210g/);
+  assert.match(
+    renderField("MapPin", { value: 3042 }),
+    /aria-valuetext="42, 30"/,
+  );
+  assert.match(renderField("PlateLoader"), /Add two/);
+  assert.match(renderField("TaskPad"), /Clear checked tasks/);
+  assert.match(renderField("IntervalCoach"), /role="status"/);
+  assert.equal(
+    (
+      renderField("ContactSheet", { value: 13 }).match(
+        /aria-pressed="true"/g,
+      ) ?? []
+    ).length,
+    3,
+  );
+  assert.match(renderField("ExpenseSplit", { value: 7, total: 10 }), /3\.34/);
   assert.match(
     renderField("CartReceipt", { unitPrice: 4, quantity: 3 }),
     /12\.00/,
@@ -507,10 +529,11 @@ assert.equal(
 const sizes = JSON.parse(await readFile("public/npm/sizes.json", "utf8"));
 assert.deepEqual(
   Object.keys(sizes),
-  catalog.map((item) => item.slug),
+  library.map((item) => item.slug),
 );
 assert.equal(new Set(catalog.map((item) => item.slug)).size, catalog.length);
-const { groups, matches } = await loadModule("src/lib/collections.ts");
+const { groups, matches, initialBrowse, readBrowse, writeBrowse, browseItems } =
+  await loadModule("src/lib/collections.ts");
 for (const [category, filters] of Object.entries(groups)) {
   const assigned = new Set(
     Object.values(filters).flatMap((labels) => labels.split(" ")),
@@ -523,6 +546,43 @@ for (const [category, filters] of Object.entries(groups)) {
 }
 for (const i of catalog)
   assert.ok(matches(i, i.name) && matches(i, i.slug), i.name);
+// Old public imports survive curation. Legacy items are never suggested.
+const retired = library.filter((i) => !catalog.includes(i));
+assert.ok(retired.some((i) => i.slug === "token-mask"));
+assert.ok(retired.every((i) => !featured.includes(i)));
+const uiItems = catalog.filter((i) => i.category === "UI");
+const params = new URLSearchParams(
+  "group=Photography&group=Travel&group=Travel&group=not-real&feature=Photo&feature=unknown&order=A%E2%80%93Z&view=list&show=new",
+);
+const filter = readBrowse(params, "UI");
+assert.deepEqual(filter.groups.sort(), ["Photography", "Travel"]);
+assert.deepEqual(filter.features, ["Photo"]);
+const selected = browseItems(uiItems, filter, new Set());
+assert.ok(
+  selected.some((i) => i.slug === "map-pin") &&
+    selected.some((i) => i.slug === "contact-sheet"),
+);
+assert.ok(selected.every((i) => i.fresh && i.media?.length));
+assert.deepEqual(
+  selected,
+  [...selected].sort((a, b) => a.name.localeCompare(b.name, "en")),
+);
+writeBrowse(params, initialBrowse);
+assert.equal(params.size, 0);
+writeBrowse(params, filter);
+const loaded = readBrowse(params, "UI");
+assert.deepEqual(browseItems(uiItems, loaded, new Set()), selected);
+assert.deepEqual(
+  browseItems(
+    uiItems,
+    { ...initialBrowse, scope: "saved" },
+    new Set(["map-pin", "token-mask"]),
+  ).map((i) => i.slug),
+  ["map-pin"],
+);
+console.log(
+  "Verified catalog filters, restored URLs and hidden legacy entries.",
+);
 const pagerItem = catalog.find((i) => i.slug === "ticket-pager");
 assert.equal(
   parseConfig(pagerItem, { pages: 2, defaultValue: 40 }).defaultValue,
@@ -544,6 +604,12 @@ assert.equal(
   8,
 );
 for (const slug of [
+  "typewriter",
+  "request-builder",
+  "csv-preview",
+  "json-inspector",
+  "cell-editor",
+  "case-converter",
   "phone-line",
   "domain-mail",
   "signature-slip",
@@ -558,7 +624,7 @@ for (const slug of [
   "rotary-telephone",
   "label-maker",
 ]) {
-  const item = catalog.find((i) => i.slug === slug);
+  const item = library.find((i) => i.slug === slug);
   const draft = {
     query: "private-test",
     value: "private-test",
@@ -604,7 +670,7 @@ console.log(
   "Verified cube move inversion, handheld pause, cartridge swap and scoring.",
 );
 const files = new Map();
-for (const item of catalog) {
+for (const item of library) {
   const source = await readFile(
     "public/source/" + item.component + ".tsx",
     "utf8",
