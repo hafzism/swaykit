@@ -18,84 +18,54 @@ export default function Page() {
         </div>
         <div className="docs-layout">
           <nav aria-label="Playgrounds" className="docs-nav">
-            {sections.map((section) => (
-              <div key={section.category}>
-                <Link href={section.path}>
-                  <strong>{section.name}</strong>
-                </Link>
-                {catalog
-                  .filter((item) => item.category === section.category)
-                  .map((item) => (
-                    <Link key={item.slug} href={playgroundPath(item)}>
-                      {item.name} ↗
+            {sections.map((section) => {
+              const entries = catalog.filter(
+                (i) => i.category === section.category,
+              );
+              return (
+                <details key={section.category}>
+                  <summary>
+                    {section.name} <small>{entries.length}</small>
+                  </summary>
+                  <div>
+                    <Link href={section.path}>
+                      <strong>View all ↗</strong>
                     </Link>
-                  ))}
-              </div>
-            ))}
+                    {entries.map((item) => (
+                      <Link
+                        prefetch={false}
+                        key={item.slug}
+                        href={playgroundPath(item)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
           </nav>
           <article className="docs-article">
             <section>
               <h2>Try it</h2>
               <p>
-                Play with a <Link href="/components/">3D element</Link> or tap a{" "}
-                <Link href="/ui/">UI component</Link>. Select its name to
-                customise it. Use <strong>Save</strong> to name a preset and
-                choose a collection. Find it in{" "}
-                <Link href="/saved/">Saved</Link> on this browser. Share copies
-                a link with your settings.
+                Press <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> to search the library.
+                Select a name in
+                <Link href="/components/"> 3D Elements</Link> or{" "}
+                <Link href="/ui/">UI Components</Link> to open the playground.
               </p>
               <p>
-                Hold the <Link href="/components/cell-progress/">bolt</Link> to
-                charge, flip the{" "}
-                <Link href="/components/hourglass-loader/">hourglass</Link> or
-                flick the{" "}
-                <Link href="/components/turbine-spinner/">turbine</Link>. Slide
-                across the <Link href="/components/marquee-rating/">stars</Link>{" "}
-                to rate or drag the{" "}
-                <Link href="/components/transit-steps/">train</Link> to a step.
+                Pull the plunger on the{" "}
+                <Link href="/components/pinball-table/">pinball table</Link> and
+                tap the flippers. Try dragging the divider on{" "}
+                <Link href="/components/split-print/">Split Print</Link>, then
+                swap in your own photos.
               </p>
               <p>
-                Pull a <Link href="/components/drawer-accordion/">drawer</Link>,
-                turn the{" "}
-                <Link href="/components/vault-modal/">vault wheel</Link> or tap
-                a <Link href="/components/label-tooltip/">label key</Link>. Hold
-                a{" "}
-                <Link href="/components/pager-toast/">pager notification</Link>{" "}
-                to pause it. Swipe sideways to dismiss it.
-              </p>
-              <p>
-                Swipe a <Link href="/components/folio-tabs/">folder</Link> or a{" "}
-                <Link href="/components/flip-date-picker/">calendar</Link>. Drag
-                the{" "}
-                <Link href="/components/dial-time-picker/">clock hands</Link> or
-                hold an arrow to set the time.
-              </p>
-              <p>
-                Text you type into the{" "}
-                <Link href="/components/tape-input/">tape input</Link> or{" "}
-                <Link href="/components/lens-search/">search bar</Link> stays
-                out of saved presets, shared links and copied examples.
-              </p>
-              <p>
-                Drag the lit band on the{" "}
-                <Link href="/components/range-slider/">range slider</Link> to
-                move both grips. Swipe the{" "}
-                <Link href="/components/reel-select/">reel</Link> to change
-                options, or tap it to open the list.
-              </p>
-              <p>
-                On the{" "}
-                <Link href="/components/instant-camera/">instant camera</Link>,
-                drag the lens to zoom and press the red shutter. Tap the print
-                to enlarge it. Choose a photo or enable your camera on HTTPS or
-                localhost. Photos stay on your device.
-              </p>
-              <p>
-                On the{" "}
-                <Link href="/components/mechanical-keyboard/">keyboard</Link>,
-                tap a key or focus the typing line. Hold to repeat, drag the
-                dial for volume or use the brush to paint keycaps. On small
-                screens, tap <strong>#+=</strong> for symbols.
+                Pick a preset or adjust the controls. <strong>Save</strong>{" "}
+                keeps your settings in <Link href="/saved/">Saved</Link> on this
+                browser. <strong>Share</strong> copies a link to the current
+                setup.
               </p>
             </section>
             <section>
@@ -113,21 +83,20 @@ export default function Page() {
             <section>
               <h2>Your media</h2>
               <p>
-                Add up to six images to the{" "}
-                <Link href="/components/photo-gallery/">gallery</Link>, a track
-                to <Link href="/components/loop-deck/">Loop</Link> or a muted
-                clip to the <Link href="/components/crt-television/">TV</Link>.
-                Print an image on a{" "}
-                <Link href="/components/receipt-printer/">receipt</Link> or hide
-                it inside a{" "}
-                <Link href="/components/capsule-machine/">capsule</Link>.
+                Choose up to six images for{" "}
+                <Link href="/components/film-strip/">Film Strip</Link>, a track
+                for <Link href="/components/loop-deck/">Loop</Link> or a video
+                for the <Link href="/components/crt-television/">TV</Link>. The{" "}
+                <Link href="/components/instant-camera/">instant camera</Link>{" "}
+                can also use your camera with permission on HTTPS or localhost.
               </p>
               <p>
-                Files stay in this tab until you remove them, reset or reload.
-                Replace the paths in Usage with your own assets. Shared settings
-                include editable text, so use sample names and notes.
+                Preview files stay in this tab. Replace the example paths in{" "}
+                <strong>Usage</strong> with your own assets. Shared settings
+                include editable labels and notes. Use sample data in the demos,
+                especially passwords and verification codes.
               </p>
-              <pre>{'<PhotoGallery images={["/one.jpg", "/two.jpg"]} />'}</pre>
+              <pre>{'<FilmStrip images={["/one.jpg", "/two.jpg"]} />'}</pre>
             </section>
             <section>
               <h2>Install</h2>

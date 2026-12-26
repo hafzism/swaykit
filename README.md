@@ -1,15 +1,70 @@
 # SwayKit
 
-Interactive React components you can play with, customise and take into your own project.
+**100 interactive React components** · [38 3D elements](#3d-elements) · [62 UI components](#ui-components)
 
-[Live showcase](https://swaykit.vercel.app/) · [3D elements](https://swaykit.vercel.app/components/) · [UI components](https://swaykit.vercel.app/ui/) · [Docs](https://swaykit.vercel.app/docs/)
+[Live showcase](https://swaykit.vercel.app/) · [Playground](https://swaykit.vercel.app/components/pipe-chart/) · [Docs](https://swaykit.vercel.app/docs/) · [Run locally](#getting-started) · [Deploy](#deploy-to-vercel)
+
+On the showcase, press **Cmd/Ctrl + K** or **/** to search both collections. Use the arrow keys and Enter to open a playground. Try a gesture, tune the controls, preview a phone layout and copy the result. You can try your own images, video and audio [without uploading them](#local-media).
 
 > **In development** — New components and playground updates are on the way.
 
+## Install a component
+
+Install [SwayKit from npm](https://www.npmjs.com/package/swaykit) once in your React project.
+
+```bash
+npm install swaykit
+```
+
+Try [Pipe Chart](https://swaykit.vercel.app/components/pipe-chart/). Drag a column or focus it and use the arrow keys. Replace these sample percentages with your own.
+
+```tsx
+import PipeChart from "swaykit/pipe-chart";
+
+export default function Targets() {
+  return (
+    <PipeChart
+      label="Target reached"
+      labels={["Q1", "Q2", "Q3", "Q4"]}
+      defaultValues={[42, 53, 61, 84]}
+      finish="lagoon"
+    />
+  );
+}
+```
+
+Use `editable={false}` for a read-only chart. To store changes in your app, pass `values` and `onValuesChange` from a client component.
+
+Each playground has **Usage** for the configured React example, **AI prompt** for the install command and selected props, and **Source** for standalone TSX and a shadcn command. For example, in a project configured for shadcn, run
+
+```bash
+npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
+```
+
 ## 3D Elements
+
+[Try the 3D collection](https://swaykit.vercel.app/components/) in a browser with WebGL 2. The links below open the component source.
 
 | Component | Try it |
 | --- | --- |
+| [Film Slate](src/registry/film-slate.tsx) | Lift the clapper and release it to mark a take. |
+| [Kitchen Timer](src/registry/kitchen-timer.tsx) | Wind the dial, press the centre to pause and tap the top to reset. |
+| [Drafting Compass](src/registry/drafting-compass.tsx) | Spin the compass to draw, then tap the paper to start again. |
+| [Air Hockey](src/registry/air-hockey.tsx) | Drag the paddle to block a shot. Tap to strike back. |
+| [Newton’s Cradle](src/registry/newton-cradle.tsx) | Pull back one or more spheres. Tap the base to pause. |
+| [Roll Alley](src/registry/roll-alley.tsx) | Aim, hold to build power and release the ball. |
+| [Pinball Table](src/registry/pinball-table.tsx) | Pull the plunger to launch. Tap either side to work the flippers. |
+| [Pocket Calculator](src/registry/pocket-calculator.tsx) | Press the keys or type a calculation. Drag the case to tilt it. |
+| [Drawing Tablet](src/registry/drawing-tablet.tsx) | Sketch directly on the screen or turn the two knobs. |
+| [Dice Tray](src/registry/dice-tray.tsx) | Flick the felt to roll and tap the dice you want to keep. |
+| [Kinetic Mobile](src/registry/kinetic-mobile.tsx) | Brush the leaves or pull a branch and watch it settle. |
+| [Pocket Billiards](src/registry/pocket-billiards.tsx) | Pull back from the cue ball and release to shoot. |
+| [Hamster Pop](src/registry/hamster-pop.tsx) | Tap the hamsters before they hide. Gold ears score double. |
+| [Ring Toss](src/registry/ring-toss.tsx) | Aim at a peg and adjust the throw by pulling back. |
+| [Peg Drop](src/registry/peg-drop.tsx) | Slide the carriage and release a marble into the pegs. |
+| [Rotary Telephone](src/registry/rotary-telephone.tsx) | Lift the receiver, dial a number and hang up to clear it. |
+| [Pencil Sharpener](src/registry/pencil-sharpener.tsx) | Crank the handle and slide out the drawer to empty the shavings. |
+| [Label Maker](src/registry/label-maker.tsx) | Turn the wheel, emboss a letter and press CUT to tear off the label. |
 | [Solar Orrery](src/registry/solar-orrery.tsx) | Wind the orbits, pause the sun or hold a planet for a closer look. |
 | [Capsule Machine](src/registry/capsule-machine.tsx) | Shake the globe, crank out a capsule and open it to reveal a prize. |
 | [Receipt Printer](src/registry/receipt-printer.tsx) | Print a custom image and note on thermal paper. Pull to tear and tap to save. |
@@ -33,8 +88,41 @@ Interactive React components you can play with, customise and take into your own
 
 ## UI Components
 
+[Try the UI collection](https://swaykit.vercel.app/ui/) or jump to [form examples](#form-controls), [inputs and tabs](#inputs-and-tabs) or [feedback](#disclosure-and-feedback).
+
 | Component | Try it |
 | --- | --- |
+| [Pigment Deck](src/registry/pigment-deck.tsx) | Pick a swatch or tap the colour chip to mix your own. |
+| [Axis Pad](src/registry/axis-pad.tsx) | Drag the joystick to set two coordinates. Press the target to centre it. |
+| [Inbox Drop](src/registry/inbox-drop.tsx) | Drop files on the folder or tap it to browse. |
+| [Relay Code](src/registry/relay-code.tsx) | Type or paste sample digits into glowing tubes. |
+| [Memo Pad](src/registry/memo-pad.tsx) | Write on ruled paper. Tap the folded corner to clear or undo. |
+| [Tuning Radio](src/registry/tuning-radio.tsx) | Drag the pointer along the scale or press a preset key. |
+| [Tag Rack](src/registry/tag-rack.tsx) | Add tags with Enter or a comma. Tap a tag to remove it. |
+| [Iris Password](src/registry/iris-password.tsx) | Tap the lens to reveal or conceal sample text. |
+| [Orbit Donut](src/registry/orbit-donut.tsx) | Spin the chart or tap a slice to read its share. |
+| [Pipe Chart](src/registry/pipe-chart.tsx) | Drag a column or use the arrow keys to change its value. |
+| [Streak Grid](src/registry/streak-grid.tsx) | Slide across the tiles to read daily activity. |
+| [Chart Recorder](src/registry/chart-recorder.tsx) | Scrub the paper to move the pen or replay the trace. |
+| [Signal Radar](src/registry/signal-radar.tsx) | Sweep across the display to inspect each score. |
+| [Split Print](src/registry/split-print.tsx) | Drag the seam to compare two images. |
+| [Photo Loupe](src/registry/photo-loupe.tsx) | Move a magnifying lens over a photograph. |
+| [Film Strip](src/registry/film-strip.tsx) | Swipe the negative or use the keys to advance one frame. |
+| [Darkroom Print](src/registry/darkroom-print.tsx) | Slide the exposure dial to lighten or darken a print. |
+| [Lap Timer](src/registry/lap-timer.tsx) | Start the stopwatch and mark splits with the lap key. |
+| [World Clock](src/registry/world-clock.tsx) | Turn the crown or use the arrow keys to change time zones. |
+| [Trail Compass](src/registry/trail-compass.tsx) | Drag the needle to set a bearing in degrees. |
+| [Unit Converter](src/registry/unit-converter.tsx) | Edit either measurement or swap the two units. |
+| [Spirit Level](src/registry/spirit-level.tsx) | Slide the bubble to change the tilt. Tap the readout to level it. |
+| [Slide Caliper](src/registry/slide-caliper.tsx) | Drag the sliding jaw along a 0–100 scale. |
+| [Ticket Pager](src/registry/ticket-pager.tsx) | Swipe the ticket or tap the arrows to change pages. |
+| [Ribbon Save](src/registry/ribbon-save.tsx) | Press the book to set or release the ribbon bookmark. |
+| [Magnetic Dock](src/registry/magnetic-dock.tsx) | Glide over the keys and tap a destination. |
+| [Scratch Ticket](src/registry/scratch-ticket.tsx) | Rub away the foil to reveal a message. |
+| [Copy Stamp](src/registry/copy-stamp.tsx) | Press to copy text and watch the stamp confirm success. |
+| [Service Bell](src/registry/service-bell.tsx) | Tap the metal dome to ring the bell. |
+| [Departure Board](src/registry/departure-board.tsx) | Flip through the destinations with taps or arrow keys. |
+| [Queue List](src/registry/queue-list.tsx) | Drag a handle or use the up and down buttons to reorder items. |
 | [Cell Progress](src/registry/cell-progress.tsx) | Drag the liquid or hold the bolt to charge. Tap at 100% to reset. |
 | [Hourglass Loader](src/registry/hourglass-loader.tsx) | Tap to flip the hourglass. Hold to stop the sand. |
 | [Marquee Rating](src/registry/marquee-rating.tsx) | Slide across the stars or use the arrow keys to rate in half steps. |
@@ -67,7 +155,7 @@ Interactive React components you can play with, customise and take into your own
 | [Hold Button](src/registry/hold-button.tsx) | Hold to confirm with a finger, Space or Enter. Release early to cancel. |
 | [Kinetic Type](src/registry/kinetic-type.tsx) | Customise a character reveal. |
 
-Choose a component name to open its playground. Customise it, preview different screen sizes, save a preset or share settings by URL. WebGL 2 powers the 3D elements. Audio starts on playback.
+The charts start with example data. Trail Compass, Spirit Level and Slide Caliper let you set values manually. They use no device sensors or physical calibration.
 
 ### Progress and ratings
 
@@ -94,6 +182,10 @@ Use `<MarqueeRating name="rating" defaultValue={0} step={0.5} />` in a form. Set
 ### Form controls
 
 Give each field a `name` to include it in a form. Read a range with `formData.getAll("price")` to get both bounds in order. The checkbox follows native form behaviour and only submits when checked.
+
+`TagRack` submits one entry per tag. Use `formData.getAll("tags")` for `name="tags"`. An `AxisPad` named `position` submits `position.x` and `position.y`. `InboxDrop` gives you the selected files through `onFilesChange` or the native form.
+
+Use sample text in Iris Password and test digits in Relay Code. These fields collect input. Your app handles authentication and code verification.
 
 ```tsx
 import { LatchCheckbox, QuantityStepper, RangeSlider, ReelSelect, SegmentKeys } from "swaykit";
@@ -188,13 +280,16 @@ export function CopyLink() {
 
 Open **Scene** to set the camera angle, scale, light level, surface finish, shadows and resolution. Fullscreen keeps an editor available behind the sliders icon. The frame meter samples rendered frames while the scene moves. The gzip figure measures the emitted JavaScript and its local imports, excluding external packages.
 
-Use **Save** to add named presets to a collection in this browser. The last save for a component opens by default. A shared link takes precedence. Clear the current settings with Reset. Remove individual presets on [Saved](http://localhost:3001/saved/).
+Use **Save** to add named presets to a collection in this browser. The last save for a component opens by default. A shared link takes precedence. Clear the current settings with Reset. Remove individual presets on [Saved](https://swaykit.vercel.app/saved/).
 
 ### Local media
 
-Pick or drop files in Controls. The gallery accepts up to six images. The camera, printer, TV, pass, capsule machine, claw machine, safe and both cards accept artwork. Loop takes an audio file and the TV can play video on channel two. Images are limited to 16 MB and 48 megapixels per file. Audio and video are limited to 100 MB per file. Playback depends on browser codec support.
+Pick or drop files in **Controls**. SwayKit previews them in the current tab without uploading them.
 
-Preview files stay in memory for the current tab. Reset or reload to release them. Presets and shared links contain the editable settings, including labels and notes. Keep your personal information out of those fields. Copied examples use replaceable asset paths. Use same-origin assets or enable cross-origin access for canvas textures.
+- **Images** — Compare two photos in Split Print or browse up to six in Film Strip and Photo Gallery. Try one image in Photo Loupe, Darkroom Print or Instant Camera. You can also customise the printer, TV, pass, capsule machine, claw machine, safe and both cards. Each image can be up to 16 MB and 48 megapixels.
+- **Audio and video** — Load a track into Loop or play a video on CRT Television's second channel. Each file can be up to 100 MB. Playback depends on browser codec support.
+
+Reset or reload to release the files. Presets and share links include the settings you enter in Controls, so keep personal information out of labels, notes and sample values. Copied examples use replaceable asset paths. Use same-origin assets or enable cross-origin access for canvas textures.
 
 ```tsx
 import PhotoGallery from "swaykit/photo-gallery";
@@ -237,7 +332,7 @@ npm run dev
 
 Open [the showcase](http://localhost:3001/), [3D Elements](http://localhost:3001/components/) or [UI Components](http://localhost:3001/ui/).
 
-To check and build the project:
+Check and build the project with these commands.
 
 ```bash
 npm run typecheck
@@ -247,29 +342,7 @@ npm run build
 
 The build generates the registry assets and exports the site to `out/`. Fonts and production artwork are stored locally. The site runs as static files without a server, database, or runtime API keys.
 
-## Install a component
-
-Install [SwayKit from npm](https://www.npmjs.com/package/swaykit) once in your React project. Copy **Usage** from any playground to import that component with your settings.
-
-```bash
-npm install swaykit
-```
-
-```tsx
-import PressButton from "swaykit/press-button";
-
-export default function Example() {
-  return <PressButton label="Continue" finish="graphite" />;
-}
-```
-
-Use **AI prompt** for the install command, import path and selected props. For standalone TSX, the **Source** tab also gives you a shadcn command. In a project configured for shadcn, try the instant camera with the following command.
-
-```bash
-npx shadcn@latest add https://swaykit.vercel.app/r/instant-camera.json
-```
-
-### Package releases
+## Package releases
 
 Push or merge into `master`. Two things happen automatically.
 
@@ -290,19 +363,19 @@ Existing lockfiles keep working. Vercel serves the original 0.4.0 and 0.4.1 arch
 
 ## Deploy to Vercel
 
-SwayKit is set up for Vercel's Next.js integration. The Hobby plan can be used for eligible personal projects; see [Vercel's Hobby plan](https://vercel.com/docs/plans/hobby) for its current terms and limits.
+SwayKit is set up for Vercel's Next.js integration. See [Vercel's Hobby plan](https://vercel.com/docs/plans/hobby) for personal project eligibility and limits.
 
 1. Create an empty repository on GitHub, GitLab, or Bitbucket, and push this project to it. If using GitHub, create the repository without an initial README or license, then run the commands GitHub provides to add the remote and push your existing branch.
 2. Sign in to [Vercel](https://vercel.com/), choose **Add New → Project**, and import the repository.
 3. Keep the project root as `./` and the framework preset as **Next.js**. Vercel should detect the build settings; the build command is `npm run build`. Leave the output directory at its detected default.
 4. No environment variables are required for the current site. Select **Deploy**.
-5. Once the build finishes, open the provided `vercel.app` URL. Future pushes to the configured production branch trigger new production deployments; other branches can receive preview deployments.
+5. Once the build finishes, open the provided `vercel.app` URL. Pushes to the production branch trigger production deployments. Other branches can receive preview deployments.
 
 If a build fails, open its build logs in Vercel and check the root directory and build command. For another static host, publish the generated `out/` directory. See [Vercel's Git deployment guide](https://vercel.com/docs/git) for more details.
 
 ## Adding components
 
-1. Put the React component in `src/registry/` and add metadata, defaults, controls and presets to [the catalog](src/lib/catalog.ts).
+1. Put the React component in `src/registry/` and add metadata, defaults, controls and presets to [the catalog](src/lib/catalog.ts). Add its slug to the appropriate [collection filters](src/lib/collections.ts).
 2. Register the preview in [Renderer](src/components/Renderer.tsx). Use category `UI` or `3D`. For a 3D element, save a transparent 910 × 690 WebP preview of the model in `public/models/<slug>.webp`. Component pages and npm exports are generated from the catalog.
 3. Run `npm run registry` after source edits. Commit the generated TSX in `public/source/` and registry items in `public/r/`. The development server and production build also regenerate them on startup.
 
